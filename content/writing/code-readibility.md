@@ -4,22 +4,21 @@ date: 2022-06-07T00:00:00+00:00
 notes: ["language"]
 aliases: ["/posts/code-readibility/"]
 ---
-Two quick definitions, from one of the best courses I've taken¹:
 
-- **Syntax**: The rules that say what counts as valid code. Punctuation, keywords, structure.
-- **Semantics**: The meaning of that code. What it does, what it represents.
+Two definitions, from one of the best courses I've taken.¹
 
-**So what's code readability?** 
+- syntax: the rules that say what counts as valid code. punctuation, keywords, structure
+- semantics: what that code means. what it does, what it represents
 
-Readability is syntax that makes semantics obvious.
+So readability is syntax that makes semantics obvious.
 
-- It's not about imperative vs functional. 
-- It's not about tabs, spaces, or where the braces go.
-- It's about clarity.
-- It's about mutability, iterating, cloning. 
-- It's about moving or cloning values. 
-- It's about understanding if we're dealing with a value or a reference.
+- not imperative versus functional
+- not tabs, spaces, or where the braces go
+- whether a value is being moved or copied
+- whether I'm holding a reference or the thing itself
+- whether a loop mutates what it touches or leaves it alone
 
-A **good** language is **readable**. A readable language makes **semantics** obvious. A good programmer encourages that kind of readability.
+A good language makes semantics obvious. A good programmer does it anyway, when the
+language won't.
 
-¹ CS3110 — Cornell's OCaml course.
+¹ CS3110, Cornell's OCaml course.
