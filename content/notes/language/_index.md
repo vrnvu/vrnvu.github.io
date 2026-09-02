@@ -1,5 +1,5 @@
 ---
 title: "language"
-description: "syntax, semantics, and the verbs that have to work"
+description: "the words and interfaces that we use"
 weight: 20
 ---

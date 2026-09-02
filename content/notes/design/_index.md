@@ -1,5 +1,5 @@
 ---
 title: "design"
-description: "what a user is, and what you compose from the language"
+description: "Design is choice. UX is the tool."
 weight: 30
 ---

@@ -1,5 +1,5 @@
 ---
 title: "trust"
-description: "can you rely on this when the people who understood it are gone"
+description: "can you rely on the system and the people around it?"
 weight: 40
 ---

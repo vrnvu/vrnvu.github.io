@@ -1,5 +1,5 @@
 ---
 title: "attention"
-description: "what is worth noticing and what is only noise"
+description: "what deserves your attention"
 weight: 10
 ---

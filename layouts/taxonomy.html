@@ -1,12 +1,16 @@
 {{ define "main" }}
 <h1>notes</h1>
-<section>
-  <ul class="notes">
+<section class="positions">
+  <ul>
     {{- range .Pages.ByWeight }}
     {{- if not .Pages }}{{ continue }}{{ end }}
-    <li><a href="{{ .RelPermalink }}">
-      {{ .LinkTitle }}
-    </a></li>
+    <li>
+      <a class="position-card" href="{{ .RelPermalink }}">
+        <span class="position-title">{{ .LinkTitle }}</span>
+        <span class="position-meaning">{{ .Description }}</span>
+        <span class="position-action">{{ len .Pages }} {{ cond (eq (len .Pages) 1) "essay" "essays" }} <span aria-hidden="true">&rarr;</span></span>
+      </a>
+    </li>
     {{- end }}
   </ul>
 </section>
