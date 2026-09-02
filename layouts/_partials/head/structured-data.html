@@ -1,0 +1,40 @@
+{{- $page := . -}}
+{{- $siteURL := site.Home.Permalink -}}
+{{- $personID := printf "%s#person" $siteURL -}}
+{{- $person := dict
+  "@type" "Person"
+  "@id" $personID
+  "name" site.Params.author
+  "url" $siteURL
+  "description" site.Params.description
+  "sameAs" (slice site.Params.github site.Params.linkedin)
+-}}
+
+{{- if $page.IsHome -}}
+  {{- $siteData := dict
+    "@type" "WebSite"
+    "@id" (printf "%s#website" $siteURL)
+    "name" site.Title
+    "url" $siteURL
+    "description" site.Params.description
+    "publisher" (dict "@id" $personID)
+  -}}
+  {{- dict "@context" "https://schema.org" "@graph" (slice $person $siteData) | jsonify | safeJS | printf `<script type="application/ld+json">%s</script>` | safeHTML -}}
+{{- else if and (eq $page.Kind "page") (eq $page.Section "writing") -}}
+  {{- $description := site.Params.description -}}
+  {{- with $page.Description }}{{ $description = . }}{{ else }}{{ with $page.Summary }}{{ $description = . | plainify | htmlUnescape | truncate 158 }}{{ end }}{{ end -}}
+  {{- $article := dict
+    "@context" "https://schema.org"
+    "@type" "BlogPosting"
+    "headline" $page.Title
+    "description" $description
+    "url" $page.Permalink
+    "mainEntityOfPage" (dict "@type" "WebPage" "@id" $page.Permalink)
+    "datePublished" ($page.Date.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" ($page.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+    "inLanguage" $page.Language.Lang
+    "author" $person
+    "publisher" (dict "@id" $personID)
+  -}}
+  {{- $article | jsonify | safeJS | printf `<script type="application/ld+json">%s</script>` | safeHTML -}}
+{{- end -}}
