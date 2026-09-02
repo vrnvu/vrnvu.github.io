@@ -1,7 +1,5 @@
 <footer class="sitefoot meta">
-  <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
   <a href="{{ site.Params.github }}" rel="me">github</a>
   <a href="{{ site.Params.linkedin }}" rel="me">linkedin</a>
   {{- with site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">rss</a>{{ end }}
-  <span>CC BY-SA</span>
 </footer>

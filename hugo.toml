@@ -17,7 +17,6 @@ capitalizeListTitles = false
 
 [params]
   author      = "Arnau Díaz"
-  email       = "arnau@arnaudiaz.com"
   description = "Arnau Díaz writes about software that survives the people who wrote it — tests, invariants, clear code, and the reading that shapes judgment."
   github      = "https://github.com/vrnvu"
   linkedin    = "https://www.linkedin.com/in/arnaudiaz/"
