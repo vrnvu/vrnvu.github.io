@@ -8,6 +8,6 @@
 {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
 
 {{- with .Pages }}
-{{ partial "writinglist.html" (dict "pages" . "asc" true) }}
+{{ partial "writinglist.html" (dict "pages" .) }}
 {{- end }}
 {{ end }}
