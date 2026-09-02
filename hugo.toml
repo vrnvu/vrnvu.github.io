@@ -1,45 +1,64 @@
 baseURL = 'https://arnaudiaz.com/'
-languageCode = 'en-us'
-title = 'zaunaidar'
-theme = 'shibui'
+locale = 'en-us'
+defaultContentLanguage = 'en'
+title = 'Arnau Díaz'
+
+# Real lastmod from history. CI already clones with fetch-depth: 0 for this.
+enableGitInfo = true
+enableRobotsTXT = true
+
+# Titles are lowercase on purpose — Hugo capitalises list titles by default.
+capitalizeListTitles = false
+
+# Only the taxonomy we actually use. Declaring it here also switches off
+# Hugo's default `tags` and `categories`, which killed the empty /categories/ page.
+[taxonomies]
+  note = "notes"
+
 [params]
-  author = "zaunaidar"
-  email = "zaunaidar@proton.me"
+  author      = "Arnau Díaz"
+  email       = "arnau@arnaudiaz.com"
+  description = "Arnau Díaz writes about software that survives the people who wrote it — tests, invariants, clear code, and the reading that shapes judgment."
+  github      = "https://github.com/vrnvu"
+  linkedin    = "https://www.linkedin.com/in/arnaudiaz/"
 
-[menu]
-  [[menu.main]]
-    name = "links"
-    url = "/links/"
+[menus]
+  [[menus.main]]
+    name = "writing"
+    pageRef = "/writing"
     weight = 1
-  [[menu.main]]
-    name = "now"
-    url = "/now/"
+  [[menus.main]]
+    name = "notes"
+    pageRef = "/notes"
     weight = 2
-
+  [[menus.main]]
+    name = "library"
+    pageRef = "/library"
+    weight = 3
+  [[menus.main]]
+    name = "now"
+    pageRef = "/now"
+    weight = 4
 
 [markup]
   defaultMarkdownHandler = "goldmark"
-  # By default, Goldmark trims unsafe outputs which might prevent some shortcodes from rendering.
-  # It is recommended to set markup.goldmark.renderer.unsafe=true if you encounter problems.
   [markup.goldmark]
     [markup.goldmark.renderer]
-      unsafe = true  # Enable user to embed HTML snippets in Markdown content.
+      unsafe = true
   [markup.highlight]
     codeFences = true
     guessSyntax = true
     lineNos = false
-    noClasses = true
     tabWidth = 4
-    style = "algol_nu"
+    # Class-based, NOT inline styles — this is what makes dark-mode code blocks possible.
+    noClasses = false
+    # bw sets no token colours at all (bold keywords, italic strings/comments), so code
+    # inherits the page ink and one stylesheet serves both colour schemes.
+    style = "bw"
   [markup.tableOfContents]
     startLevel = 2
-    endLevel = 4
-    ordered = true
-
-[build]
-  writeStats = true
-
-disableKinds = ["section"]
+    endLevel = 3
+    ordered = false
 
 [frontmatter]
   date = ['date', 'publishDate', 'lastmod']

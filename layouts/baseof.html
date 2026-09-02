@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="{{ or site.Language.Locale "en" }}" dir="{{ or site.Language.Direction "ltr" }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body>
+  <div class="layout{{ if not .IsHome }} solo{{ end }}">
+    <main>
+      {{ partial "masthead.html" . }}
+      {{ block "main" . }}{{ end }}
+      {{ partial "footer.html" . }}
+    </main>
+    {{ if .IsHome }}{{ partial "panel.html" . }}{{ end }}
+  </div>
+</body>
+</html>

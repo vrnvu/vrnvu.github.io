@@ -1,0 +1,22 @@
+{{- /* @context {pages} pages, {bool} archive (date-first + position column), {bool} asc */}}
+{{- $archive := .archive | default false }}
+{{- $order := cond (.asc | default false) "asc" "desc" }}
+<div class="years">
+  {{- range .pages.GroupByDate "2006" $order }}
+  <div class="yeargroup">
+    <div class="yearlabel">{{ .Key }}</div>
+    {{- range .Pages }}
+    <a class="entry" href="{{ .RelPermalink }}">
+      {{- if $archive }}
+      <span class="date">{{ .Date.Format "01 / 02" }}</span>
+      <span class="title">{{ .LinkTitle }}</span>
+      <span class="tag">{{ with .GetTerms "notes" }}{{ (index . 0).LinkTitle }}{{ end }}</span>
+      {{- else }}
+      <span class="title">{{ .LinkTitle }}</span>
+      <span class="date">{{ .Date.Format "01 / 02" }}</span>
+      {{- end }}
+    </a>
+    {{- end }}
+  </div>
+  {{- end }}
+</div>

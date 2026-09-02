@@ -1,0 +1,15 @@
+<div class="masthead">
+  {{- if .IsHome }}
+  <h1 class="wordmark">{{ site.Title | lower }}</h1>
+  {{- else }}
+  <a class="wordmark" href="{{ "/" | relURL }}">{{ site.Title | lower }}</a>
+  {{- end }}
+  <nav class="sitenav">
+    {{- range site.Menus.main }}
+      <a href="{{ .URL }}"
+        {{- if $.IsMenuCurrent .Menu . }} aria-current="page"
+        {{- else if $.HasMenuCurrent .Menu . }} aria-current="true"{{ end -}}
+      >{{ .Name }}</a>
+    {{- end }}
+  </nav>
+</div>

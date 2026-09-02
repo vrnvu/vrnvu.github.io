@@ -1,0 +1,9 @@
+{{ define "main" }}
+<h1>not here</h1>
+<div class="articlemeta">404</div>
+<div class="prose">
+  <p>That page doesn't exist, or it moved.</p>
+  <p><a href="{{ (site.GetPage "/writing").RelPermalink }}">All essays</a> &nbsp;·&nbsp;
+     <a href="{{ "/" | relURL }}">Home</a></p>
+</div>
+{{ end }}

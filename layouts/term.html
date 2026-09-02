@@ -1,0 +1,13 @@
+{{ define "main" }}
+<nav class="breadcrumb">
+  <a href="{{ (site.GetPage "/notes").RelPermalink }}">notes</a><span>/</span>
+  <span>{{ .Title }}</span>
+</nav>
+<h1>{{ .Title }}</h1>
+<div class="articlemeta">{{ len .Pages }} {{ cond (eq (len .Pages) 1) "essay" "essays" }}</div>
+{{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+
+{{- with .Pages }}
+{{ partial "writinglist.html" (dict "pages" . "asc" true) }}
+{{- end }}
+{{ end }}

@@ -1,0 +1,37 @@
+{{ define "main" }}
+{{- $all := where site.RegularPages "Section" "writing" }}
+
+<section>
+  <div class="sechead"><h2>bio</h2><span class="aside">barcelona</span></div>
+  <div class="prose">{{ .Content }}</div>
+</section>
+
+{{- with site.Taxonomies.notes }}
+<section>
+  <div class="sechead"><h2>notes</h2><span class="aside">positions</span></div>
+  <ul class="notes">
+    {{- range (site.GetPage "/notes").Pages.ByWeight }}
+      {{- $term := . }}
+      {{- if not .Pages }}{{ continue }}{{ end }}
+      {{- if not .Pages }}{{ continue }}{{ end }}
+    <li><a href="{{ .RelPermalink }}">
+        {{ .LinkTitle }}
+      </a></li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+
+{{- with $all }}
+<section>
+  <div class="sechead">
+    <h2>writing</h2>
+    <span class="aside">{{ len . }} {{ cond (eq (len .) 1) "essay" "essays" }}</span>
+  </div>
+  {{ partial "writinglist.html" (dict "pages" (first 9 .)) }}
+  {{- if gt (len .) 9 }}
+  <a class="more" href="{{ (site.GetPage "/writing").RelPermalink }}">all {{ len . }} essays &rarr;</a>
+  {{- end }}
+</section>
+{{- end }}
+{{ end }}

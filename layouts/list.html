@@ -1,0 +1,23 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{- $pages := .RegularPagesRecursive }}
+{{- with $pages }}
+{{- $newest := (index (first 1 .) 0).Date.Format "2006" }}
+{{- $oldest := (index (first 1 (sort . "Date" "asc")) 0).Date.Format "2006" }}
+<div class="articlemeta">
+  {{ len . }} {{ cond (eq (len .) 1) "essay" "essays" }}
+  &nbsp;·&nbsp; {{ $oldest }}{{ if ne $oldest $newest }} &ndash; {{ $newest }}{{ end }}
+</div>
+{{- end }}
+{{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+
+{{- with (site.GetPage "/notes") }}
+<div class="counts">
+  {{- range .Pages.ByWeight }}{{ if .Pages }}<span>{{ .LinkTitle }} <b>{{ len .Pages }}</b></span>{{ end }}{{ end }}
+</div>
+{{- end }}
+
+{{- with $pages }}
+<div class="archive">{{ partial "writinglist.html" (dict "pages" . "archive" true) }}</div>
+{{- end }}
+{{ end }}
