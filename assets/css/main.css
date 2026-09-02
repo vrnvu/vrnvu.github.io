@@ -164,7 +164,7 @@ section { margin-bottom: 3.2rem; }
 }
 .entry:hover { color: inherit; }
 .entry .title {
-  text-decoration: underline; text-decoration-color: transparent;
+  text-decoration: underline dotted; text-decoration-color: var(--faint);
   text-decoration-thickness: 1px; text-underline-offset: 0.22em;
   transition: text-decoration-color 120ms linear;
 }
