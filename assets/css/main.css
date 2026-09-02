@@ -236,6 +236,8 @@ section { margin-bottom: 3.2rem; }
   font-family: var(--mono); font-size: 0.78rem; color: var(--faint);
   font-variant-numeric: tabular-nums; margin-top: 0.8rem; margin-bottom: 1.8rem;
 }
+.term-description { margin-top: 0.35rem; color: var(--muted); }
+.term-description + .articlemeta { margin-top: 0.45rem; }
 .breadcrumb {
   font-family: var(--mono); font-size: 0.78rem; color: var(--faint);
   margin-bottom: 1.6rem; display: flex; flex-wrap: wrap; gap: 0.4rem;
