@@ -199,6 +199,9 @@ section { margin-bottom: 3.2rem; }
 .position-card:hover .position-action, .position-card:focus-visible .position-action { color: var(--accent); }
 
 @media (width < 42rem) {
+  .sitenav { gap: 0.25rem 0.7rem; margin-inline: -0.35rem; }
+  .sitenav a { padding: 0.35rem; }
+  .archive .entry { padding-block: 0.35em; }
   .positions > ul { grid-template-columns: minmax(0, 1fr); }
   .positions > ul > li:nth-child(odd) { border-right: 0; }
   .position-card, .positions > ul > li:nth-child(odd) .position-card { min-height: 0; padding: 1.1rem 0; }
