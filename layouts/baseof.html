@@ -4,10 +4,11 @@
   {{ partial "head.html" . }}
 </head>
 <body>
+  <a class="skip-link" href="#main-content">skip to content</a>
   <div class="layout{{ if not .IsHome }} solo{{ end }}">
     <main>
       {{ partial "masthead.html" . }}
-      {{ block "main" . }}{{ end }}
+      <div id="main-content" tabindex="-1">{{ block "main" . }}{{ end }}</div>
       {{ partial "footer.html" . }}
     </main>
     {{ if .IsHome }}{{ partial "panel.html" . }}{{ end }}

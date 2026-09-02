@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{- $isEssay := eq .Section "writing" }}
 {{- if $isEssay }}
-<nav class="breadcrumb">
+<nav class="breadcrumb" aria-label="Breadcrumb">
   <a href="{{ (site.GetPage "/writing").RelPermalink }}">writing</a><span>/</span>
   <span>{{ .Title }}</span>
 </nav>
@@ -20,7 +20,7 @@
 <div class="prose">{{ .Content }}</div>
 
 {{- if $isEssay }}
-<nav class="sitefoot meta" style="border-top:1px solid var(--line);margin-top:2.6rem;padding-top:1.1rem">
+<nav class="sitefoot meta" aria-label="Essay navigation" style="border-top:1px solid var(--line);margin-top:2.6rem;padding-top:1.1rem">
   {{- with .PrevInSection }}<a href="{{ .RelPermalink }}">&larr; {{ .LinkTitle }}</a>{{ end }}
   {{- with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }} &rarr;</a>{{ end }}
 </nav>

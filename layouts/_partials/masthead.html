@@ -4,7 +4,7 @@
   {{- else }}
   <a class="wordmark" href="{{ "/" | relURL }}">{{ site.Title | lower }}</a>
   {{- end }}
-  <nav class="sitenav">
+  <nav class="sitenav" aria-label="Main navigation">
     {{- range site.Menus.main }}
       <a href="{{ .URL }}"
         {{- if $.IsMenuCurrent .Menu . }} aria-current="page"

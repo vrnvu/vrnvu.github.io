@@ -5,8 +5,6 @@
    ============================================================ */
 
 :root {
-  color-scheme: light dark;
-
   /* daylight — warm paper */
   --ground:   oklch(98.2% 0.009 85);
   --ground-2: oklch(96.2% 0.012 85);
@@ -43,7 +41,7 @@
 /* ---------- reset ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
-html { -webkit-text-size-adjust: 100%; }
+html { color-scheme: light dark; -webkit-text-size-adjust: 100%; }
 ul, ol { padding: 0; list-style: none; }
 
 body {
@@ -56,6 +54,11 @@ body {
   -webkit-font-smoothing: antialiased;
   hanging-punctuation: first allow-end;
 }
+.skip-link {
+  position: absolute; z-index: 2; top: 0; left: var(--pad); padding: 0.5rem 0.75rem;
+  background: var(--ground-2); color: var(--ink); transform: translateY(-120%);
+}
+.skip-link:focus-visible { transform: translateY(0); }
 
 /* ---------- layout: content left, image pinned right ---------- */
 .layout {
