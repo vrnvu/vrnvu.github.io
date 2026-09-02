@@ -242,6 +242,9 @@ section { margin-bottom: 3.2rem; }
   font-family: var(--mono); font-size: 0.78rem; color: var(--faint);
   font-variant-numeric: tabular-nums; margin-top: 0.8rem; margin-bottom: 1.8rem;
 }
+.not-found { padding-block: clamp(2.5rem, 9vh, 7rem); }
+.not-found .meta { margin-bottom: 0.6rem; }
+.not-found-links { display: flex; flex-wrap: wrap; gap: 0.7rem 1.2rem; margin-top: 1.6rem; }
 .term-description { margin-top: 0.35rem; color: var(--muted); }
 .term-description + .articlemeta { margin-top: 0.45rem; }
 .breadcrumb {
