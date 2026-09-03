@@ -10,7 +10,7 @@
       {{- if $archive }}
       <span class="date">{{ .Date.Format "01 / 02" }}</span>
       <span class="title">{{ .LinkTitle }}</span>
-      <span class="tag">{{ with .GetTerms "notes" }}{{ (index . 0).LinkTitle }}{{ end }}</span>
+      {{- with .GetTerms "notes" }}<span class="tag u-dot" data-pos="{{ (index . 0).LinkTitle }}">{{ (index . 0).LinkTitle }}</span>{{ else }}<span class="tag"></span>{{ end }}
       {{- else }}
       <span class="title">{{ .LinkTitle }}</span>
       <span class="date">{{ .Date.Format "01 / 02" }}</span>

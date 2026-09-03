@@ -12,7 +12,7 @@
 {{- if $isPost }}
 <div class="articlemeta">
   {{ .Date.Format "2006 / 01 / 02" }}
-  {{- with .GetTerms "notes" }} &nbsp;·&nbsp; {{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ end }}
+  {{- with .GetTerms "notes" }} &nbsp;·&nbsp; {{ range . }}<a class="u-dot" data-pos="{{ .LinkTitle }}" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ end }}
   &nbsp;·&nbsp; {{ .ReadingTime }} min
 </div>
 {{- end }}

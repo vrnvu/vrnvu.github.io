@@ -3,7 +3,7 @@
 <div class="feat">
   {{- range . }}
   <a class="fe" href="{{ .RelPermalink }}">
-    <span class="fe-pos">{{ with .GetTerms "notes" }}{{ (index . 0).LinkTitle }}{{ end }}</span>
+    {{- with .GetTerms "notes" }}<span class="fe-pos u-dot" data-pos="{{ (index . 0).LinkTitle }}">{{ (index . 0).LinkTitle }}</span>{{ else }}<span class="fe-pos"></span>{{ end }}
     <span class="fe-t">{{ .LinkTitle }}</span>
     <span class="date">{{ .Date.Format "2006 / 01 / 02" }}</span>
   </a>

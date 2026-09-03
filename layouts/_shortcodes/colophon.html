@@ -1,17 +1,33 @@
 {{- $f := partial "cxfacts.html" . -}}
+{{- $paper := slice "ground" "ground-2" "line" "faint" "muted" "ink" -}}
+{{- $book  := slice "taupe" "sage" "grey" "teal" "cobalt" "butter" "peri" "brick" "olive" -}}
+{{- $pos   := slice (slice "attention" "brick") (slice "language" "cobalt") (slice "design" "teal") (slice "trust" "olive") (slice "time" "periwinkle") -}}
 <div class="cx cx-hang">
 {{- range $f }}
   <section>
     <h2>{{ index . 0 }}</h2>
-    <dl>
+    <div class="cx-body"><dl class="cx-kv">
     {{- range index . 1 }}
       <dt class="{{ index . 2 }}">{{ index . 0 }}</dt><dd>{{ index . 1 }}</dd>
     {{- end }}
-    </dl>
+    </dl></div>
   </section>
 {{- end }}
   <section>
-    <h2>colour</h2>
-    <div class="ramp">{{ range slice "ground" "ground-2" "line" "faint" "muted" "ink" "accent" }}<span style="background:var(--{{.}})" title="--{{.}}"></span>{{ end }}</div>
+    <h2>color</h2>
+    <div class="cx-body cx-colour">
+    <dl class="cx-ramps">
+      <dt>paper</dt>
+      <dd><div class="u-ramp">{{ range $paper }}<span style="background:var(--{{ . }})" title="--{{ . }}"></span>{{ end }}</div></dd>
+      <dt>notebook</dt>
+      <dd><div class="u-ramp">{{ range $book }}<span style="background:var(--nb-{{ . }})" title="--nb-{{ . }}"></span>{{ end }}</div></dd>
+    </dl>
+    <p class="cx-note">notebook colors are the actual colors of the notebook I write by hand :)</p>
+    <dl class="cx-pos">
+    {{- range $pos }}
+      <dt class="u-dot" data-pos="{{ index . 0 }}">{{ index . 0 }}</dt><dd>{{ index . 1 }}</dd>
+    {{- end }}
+    </dl>
+    </div>
   </section>
 </div>

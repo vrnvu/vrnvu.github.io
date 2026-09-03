@@ -3,7 +3,7 @@
   <a href="{{ (site.GetPage "/notes").RelPermalink }}">notes</a><span>/</span>
   <span>{{ .Title }}</span>
 </nav>
-<h1>{{ .Title }}</h1>
+<h1 class="u-rule" data-pos="{{ .LinkTitle }}">{{ .Title }}</h1>
 {{- with .Description }}<p class="term-description">{{ . }}</p>{{ end }}
 <div class="articlemeta">{{ len .Pages }}</div>
 {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}

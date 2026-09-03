@@ -1,5 +1,5 @@
 ---
-title: "the library"
+title: "library"
 aliases: ["/links/"]
 showdate: false
 ---

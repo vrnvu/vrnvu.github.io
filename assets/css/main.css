@@ -14,6 +14,18 @@
   --line:     oklch(89% 0.009 80);
   --accent:   oklch(50% 0.125 45);
 
+  /* notebook palette, read off the FOCUS agenda cover */
+  --nb-taupe:  oklch(53% 0.014 62);
+  --nb-sage:   oklch(63% 0.055 158);
+  --nb-grey:   oklch(56% 0.008 70);
+  --nb-teal:   oklch(58% 0.068 166);
+  --nb-cobalt: oklch(51% 0.165 262);
+  --nb-butter: oklch(93% 0.078 100);
+  --nb-olive:  oklch(73% 0.092 110);
+  --nb-blush:  oklch(86% 0.042 42);
+  --nb-peri:   oklch(71% 0.095 276);
+  --nb-brick:  oklch(56% 0.160 32);
+
   --mono:  'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
 
@@ -131,9 +143,19 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 /* ---------- masthead ---------- */
 .masthead {
   display: flex; flex-wrap: wrap; align-items: baseline;
-  justify-content: space-between; gap: 0.6rem 2rem; margin-bottom: 2.4rem;
+  justify-content: space-between; gap: 0.6rem 2rem; margin-bottom: 3rem;
 }
-.wordmark { font-size: 2.25rem; font-weight: 600; letter-spacing: -0.022em; line-height: 1; text-decoration: none; }
+.sitenav { padding-bottom: 0.45rem; }
+.wordmark {
+  font-size: clamp(2.6rem, 7.5vw, 4.75rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  text-decoration: none;
+}
+@supports (text-box: trim-both cap alphabetic) {
+  .wordmark { text-box: trim-both cap alphabetic; }
+}
 .wordmark:hover { color: inherit; }
 .sitenav { display: flex; flex-wrap: wrap; gap: 1.15rem; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
 .sitenav a { text-decoration-color: transparent; }
@@ -211,8 +233,7 @@ section { margin-bottom: 3.2rem; }
   .position-card, .positions > ul > li:nth-child(odd) .position-card { min-height: 0; padding: 1.1rem 0; }
 }
 .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.3em 2.5rem; }
-.notes li { display: grid; grid-template-columns: 1em 1fr; align-items: baseline; }
-.notes li::before { content: ""; width: 0.34em; height: 0.34em; background: var(--faint); align-self: center; }
+.notes li { margin: 0; }
 
 /* ---------- library ---------- */
 .layer { margin-bottom: 2.4rem; }
@@ -316,29 +337,35 @@ pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
 }
 
 /* ---------- colophon ---------- */
-.cx dl { display: grid; margin: 0; }
-.cx dt { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+.cx-kv, .cx-ramps, .cx-pos { display: grid; margin: 0; }
 .cx dd { margin: 0; }
-.cx dt.zero { color: var(--accent); }
-.cx dt.serif { font-family: var(--serif); font-size: 1.05rem; color: var(--ink); }
-.cx dt.mono  { font-size: 0.9rem; color: var(--ink); }
+.cx dt, .cx-kv dt { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+.cx-kv dt.zero { color: var(--accent); }
+.cx-kv dt.serif { font-family: var(--serif); font-size: 1.05rem; color: var(--ink); }
+.cx-kv dt.mono  { font-size: 0.9rem; color: var(--ink); }
 .cx h2 { font-size: 0.7rem; font-family: var(--mono); letter-spacing: 0.16em;
   text-transform: uppercase; color: var(--faint); font-weight: 500; }
-.ramp { display: flex; height: 2.4rem; border-radius: 3px; overflow: hidden;
-  box-shadow: inset 0 0 0 1px oklch(50% 0 0 / 0.2); }
-.ramp span { flex: 1; }
 
 
 .cx-hang { margin-top: 1.5rem; }
 .cx-hang section { margin-bottom: 2.4rem; }
 .cx-hang h2 { margin: 0 0 0.7rem; }
-.cx-hang dl { grid-template-columns: minmax(0, 13rem) 1fr; gap: 0.45em 1.5rem; align-items: baseline; }
+.cx-hang .cx-kv { grid-template-columns: minmax(0, 13rem) 1fr; gap: 0.45em 1.5rem; align-items: baseline; }
 @media (width >= 62rem) {
   .cx-hang section { display: grid; grid-template-columns: 7rem 1fr; gap: 2rem; }
   .cx-hang h2 { margin: 0.35rem 0 0; text-align: right; }
-  .cx-hang .ramp { grid-column: 2; }
 }
 
+
+/* colophon: the colour section reuses .u-ramp and .u-dot */
+/* one grid for the whole section body, so the swatch column lines up
+   and nothing needs a per-child grid-column patch */
+.cx-colour { display: grid; grid-template-columns: minmax(0, 13rem) 1fr; gap: 0.6em 1.5rem; align-items: center; }
+.cx-ramps { grid-column: 1 / -1; grid-template-columns: subgrid; gap: inherit; align-items: center; }
+.cx-pos { grid-column: 2; grid-template-columns: max-content max-content; gap: 0.24em 0.9rem; margin-top: 0.5rem; }
+.cx-pos dt, .cx-pos dd { font-family: var(--mono); font-size: 0.78rem; }
+.cx-pos dd { color: var(--faint); }
+.cx-note { grid-column: 2; font-size: 0.95rem; color: var(--muted); max-width: 46ch; margin-top: 0.6rem; }
 
 /* ---------- footer ---------- */
 .sitefoot {
@@ -348,3 +375,50 @@ pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
 }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+
+/* ══════════════════════════════════════════════════════════════
+   COLOUR SYSTEM
+   The notebook palette, one colour per position.
+   `data-pos` sets --pos-color. The shapes below just read it, so
+   any of them can be dropped on any element without a specificity
+   fight and without knowing which position it is.
+   ══════════════════════════════════════════════════════════════ */
+
+[data-pos="attention"] { --pos-color: var(--nb-brick);  }
+[data-pos="language"]   { --pos-color: var(--nb-cobalt); }
+[data-pos="design"]     { --pos-color: var(--nb-teal);   }
+[data-pos="trust"]      { --pos-color: var(--nb-olive);  }
+[data-pos="time"]       { --pos-color: var(--nb-peri);   }
+
+/* u-dot — a small square before inline text */
+.u-dot { position: relative; padding-left: 0.85em; }
+.u-dot::before {
+  content: ""; position: absolute; left: 0; top: 0.42em;
+  width: 0.42em; height: 0.42em; border-radius: 1px;
+  background: var(--pos-color, var(--faint));
+}
+
+
+/* u-rule — a short bar under a heading */
+.u-rule::after {
+  content: ""; display: block; width: 2.4rem; height: 4px;
+  border-radius: 2px; margin-top: 0.5rem;
+  background: var(--pos-color, var(--line));
+}
+
+/* u-ramp — a strip of swatches. one child per colour. */
+.u-ramp { display: flex; height: 1.6rem; border-radius: 3px; overflow: hidden;
+  box-shadow: inset 0 0 0 1px oklch(50% 0 0 / 0.2); }
+.u-ramp > * { flex: 1; }
+
+/* the bar every page carries: the whole set */
+.cwbar { display: block; height: 6px; width: 100%; }
+.cwbar > span { display: block; height: 100%; width: 100%;
+  background: linear-gradient(to right,
+    var(--nb-taupe) 0 11%, var(--nb-sage) 11% 22%, var(--nb-grey) 22% 30%,
+    var(--nb-teal) 30% 42%, var(--nb-cobalt) 42% 52%, var(--nb-butter) 52% 66%,
+    var(--nb-peri) 66% 74%, var(--nb-brick) 74% 86%, var(--nb-olive) 86% 100%); }
+.layout { padding-top: calc(var(--pad) - 6px); }
+
+

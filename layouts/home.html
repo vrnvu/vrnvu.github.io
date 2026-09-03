@@ -11,12 +11,8 @@
   <div class="sechead"><h2>notes</h2><span class="aside">positions</span></div>
   <ul class="notes">
     {{- range (site.GetPage "/notes").Pages.ByWeight }}
-      {{- $term := . }}
       {{- if not .Pages }}{{ continue }}{{ end }}
-      {{- if not .Pages }}{{ continue }}{{ end }}
-    <li><a href="{{ .RelPermalink }}">
-        {{ .LinkTitle }}
-      </a></li>
+    <li><a class="u-dot" data-pos="{{ .LinkTitle }}" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
     {{- end }}
   </ul>
 </section>
