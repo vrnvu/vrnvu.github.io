@@ -211,12 +211,15 @@ section { margin-bottom: 3.2rem; }
 .positions > ul > li { min-width: 0; border-bottom: 1px solid var(--line); }
 .positions > ul > li:nth-child(odd) { border-right: 1px solid var(--line); }
 .positions > ul > li:last-child { grid-column: 1 / -1; border-right: 0; }
+.positions { --card-x: 1.2rem; }
 .position-card {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; gap: 0.65rem 1rem;
-  min-height: 10rem; padding: 1.35rem 1.4rem; color: inherit; text-decoration: none;
+  min-height: 10rem; padding: 1.35rem var(--card-x); color: inherit; text-decoration: none;
   transition: color 120ms linear, background-color 120ms linear;
 }
-.positions > ul > li:nth-child(odd) .position-card { padding-left: 0; }
+/* left column keeps its padding so the hover box is inset on both sides, and is
+   pulled out by the same amount so the text still sits on the measure */
+.positions > ul > li:nth-child(odd) .position-card { margin-left: calc(var(--card-x) * -1); }
 .positions > ul > li:last-child .position-card { min-height: auto; }
 .position-title { font-size: 1.32rem; font-weight: 600; letter-spacing: -0.016em; }
 .position-meaning { grid-column: 1 / -1; max-width: 30ch; }
@@ -230,7 +233,7 @@ section { margin-bottom: 3.2rem; }
   .archive .entry { padding-block: 0.35em; }
   .positions > ul { grid-template-columns: minmax(0, 1fr); }
   .positions > ul > li:nth-child(odd) { border-right: 0; }
-  .position-card, .positions > ul > li:nth-child(odd) .position-card { min-height: 0; padding: 1.1rem 0; }
+  .position-card { min-height: 0; padding: 1.1rem var(--card-x); }
 }
 .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.3em 2.5rem; }
 .notes li { margin: 0; }
