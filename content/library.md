@@ -2,13 +2,16 @@
 title: "library"
 aliases: ["/links/"]
 showdate: false
+proseclass: library
 ---
 
-A long-term collection of texts I revisit.  
+A long-term collection of texts I revisit, in five layers. Culture is the foundation; everything else stands on it.
 
-Five layers: **Programming** (implementation), **Tests** (quality) , **Engineering Process** (structure), **Culture** (foundation), and **Others** (misc high-quality references).
-
----
+- programming: how we implement ideas
+- tests: quality, design, verification
+- engineering process: how the work is structured
+- culture: the foundation
+- others: high quality, fits nowhere else
 
 ## Programming
 How we implement ideas

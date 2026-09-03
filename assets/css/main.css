@@ -236,9 +236,13 @@ section { margin-bottom: 3.2rem; }
 .notes li { margin: 0; }
 
 /* ---------- library ---------- */
-.layer { margin-bottom: 2.4rem; }
-.layer h2 { font-size: 1em; }
-.layer > p:first-of-type { font-family: var(--mono); font-size: 0.72rem; color: var(--faint); }
+/* the paragraph straight after a heading is that layer's caption */
+.prose--library h2 { font-size: 1.05rem; margin-top: 2.4rem; }
+.prose--library h2 + p {
+  font-family: var(--mono); font-size: 0.72rem; color: var(--faint);
+  letter-spacing: 0.02em; margin-top: 0.35em;
+}
+.prose--library h2 + p + ul { margin-top: 0.9em; }
 
 /* ---------- prose ---------- */
 .prose > * + * { margin-top: 0.8em; }

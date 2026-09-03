@@ -17,7 +17,7 @@
 </div>
 {{- end }}
 
-<div class="prose">{{ .Content }}</div>
+<div class="prose{{ with .Params.proseclass }} prose--{{ . }}{{ end }}">{{ .Content }}</div>
 
 {{- if $isPost }}
 <nav class="sitefoot meta" aria-label="Previous and next" style="border-top:1px solid var(--line);margin-top:2.6rem;padding-top:1.1rem">
