@@ -4,17 +4,19 @@ date: 2022-05-06T00:00:00+00:00
 notes: ["time"]
 aliases: ["/posts/engineers-gardeners/"]
 ---
+I have let go of the idea that software development is planning and execution.
 
-We need to let go of the idea that software development is about planning and execution.
 > Never forget, agile is here to save management, not software.
 
-## Software development as an act of gardening rather than architecting:
+## Gardening, not architecting
 
-- Planting seeds: Just as gardeners start with seeds, we begin with initial ideas or prototypes. We cultivate these ideas, allowing them to grow and evolve.
-- Tending the garden: We set up our infrastructure and build pipelines to nourish our code, much like watering plants and providing nutrients.
-- Adapting to changes: We face challenges like bugs and incidents, similar to dealing with pests or weather conditions in a garden. We adjust and care for our software as it matures.
-- Growing new features: As our product evolves, we cultivate new features or adjust existing ones. As planting new seeds or grafting branches to ensure the garden continues to thrive.
+The metaphor I keep coming back to is a garden:
 
-By thinking of ourselves as gardeners, we focus on nurturing software through its life cycle. We prepare the soil, plant seeds, and guide their growth, adapting as needed and celebrating the results.
+- planting seeds: I start with an idea or a prototype and let it grow into something
+- tending: infrastructure and build pipelines are the watering and the feeding
+- adapting: bugs and incidents are pests and weather. I deal with them as they arrive
+- growing: a new feature is a new seed, or a branch grafted onto something already alive
 
-This approach aligns with our values of creativity, simplicity, and human-centered design. We create an ecosystem where ideas can flourish.
+What I like about it is the ending. An architect finishes a building. A gardener never finishes anything, and I have never once shipped something that was finished.
+
+It changed what I pay attention to. Soil before blueprints, and whether the thing survives me being away for a week.

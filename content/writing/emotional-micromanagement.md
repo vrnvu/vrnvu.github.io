@@ -3,7 +3,6 @@ title: "emotional micromanagement"
 date: 2022-08-12T16:33:00+00:00
 notes: ["trust"]
 ---
-
 Examples of Micromanagement and Emotional Micromanagement
 
 ## Classic micromanagement:
@@ -26,4 +25,4 @@ Examples of Micromanagement and Emotional Micromanagement
 - They act as unasked-for coaches and psychologists, pushing employees to "find their passion".
 - They take pleasure in correcting how others manage mental health or soft skills.
 - They will OKR your personal life: *"When was the last time you saw your mom? How did it make you feel? Can I help you? Let me help you!*.
-- They are never satisfied with your well-being. yYu must grind harder, achieve more, smile wider.
+- They are never satisfied with your well-being. You must grind harder, achieve more, smile wider.

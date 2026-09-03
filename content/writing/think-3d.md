@@ -4,26 +4,22 @@ date: 2022-01-12T00:00:00+00:00
 notes: ["time"]
 aliases: ["/posts/think-3d/"]
 ---
-
-Traffic goes up, performance goes down, and the team reaches for one of two levers:
+Every time I have watched traffic go up and performance go down, the team reached for one of two levers:
 
 - horizontal scaling, adding more instances
 - vertical scaling, buying bigger machines
 
 Pause for a moment. Did you notice something missing? If not, you might be seeing in 2D.
 
-Both levers treat the symptom. Both assume the application is already as fast as it can
-be. That assumption costs money, adds moving parts, and slows the team down.
+Both treat the symptom. Both assume the application is already as fast as it can be, and I have almost never found that to be true. The assumption costs money, adds moving parts, and slows everyone down.
 
-There is a third dimension. Optimize the application. Think in 3D.
+So I try to remember the third dimension. Optimize the application. Think in 3D.
 
 ## The third dimension
 
-Application work often pays out far better than infrastructure work. An index can move a
-query by orders of magnitude. A cache can take most of the load off the database. Going
-from O(n²) to O(n log n) changes what is possible, not just what is fast.
+In my experience application work pays out far better than infrastructure work. An index moved a query by orders of magnitude for me. A cache took most of the load off a database. Going from O(n²) to O(n log n) changed what was possible, not just what was fast.
 
-Below that there is a whole layer most teams never touch:
+Under that there is a layer I did not know existed for years:
 
 - allocation patterns, arenas, bump allocators
 - short-lived allocations and the GC pauses they cause
@@ -33,12 +29,11 @@ Below that there is a whole layer most teams never touch:
 - pointer chasing that wrecks cache locality
 - struct-of-arrays instead of array-of-structs, when the access pattern asks for it
 
-These compound. A real improvement in code efficiency means far fewer servers, a smaller
-system, and room to grow into.
+These compound. A real improvement in code efficiency means far fewer servers, a smaller system, and room to grow into.
 
 ## Why the third dimension is overlooked
 
-It needs different skills:
+It asks for skills I had to go and learn:
 
 - reading code for bottlenecks
 - profiling before and after instead of guessing
@@ -46,28 +41,23 @@ It needs different skills:
 - the CPU, the memory hierarchy, the kernel
 - how the components actually interact
 
-Most teams either don't have those skills or don't reward them. Buying hardware is easier
-than fixing the code, and nobody gets in trouble for it. Invest in the
-[skills](https://www.brendangregg.com) instead.
+Most teams I have been on either did not have those skills or did not reward them. Buying hardware is easier than fixing code, and nobody gets in trouble for it. I would rather spend the time on the [skills](https://www.brendangregg.com).
 
 ## Measure first, then optimize
 
-Measure first. Profile the application and find the real
-[bottlenecks](https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/TIGER_STYLE.md#performance):
+I measure first. I profile and look for the real [bottlenecks](https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/TIGER_STYLE.md#performance):
 
 - query performance
 - allocation patterns
 - CPU by function
 - network I/O
 
-Then fix the biggest one. A single good optimization usually beats several
-infrastructure changes.
+Then I fix the biggest one. One good optimization has usually beaten several infrastructure changes for me.
 
 ## Optimization compounds
 
-Each improvement makes the next one easier. The code gets smaller, the system gets
-easier to reason about, and the costs stop surprising you.
+Each improvement made the next one easier. The code got smaller, the system got easier to hold in my head, and the bill stopped surprising me.
 
-When you think in 3D you stop scaling and start [evolving](/writing/engineers-gardeners/).
+That is the part I did not expect: thinking in 3D stopped feeling like scaling and started feeling like [gardening](/writing/engineers-gardeners/).
 
 Think in 3D.

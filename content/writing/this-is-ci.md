@@ -4,42 +4,40 @@ date: 2025-10-21T00:00:00+00:00
 notes: ["trust"]
 aliases: ["/posts/this-is-ci/"]
 ---
+A pipeline can pass every test and still miss what broke. I have watched it happen more than once: bump a library version, change an environment variable, edit a path in a workflow. Everything green, and none of it covered the thing I actually did.
 
-Last month, a developer updated a library version. The application worked fine in development, but production crashed at 2 AM. The deployment pipeline had passed all tests—but it hadn't tested the actual change. This is why most CI fails: it tests code, not changes. When CI fails, production breaks, teams lose trust, and changes become dangerous.
+That is what changed how I think about CI. I used to treat it as running the tests on GitHub. Now I treat it as noticing when something changed. Tests tell me the code is right; CI is that, made [continuous](https://graydon2.dreamwidth.org/1597.html).
 
-Most teams think CI is about running tests on GitHub. They're wrong. CI is about correctness and detecting changes automatically. We test to have correct code and detect changes, and CI is that process being [continuous](https://graydon2.dreamwidth.org/1597.html).
+Everyone having the same code, tagged and released, on a setup that reproduces, are [consequences](https://matklad.github.io/2024/03/22/basic-things.html) of CI. I like them. They are not the point.
 
-That the team has the same code, versioned with tags and releases, the same functional and reproducible setup, are [consequences](https://matklad.github.io/2024/03/22/basic-things.html) of CI.
+## What I try to test
 
-## What Can We Test?
+CI starts working for me when every change makes a test fail. Pipelines, environments and tooling are how I get there, not the thing I am after.
 
-Continuous Integration succeeds when every change becomes visible through failing tests. Everything else—pipelines, environments, tools—are just means to this end.
+So I test [everything](https://kobzol.github.io/rust/2025/03/25/just-write-a-test-for-it.html) I can: code, operations, environments, migrations and rollbacks. GitHub itself, the releases and tags and workflows. Observability, the logs and the metrics. Binary size.
 
-Test [everything](https://kobzol.github.io/rust/2025/03/25/just-write-a-test-for-it.html): code, operations, environments, migrations and rollbacks. Test GitHub: releases, tags and workflows. Test observability: logs and metrics. Test binary size and lines of code.
+I keep linting and formatting inside the test rather than beside it. Same with benchmarks, so a performance regression fails like anything else. I test the Docker setup. I test the pipelines, so that a change to a script or an action gets caught by the thing it changed.
 
-Make linting and formatting part of the test, not separate steps. Make benchmarks part of the test: regression performance test. Test Docker and environment setup, automate everything and verify it. Test CI/CD pipelines: that scripts, actions and workflows work after changes.
+If it can break my workflow, I want it tested.
 
-Everything that can break your workflow must be tested automatically.
+What I am aiming at:
 
-When CI works properly:
-- If we change our environment from AWS to Azure, a test must fail.
-- If we update the version of a library and something breaks, a test must fail.
-- If we change a path in a pipeline, a test must fail.
-- If we run a migration script and we forgot a prerequisite, a test must fail.
-- If the code does something with logs or metrics that we didn't expect, a test must fail.
+- move from AWS to Azure, a test fails
+- bump a library and something breaks, a test fails
+- change a path in a pipeline, a test fails
+- run a migration and forget a prerequisite, a test fails
+- emit a log or metric I did not expect, a test fails
 
-The limit is set by you and your team. The time you have and how good you are at programming.
+My limit is time and how good I am at this. Yours will be somewhere else.
 
-Now let's see how this works in practice. The most common scenario is when a software engineer adds new behavior.
+## Detecting changes in practice
 
-## Detecting Changes in Practice
+So how do I make a test fail for code that has no test yet? Coverage.
 
-How do we detect this change? How do you make a test fail when introducing new untested code? This is where code coverage comes in.
+Coverage does not measure correctness, and it does not tell me how complete my testing is. It tells me which lines the tests execute. That turns out to be enough, because when I add or remove code the number moves. I fail the build when it drops below a threshold, and then a change has to be dealt with instead of merged quietly. Google's [risk-driven testing](https://googletesting-test.blogspot.com/2014/05/testing-on-toilet-risk-driven-testing.html) points the same instinct at where to spend the effort.
 
-Code coverage doesn't measure code correctness, or how "complete" testing is, only what code is being executed by tests. When you add or remove code, coverage changes. We can create a test that fails if coverage drops below a threshold. This automatically ensures any change is detected and must be managed. This aligns with the [risk-driven testing approach](https://googletesting-test.blogspot.com/2014/05/testing-on-toilet-risk-driven-testing.html) that emphasizes testing the areas that matter most.
-
-Similar ideas apply to removing or changing behavior. The key is making any change visible through tests.
+The same trick works for removing or changing behaviour. What I want is for the change to be visible.
 
 ## This is CI
 
-If something changes, a test must fail or force us to add a check! Read this sentence ten times. This is CI.
+If something changes, a test must fail or force me to add a check. I have read that sentence back to myself a lot. For me, that is CI.

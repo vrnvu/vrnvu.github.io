@@ -1,0 +1,29 @@
+{{- /* Everything the colophons quote is measured here, so nothing can drift. */ -}}
+{{- $posts := where site.RegularPages "Section" "writing" }}
+{{- $words := 0 }}{{ $longest := 0 }}{{ $longestTitle := "" }}
+{{- $domains := slice }}{{ $links := 0 }}
+{{- range $posts }}
+  {{- $words = add $words .WordCount }}
+  {{- if gt .WordCount $longest }}{{ $longest = .WordCount }}{{ $longestTitle = .LinkTitle }}{{ end }}
+  {{- range findRE `https?://([a-z0-9.-]+)` .RawContent }}
+    {{- $links = add $links 1 }}
+    {{- $h := replaceRE `^https?://(?:www\.)?([a-z0-9.-]+).*$` "$1" . }}
+    {{- $domains = $domains | append $h }}
+  {{- end }}
+{{- end }}
+{{- $oldest := "" }}{{ $newest := "" }}
+{{- with sort $posts "Date" "asc" }}{{ $oldest = (index . 0).Date.Format "2006" }}{{ end }}
+{{- with sort $posts "Date" "desc" }}{{ $newest = (index . 0).Date.Format "2006" }}{{ end }}
+{{- $notes := 0 }}{{ with site.GetPage "/notes" }}{{ range .Pages }}{{ if .Pages }}{{ $notes = add $notes 1 }}{{ end }}{{ end }}{{ end }}
+{{- $lib := 0 }}{{ with site.GetPage "/library" }}{{ $lib = len (findRE `(?m)^- \[` .RawContent) }}{{ end }}
+{{- $cssBytes := 0 }}{{ $tokens := 0 }}
+{{- with resources.Get "css/main.css" }}
+  {{- $cssBytes = len .Content }}
+  {{- $tokens = len (findRE `--[a-z0-9-]+:\s*oklch` .Content) }}
+{{- end }}
+{{- return dict
+  "posts" (len $posts) "words" $words "longest" $longest "longestTitle" $longestTitle
+  "oldest" $oldest "newest" $newest "years" (add 1 (sub (int $newest) (int $oldest)))
+  "notes" $notes "library" $lib "links" $links "domains" (len (uniq $domains))
+  "cssBytes" $cssBytes "tokens" $tokens "scripts" 0 "thirdParties" 1 "typefaces" 2
+}}

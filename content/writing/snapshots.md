@@ -4,60 +4,43 @@ date: 2025-10-21T00:02:00+00:00
 notes: ["trust"]
 aliases: ["/posts/snapshots/"]
 ---
-Your test suite passes. Your coverage is 90%. You deploy to production. Your software breaks.
+Your suite passes. Coverage is 90%. You deploy. It breaks.
 
-Traditional testing measures the wrong things. It counts lines of code covered, not bugs prevented. It tests components in isolation, not how they interact in the real world. It catches the bugs you expect, not the ones that actually matter.
+Coverage counted lines for me, not bugs. Unit tests checked pieces on their own, not how they behaved together, and they only caught the cases I had already thought of. The best way to avoid a bug is to [not write it](https://www.teamten.com/lawrence/programming/dont-write-bugs.html), but I keep writing them, so I want tests that actually find them.
 
-You ship correctness bugs that unit tests never catch. The best way to avoid bugs is to [not write them in the first place](https://www.teamten.com/lawrence/programming/dont-write-bugs.html)—but when you do, you need tests that actually catch them.
+Most people treat testing as assertions on business rules. That is a small part of it. As I said in [this is ci](/writing/this-is-ci/), correctness needs validating too, and [assertions](/writing/invariants/) plus the three methods below are how I do it.
 
-Most developers think testing is about writing assertions on business rules. This is not the full picture. As mentioned in [this is ci](/writing/this-is-ci/), we need to validate correctness as well. [Assertions](/writing/invariants/) combined with the methods we are going to see are the tool for that.
+## Unit tests are not enough
 
-- **Snapshot tests** catch API contract changes and fix tests automatically. 
-- **Property tests** validate invariants, preconditions, and postconditions across thousands of random inputs.
-- **Simulation tests** catch complex interactions that only appear under specific sequences of operations.
+The pyramid puts unit tests at the base. I think that is backwards. Isolated tests missed the interactions that broke things in production for me. Mock-heavy tests checked my mocks. I have sat at 100% coverage and still shipped a correctness bug, which is the worst version of it, because the number told me I was safe.
 
-Together, they catch correctness bugs that traditional unit testing misses.
+matklad says it better than I can in [unit and integration tests](https://matklad.github.io/2022/07/04/unit-and-integration-tests.html): unit tests are fast and they miss what matters. His [how to test](https://matklad.github.io/2021/05/31/how-to-test.html) is the methodology I follow. Test the right thing at the right level instead of testing everything at the smallest one. [Testing on the Toilet](https://testing.googleblog.com/2007/01/introducing-testing-on-toilet.html) had the culture right; the wrong kind of testing still buys you false confidence. Google's [risk-driven testing](https://googletesting-test.blogspot.com/2014/05/testing-on-toilet-risk-driven-testing.html) comes at it from the other side: spend the effort where being wrong costs the most.
 
-## Unit Tests Are Bad
+## Correctness is hard
 
-The testing pyramid—with unit tests at the base—is fundamentally flawed. Unit tests give you false confidence because they test code in isolation, missing the complex interactions that cause real-world failures.
+By correctness I mean the program cannot reach an invalid state, whatever the input, whatever the path. Any piece of state can be corrupted, overflowed, or misused.
 
-- **Isolated testing** misses integration bugs that only appear when components interact.
-- **Mock-heavy tests** test your mocks, not your actual code.
-- **High coverage** doesn't mean high quality—you can have 100% coverage and still ship correctness bugs.
-- **False confidence** leads to deploying untested code paths.
+Where I have seen the violations come from:
 
-As the [Testing on the Toilet](https://testing.googleblog.com/2007/01/introducing-testing-on-toilet.html) series emphasized, testing culture matters—but the wrong kind of testing gives false confidence. This aligns with the [analysis of unit vs integration tests](https://matklad.github.io/2022/07/04/unit-and-integration-tests.html): unit tests are fast but miss the interactions that cause real failures.
+- type and data misuse: a `u8` wrapping from 255 back to 0, a string treated as a number
+- out-of-bounds access: reads and writes past an array boundary, undefined behaviour, sometimes a security hole
+- reference safety: dangling or null references, crashes, quiet corruption. Rust puts rails around this one
 
-Focus on integration tests that encompass real-world scenarios and interactions. Test the system as a whole, not just individual pieces in isolation.
+What I defend with:
 
-We need a good [testing methodology](https://matklad.github.io/2021/05/31/how-to-test.html), where the key is testing the right things at the right level—not just testing everything at the unit level.
+- invariants: properties that must hold at a given point. "no balance is ever negative". "a reference never points to freed memory". Break one and you are in an impossible state
+- types: they try to make invalid states unrepresentable, but most type systems are not strong enough. An `int` will not stop a division by zero or keep an index in range
+- [assertions](https://typesanitizer.com/blog/assertions.html): the runtime checks that carry the invariants your types cannot express
 
-## The Real Problem: Correctness is Hard
+The broader version of this is [error handling](https://typesanitizer.com/blog/errors.html): make the bad state unreachable instead of catching it after it happens.
 
-Correctness means your program cannot reach an impossible or invalid state—no matter what inputs or code paths are taken. Every piece of state in your program can be corrupted, overflowed, or misused.
+Snapshot, property and simulation testing make those violations visible.
 
-**The three main sources of correctness violations:**
-- **Type/Data Misusage:** Using data in ways that violate its intended purpose, like numeric overflow (e.g., `u8` wraps from 255 back to 0) or treating a string as a number, leading to logical errors or security vulnerabilities.
-- **Out-of-Bounds Access:** Reading or writing outside array bounds causes undefined behavior and can crash your program or open security holes.
-- **Reference Safety:** Dangling or null references cause pointer errors, crashes, or strange data corruption. Modern languages (like Rust) put correctness "rails" around reference usage.
+## Snapshot testing
 
-**How we defend against these correctness problems:**
-- **Invariants**—properties that must always be true at specific points in your program—like "all account balances must be non-negative" or "references never point to freed memory." Violate an invariant, and your program enters an impossible state.
-- **Types** try to make certain invalid states unrepresentable, but most languages' types aren't strong enough to eliminate all possible incorrect states. An `int` type can't prevent accidental division by zero or ensure an array index is always valid.
-- **Assertions** are runtime checks (e.g., `assert!(index < array.len())`) that enforce invariants the type system cannot represent.
+A snapshot test captures the output of something and compares it against a stored copy. I find it best on API contracts, using [insta](https://docs.rs/insta/latest/insta/) in Rust.
 
-As [this analysis](https://typesanitizer.com/blog/assertions.html) shows, assertions are crucial for catching correctness violations that types cannot prevent.
-
-Snapshot, property, and simulation testing make invisible state changes, edge cases, and subtle invariant violations visible.
-
-## Snapshot Testing
-
-Snapshot testing captures the output of a function or component and compares it to a previously stored version to detect unintended changes. This is particularly powerful for API contract validation using tools like [insta](https://docs.rs/insta/latest/insta/) in Rust.
-
-When APIs change their response format, your tests break even if the change is intentional. You need to manually update every test that checks the response structure, or your tests fail on every API evolution.
-
-Consider an API that returns user data. Traditional testing requires manual maintenance when the API response changes:
+The problem it solved for me was maintenance. Change a response format and every test that spells out the shape breaks, whether or not the change was intentional:
 
 ```rust
 #[test]
@@ -71,52 +54,46 @@ fn test_user_api_traditional() {
 }
 ```
 
-A snapshot test captures the entire response and compares it to a stored snapshot, automatically detecting any changes:
+Capture the whole thing instead:
 
 ```rust
 #[test]
 fn test_user_api_as_snapshot() {
     let response = get_user(123);
     assert_eq!(response.status, 200);
-    
+
     // Automatically detects any changes to the response structure
     insta::assert_snapshot!(response.data);
 }
 ```
 
-Snapshot tests automatically detect any changes to your API responses and let you review them before accepting. When you run tests, snapshot tools show you the exact differences and let you accept or reject changes, making API evolution explicit and intentional. This catches both intentional changes (which you can approve) and unintended changes (which you can reject). This approach is used extensively by companies like [Jane Street](https://blog.janestreet.com/testing-with-expectations/) for testing complex systems.
+The tool shows you the diff and you accept or reject it. **That makes API evolution explicit instead of accidental.** Jane Street calls this [testing with expectations](https://blog.janestreet.com/testing-with-expectations/) and runs it on everything up to [hardware designs](https://blog.janestreet.com/using-ascii-waveforms-to-test-hardware-designs/).
 
-This aligns with the [risk-driven testing approach](https://googletesting-test.blogspot.com/2014/05/testing-on-toilet-risk-driven-testing.html), which emphasizes testing the areas that matter most for correctness.
+## Property testing
 
-## Property Testing
+A property test states something that should always hold, then throws generated inputs at it until it does not. [proptest](https://proptest-rs.github.io/proptest/) is the one I reach for.
 
-Property testing defines general properties or invariants that a function should satisfy, then generates a wide range of random inputs to verify these properties hold. This approach uncovers edge cases that traditional example-based testing misses, as demonstrated by [proptest](https://proptest-rs.github.io/proptest/) in Rust.
-
-Human-written tests only cover the cases you think of. Property tests generate thousands of random inputs, finding edge cases you never considered.
-
-Property tests generate thousands of random inputs, finding edge cases you never considered. Your payment system might work fine with amounts under $1000, but what happens with $2,147,483,647 (integer overflow)? Property tests find these correctness violations automatically.
-
-**Example:** Testing a payment system with property tests using [proptest](https://proptest-rs.github.io/proptest/):
+My hand-written tests only ever covered the cases I thought of. The payment code was fine under $1000. What about 2,147,483,647?
 
 ```rust
 #[cfg(test)]
 mod tests {
     use proptest::prelude::*;
-    
+
     proptest! {
         #[test]
         fn test_payment_amount_properties(
             amount in 0..i32::MAX
         ) {
             let payment = Payment::new(amount);
-            
+
             // Property: payment amount should never be negative
             prop_assert!(payment.amount() >= 0);
-            
+
             // Property: payment should handle edge cases without overflow
             let doubled = payment.amount() * 2;
             prop_assert!(doubled >= payment.amount());
-            
+
             // This will catch integer overflow with large numbers
             // like 2,147,483,647 (i32::MAX)
         }
@@ -124,34 +101,24 @@ mod tests {
 }
 ```
 
-Property tests validate that your invariants hold across thousands of random operations, automatically finding edge cases that break your contracts. This technique is particularly effective when combined with [fuzz testing](https://github.com/rust-fuzz/cargo-fuzz) for comprehensive input validation.
+That found overflow, and array sizes I never tried, and combinations I would never have written by hand. [Look at real bugs](https://typesanitizer.com/blog/bug-analysis.html) and most of them need a specific combination before they show at all. Pair it with [fuzzing](https://github.com/rust-fuzz/cargo-fuzz) when the input space is wide.
 
-Property tests catch bugs that only appear with specific input combinations—like integer overflow with large numbers or memory corruption with specific array sizes.
+## Simulation testing
 
-As [this bug analysis](https://typesanitizer.com/blog/bug-analysis.html) demonstrates, many correctness bugs only appear under specific input conditions that traditional testing misses.
-
-## Simulation Testing
-
-Simulation testing creates a model that mimics system behavior to test how it responds under various conditions. It extends property testing to complex sequences of operations, testing system behavior in scenarios difficult to reproduce in real-world testing, as described in [deterministic simulation testing](https://notes.eatonphil.com/2024-08-20-deterministic-simulation-testing.html).
-
-Some bugs only appear under specific sequences of operations. A simple property test might miss the interaction between operations that causes the bug.
-
-Generate random sequences of operations (add, remove, count, etc.), execute operations on both implementation and model, verify invariants hold after each operation, and test complex interaction patterns that simple property tests miss.
-
-**Example:** Testing a bounded array with simulation testing:
+Some bugs only showed up in a particular sequence of operations, and a property test on one call never found them. So you build a model, generate random sequences, run them against both the model and the real thing, and check the invariants after every step. Phil Eaton's [deterministic simulation testing](https://notes.eatonphil.com/2024-08-20-deterministic-simulation-testing.html) is the best introduction I know.
 
 ```rust
 #[cfg(test)]
 mod tests {
     use proptest::prelude::*;
-    
+
     proptest! {
         #[test]
         fn test_bounded_array_simulation(
             operations in prop::collection::vec(any::<Operation>(), 0..1000)
         ) {
             let mut array = BoundedArray::new(100);
-            
+
             for op in operations {
                 match op {
                     Operation::Push(item) => {
@@ -175,21 +142,17 @@ mod tests {
 }
 ```
 
-[TigerBeetle](https://tigerbeetle.com/blog/2025-02-13-a-descent-into-the-vortex/) uses simulation testing extensively to validate their database invariants under complex operation sequences. Their approach, detailed in [A Descent into the Vortex](https://tigerbeetle.com/blog/2025-02-13-a-descent-into-the-vortex/), demonstrates how simulation testing can catch bugs that traditional testing misses.
+It also sidesteps the [database teardown](https://calpaterson.com/against-database-teardown.html) problem. You exercise real interactions without rebuilding the world between every test.
 
-This approach addresses the [database testing challenges](https://calpaterson.com/against-database-teardown.html) of avoiding the complexity of database teardown while still testing real interactions.
+[TigerBeetle](https://www.amplifypartners.com/blog-posts/why-tigerbeetle-is-the-most-interesting-database-in-the-world) runs this against their database invariants under sequences no human would write, and their [descent into the vortex](https://tigerbeetle.com/blog/2025-02-13-a-descent-into-the-vortex/) shows how far it goes. A simulation can run for hours and cover millions of combinations, and it is the only thing here that has ever found me an ordering bug.
 
-Simulation tests catch complex bugs that only appear under specific sequences of operations. They're especially powerful for concurrent data structures where timing and order matter.
+## Putting it together
 
-Simulation tests can run for hours, testing millions of operation combinations that would be impossible to test manually.
+- snapshot tests catch changes to contracts and to output
+- property tests catch broken invariants, preconditions and postconditions
+- simulation tests walk a tree of states you would never enumerate
 
-## How to Build Software That Doesn't Break
-
-- **Snapshot tests** catch API changes and test logic. 
-- **Property tests** catch invariants, precondition and postcondition errors.
-- **Simulation tests** run complex interactions to cover a tree of possible states.
-
-But the real power comes from combining them with assertions that make impossible states impossible:
+None of it worked for me without assertions underneath:
 
 ```zig
 pub fn push(array: *BoundedArray, item: T) void {
@@ -200,16 +163,6 @@ pub fn push(array: *BoundedArray, item: T) void {
 }
 ```
 
-Assertions make impossible states impossible. Tests make changes visible. Together, they create software that maintains correctness and doesn't break.
+Assertions make impossible states impossible. Tests make changes visible. CI makes both somebody's problem before it becomes a user's problem.
 
-This approach aligns with the [error handling philosophy](https://typesanitizer.com/blog/errors.html): make errors impossible rather than just catching them after they occur.
-
-## The Testing Methodology That Actually Works
-
-Snapshot, property, and simulation testing don't just catch bugs—they make impossible states impossible. When combined with good CI and assertions, every change becomes visible, every assumption gets tested, and every deployment becomes predictable. Your code maintains correctness under all conditions.
-
-- **CI** makes changes visible through failing tests.
-- **Assertions** make impossible states impossible.
-- **Advanced testing** catches complex scenarios that traditional testing misses.
-
-You ship software that doesn't break. This is how companies like [TigerBeetle](https://www.amplifypartners.com/blog-posts/why-tigerbeetle-is-the-most-interesting-database-in-the-world) and [Jane Street](https://blog.janestreet.com/using-ascii-waveforms-to-test-hardware-designs/) build reliable systems at scale.
+I still ship bugs. Fewer of them are correctness bugs.

@@ -4,10 +4,9 @@ date: 2025-11-09T00:00:00+00:00
 notes: ["language"]
 aliases: ["/posts/writing-hard-things/"]
 ---
+I've worked on hard problems: implemented AI papers, optimized backend services, chased networking issues in production, databases. Some for work, some for fun.
 
-I've worked on hard problems: implemented AI papers, optimized backend services, troubleshot networking issues in production, databases. Some for work, some for fun.
-
-Building hard things gives you **understanding** and **skills**. Everyone talks too much about understanding. Nobody talks enough about skills. If you don't build hard things, you won't know these skills exist. You won't learn them.
+Building hard things gave me understanding and it gave me skills. Everyone talks about the understanding. Almost nobody talks about the skills. I did not know most of them existed until I built something that needed them.
 
 Understanding:
 
@@ -17,30 +16,29 @@ Skills:
 
 > Know how to solve every problem that has been solved. - Richard Feynman
 
-Write hard things. Build a VM from scratch. Write a compiler. Implement a database. These projects teach you skills you won't develop any other way.
-
+Write hard things. Build a VM from scratch. Write a compiler. Implement a database. I have not found anywhere else that teaches the same things.
 
 ## Easy advice
 
-Most programming advice targets simple and easy problems. This advice will fail.
+Most programming advice is written for easy problems, and every time I took it to a hard one it fell apart.
 
-Try applying "keep functions small" to a complex concurrent and parallel [state machine](https://raft.github.io/raft.pdf). Try applying "use design patterns" when you're optimizing for cache locality. Try applying "write tests first" when you don't know [how to solve](https://en.wikipedia.org/wiki/How_to_Solve_It) the problem yet. It doesn't work.
+I tried "keep functions small" on a concurrent [state machine](https://raft.github.io/raft.pdf). I tried "use design patterns" while optimizing for cache locality. I tried "write tests first" before I knew [how to solve](https://en.wikipedia.org/wiki/How_to_Solve_It) the problem at all. None of it worked.
 
-Traditional unit testing doesn't work for distributed systems or databases. You need [formal methods](https://groups.csail.mit.edu/tds/papers/Lynch/Lifetime_Contributions_Book-1.pdf), [deterministic simulation testing](https://notes.eatonphil.com/2024-08-20-deterministic-simulation-testing.html), [OS-level fault injection](https://antithesis.com), and [deep analysis](https://jepsen.io) that validate correctness.
+Unit testing did not get me far on distributed systems or databases either. What did: [formal methods](https://groups.csail.mit.edu/tds/papers/Lynch/Lifetime_Contributions_Book-1.pdf), [deterministic simulation testing](https://notes.eatonphil.com/2024-08-20-deterministic-simulation-testing.html), [OS-level fault injection](https://antithesis.com), and the kind of [deep analysis](https://jepsen.io) that actually validates correctness.
 
-["Clean code"](https://www.computerenhance.com/p/clean-code-horrible-performance) abstractions that help with simple problems become performance bottlenecks in systems programming. A memory allocator isn't "clean." It can be hard, dirty, and ugly. It has pointer arithmetic, bit manipulation, low-level operations. But it can be [readable](https://arnaudiaz.com/posts/code-readibility/). The code shows what it does, why it does it, what invariants it maintains.
+The ["clean code"](https://www.computerenhance.com/p/clean-code-horrible-performance) abstractions that help on simple problems become the bottleneck in systems programming. A memory allocator isn't clean. It is pointer arithmetic and bit manipulation and low-level operations, and it can still be [readable](/writing/code-readibility/): the code shows what it does, why, and which invariants it holds.
 
-Simplifying a paper is difficult. Implement it first as you understand it. Write tests and benchmarks. Compare it to alternatives. Prove it. Iterate on the [invariants and properties](https://arnaudiaz.com/posts/invariants/) until you minimize them to a successful local minimum. Then simplify by removing state, improving efficiency or performance. If you reach this point, congratulations! You've achieved a new state of the art result for your field. Publish it.
+Simplifying a paper is hard. What has worked for me: implement it first as I understand it, write the tests and the benchmarks, compare it against the alternatives, prove it. Iterate on the [invariants and properties](/writing/invariants/) until you have squeezed them down to a local minimum. Then simplify: remove state, improve efficiency. Get that far and you have a new result. Publish it.
 
-And more: [Workflows](https://temporal.io), manual memory management, concurrency runtimes, network protocols. Writing public APIs for widely adopted tools, debugging and performance tracing. These hard problems need different skills.
+There is more of this around than I expected. Workflows, manual memory management, concurrency runtimes, network protocols. Public APIs for tools other people depend on. Debugging and performance tracing.
 
 ## Hard advice
 
-You can't understand it without implementing it. You can't simplify it without first making it work. You can't test without knowing what correctness means and how to test reliably. You need to profile and debug. You may need to read assembly and target different CPU architectures. You may need to open a math book.
+I could not understand any of it without implementing it. I could not simplify anything before making it work. I could not test until I knew what correctness meant there and how to check it reliably. I profiled and debugged a lot. I read assembly, targeted a second architecture, and opened a maths book more than once.
 
-- **Code**. [Algorithms](https://courses.csail.mit.edu/6.006/fall11/notes.shtml), [CodeForces](https://codeforces.com/blog/entry/125210), [Competitive programming](https://cses.fi/book/index.php), [Project Euler](https://projecteuler.net).
-- **Study**. [Databases](https://15445.courses.cs.cmu.edu/fall2025/), [Distributed Systems](https://pdos.csail.mit.edu/6.824/schedule.html), [OS](https://pdos.csail.mit.edu/6.1810/2024/schedule.html).
-- **Hack**. [Hack](https://www.catb.org/~esr/faqs/hacker-howto.html) PyTorch, React, Kubernetes, Postgres, Kafka...
-- **Write**. Start a blog, share guides, what you learned, help your teammates.
+- code: [algorithms](https://courses.csail.mit.edu/6.006/fall11/notes.shtml), [CodeForces](https://codeforces.com/blog/entry/125210), [competitive programming](https://cses.fi/book/index.php), [Project Euler](https://projecteuler.net)
+- study: [databases](https://15445.courses.cs.cmu.edu/fall2025/), [distributed systems](https://pdos.csail.mit.edu/6.824/schedule.html), [operating systems](https://pdos.csail.mit.edu/6.1810/2024/schedule.html)
+- hack: [hack](https://www.catb.org/~esr/faqs/hacker-howto.html) PyTorch, React, Kubernetes, Postgres, Kafka
+- write: start a blog, share guides, write down what you learned, help your teammates
 
 Write hard things.

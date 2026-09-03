@@ -4,7 +4,7 @@ date: 2021-06-03T19:39:00+00:00
 notes: ["design"]
 ---
 
-## the unix philosophy [1](#fn-1)
+## the unix philosophy [^1]
 
 born from practice, not theory.
 bottom-up. small systems. real interfaces.
@@ -22,7 +22,7 @@ it’s a mindset — simple parts, clean rules, and just enough abstraction.
 3. don't use fancy algorithms unless `n` is huge — and even then, measure.
 4. simple is faster to write, easier to debug.
 5. data structures matter more than algorithms.
-6. there is no rule six. [2](#fn-2)
+6. there is no rule six. [^2]
 
 ---
 
@@ -224,9 +224,5 @@ leave hooks for the next person — which might be you.
 
 ---
 
-1.
-
-based on [taoup](http://www.catb.org/~esr/writings/taoup/html/ch01s06.html)[↩](#fnref-1)
-2.
-
-from [Notes on Programming in C](https://www.lysator.liu.se/c/pikestyle.html)[↩](#fnref-2)
+[^1]: based on [taoup](http://www.catb.org/~esr/writings/taoup/html/ch01s06.html)
+[^2]: from [Notes on Programming in C](https://www.lysator.liu.se/c/pikestyle.html)

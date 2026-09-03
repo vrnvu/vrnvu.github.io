@@ -4,13 +4,12 @@ date: 2022-06-07T00:00:00+00:00
 notes: ["language"]
 aliases: ["/posts/code-readibility/"]
 ---
-
-Two definitions, from one of the best courses I've taken.¹
+Two definitions I picked up from one of the best courses I've taken.¹
 
 - syntax: the rules that say what counts as valid code. punctuation, keywords, structure
 - semantics: what that code means. what it does, what it represents
 
-So readability is syntax that makes semantics obvious.
+Which gave me a definition I still use: readability is syntax that makes semantics obvious.
 
 - not imperative versus functional
 - not tabs, spaces, or where the braces go
@@ -18,7 +17,6 @@ So readability is syntax that makes semantics obvious.
 - whether I'm holding a reference or the thing itself
 - whether a loop mutates what it touches or leaves it alone
 
-A good language makes semantics obvious. A good programmer does it anyway, when the
-language won't.
+A good language makes semantics obvious. When the language won't, I try to do it anyway.
 
 ¹ CS3110, Cornell's OCaml course.

@@ -1,0 +1,17 @@
+{{- $f := partial "cxfacts.html" . -}}
+<div class="cx cx-hang">
+{{- range $f }}
+  <section>
+    <h2>{{ index . 0 }}</h2>
+    <dl>
+    {{- range index . 1 }}
+      <dt class="{{ index . 2 }}">{{ index . 0 }}</dt><dd>{{ index . 1 }}</dd>
+    {{- end }}
+    </dl>
+  </section>
+{{- end }}
+  <section>
+    <h2>colour</h2>
+    <div class="ramp">{{ range slice "ground" "ground-2" "line" "faint" "muted" "ink" "accent" }}<span style="background:var(--{{.}})" title="--{{.}}"></span>{{ end }}</div>
+  </section>
+</div>

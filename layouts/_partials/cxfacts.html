@@ -1,0 +1,26 @@
+{{- $s := partial "sitestats.html" . -}}
+{{- return slice
+  (slice "type"    (slice
+     (slice "Newsreader" "prose" "serif")
+     (slice "IBM Plex Mono" "code, dates, chrome" "mono")))
+  (slice "stack"   (slice
+     (slice "Hugo" (printf "%d pages" (len site.Pages)) "")
+     (slice "stylesheet" (printf "%.1f kB" (div (float $s.cssBytes) 1024)) "")
+     (slice "JavaScript" "none" "zero")
+     (slice "cookies" "none" "zero")
+     (slice "trackers" "none" "zero")
+     (slice "third parties" "Google Fonts, only" "")))
+  (slice "archive" (slice
+     (slice "essays" (printf "%d" $s.posts) "")
+     (slice "words" (lang.FormatNumberCustom 0 $s.words) "")
+     (slice "years" (printf "%d" $s.years) "")
+     (slice "positions" (printf "%d" $s.notes) "")
+     (slice "library" (printf "%d references" $s.library) "")
+     (slice "cited" (printf "%d domains" $s.domains) "")))
+  (slice "words"   (slice
+     (slice "written by" "me" "")
+     (slice "LLM" "spelling and grammar" "")
+     (slice "illustration" "generated" "")))
+  (slice "licence" (slice
+     (slice "text" "CC BY-SA" "")))
+}}

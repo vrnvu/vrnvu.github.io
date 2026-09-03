@@ -4,87 +4,51 @@ date: 2025-10-28T00:00:00+00:00
 notes: ["design"]
 aliases: ["/posts/resource-driven-design/"]
 ---
+I have started designing from resources (CPU, RAM, DISK, NETWORK) instead of from features, frameworks or architecture diagrams, and everything got simpler.
 
-In this post we explore how starting from resources (CPU, RAM, DISK, NETWORK)
-can drive clearer, simpler and more robust system design — rather than beginning
-with features, frameworks or fancy architecture.
-
-Modern software don’t fail because they lack abstractions. They fail because
-they ignore hardware.
+The systems I have seen fail did not fail for lack of abstractions. They failed because nobody was thinking about the hardware underneath.
 
 ## Cultural disconnect
 
-Engineering is about solving a problem in a specific context: time, team,
-budget, tools, and both functional and non-functional requirements.
+Engineering is solving a problem in a context: time, team, budget, tools, and the requirements that are written down plus the ones that are not.
 
-Yet many projects start from features, then pick tools, patterns, and scaling
-strategies without ever asking what hardware they actually need. It's what the
-[Three Big Lies](https://cellperformance.beyond3d.com/articles/2008/03/three-big-lies.html)
-of software engineering called out years ago, abstraction sold as progress.
+Most projects I have joined started from features, then picked tools and patterns and a scaling strategy, and never asked what hardware any of it needed. The [Three Big Lies](https://cellperformance.beyond3d.com/articles/2008/03/three-big-lies.html) called this out years ago: abstraction sold as progress.
 
-Does it even make sense to "design for a million users"? A system running on
-what? With how much memory, how many cores, how fast a disk? As discussed in
-[thinking in 3d](https://arnaudiaz.com/posts/think-3d/) we have to understand
-the full picture.
+I still do not know what "design for a million users" means. Running on what? How much memory, how many cores, how fast a disk? Same thing I was getting at in [thinking in 3d](/writing/think-3d/): I want the whole picture before I pick anything.
 
-Software ultimately spends its time doing one of two things: computing (CPU) or
-dispatching I/O (DISK and NETWORK). By thinking in terms of resources, we draw
-clear boundaries between them. These boundaries make performance and efficiency
-decisions deliberate, not accidental.
+Software spends its time doing one of two things: computing on the CPU, or dispatching I/O to disk and network. Thinking in resources draws the boundary between them, and once I can see the boundary my performance decisions stop being accidental.
 
 ## RAM
 
-A classic bottleneck appears when data no longer fits in memory. The "de facto"
-best practice is to horizontally scale the system with queues, logs, sharding
-and distributed processing tools.
+The bottleneck I hit most often is data no longer fitting in memory. The accepted answer is to scale horizontally with queues, logs, sharding and a distributed processing tool.
 
-But consider the [math](https://github.com/sirupsen/napkin-math).
+I try to do the [math](https://github.com/sirupsen/napkin-math) first.
 
-- 1 GB of RAM costs roughly $2 per month.
-- 1 TB costs around $2000 per month.
+- 1 GB of RAM costs roughly $2 per month
+- 1 TB costs around $2000 per month
 
-Before we reinvent distributed systems, maybe we should ask why is the "best
-practice" more complex, expensive, and harder to maintain than simply buying
-more RAM?
-[Scale, but at what cost?](https://www.usenix.org/system/files/conference/hotos15/hotos15-paper-mcsherry.pdf)
+Before I reinvent distributed systems I want to know why the best practice is more complex, more expensive and harder to maintain than buying more RAM. [Scale, but at what cost?](https://www.usenix.org/system/files/conference/hotos15/hotos15-paper-mcsherry.pdf)
 
 ## CPU
 
-CPU-bound loads are those where data lives entirely in memory:
+A load is CPU-bound when the data lives entirely in memory: read from RAM, compute in RAM, write to RAM. Performance then depends on computation and memory throughput, not I/O. When I optimize one of these it means fewer cache misses, less data movement, less context switching. It has never meant another message broker.
 
-- read from RAM → compute in RAM → write to RAM.
+To stay CPU-bound the data has to be in [RAM](https://people.freebsd.org/~lstewart/articles/cpumemory.pdf). Reach for disk or network, both far more expensive than the CPU, and you are not CPU-bound any more.
 
-Performance depends on computation and memory throughput, not on I/O. Optimizing
-such systems means minimizing cache misses, data movement, and context switching
-— not spinning up more message brokers.
+## The questions I ask now
 
-To stay CPU-bound data must be at least in
-[RAM](https://people.freebsd.org/~lstewart/articles/cpumemory.pdf). If we
-accessed data from DISK or NETWORK, which are more expensive than CPU, we
-wouldn't be CPU-bound anymore.
+Designing from resources left me with smaller questions:
 
-## Ask the Right Questions
+- what resources do we have, and how will they be used?
+- what traffic and data patterns will this see?
+- what do the team already know how to operate?
 
-At a higher level, **resource-driven design** invites simpler questions:
+Once I can answer those, the [architecture](https://www.allthingsdistributed.com/2023/07/building-and-operating-a-pretty-big-storage-system.html) falls out on its own. A system that matches reality instead of aspiration.
 
-- What resources do we have, and how will they be used?
-- What kind of traffic and data patterns will the system face?
-- What skills and tooling does our team already have?
+Looking at it through resources, the submodules show up on their own:
 
-From those answers,
-[architecture](https://www.allthingsdistributed.com/2023/07/building-and-operating-a-pretty-big-storage-system.html)
-emerges naturally. A system that matches reality, not aspiration.
+- read: is it RAM, disk or network, and what are the hardware [limits](https://notes.eatonphil.com/2025-03-27-things-that-go-wrong-with-disk-io.html)?
+- process: where does the computation happen, and which resource does it saturate?
+- write: where does the output go, and can it be batched or buffered to cut syscalls?
 
-Once you view the system through resources, submodules appear on their own.
-
-- **Read**: Is it RAM, DISK, or NETWORK? What are the hardware
-  [limits](https://notes.eatonphil.com/2025-03-27-things-that-go-wrong-with-disk-io.html)?
-- **Process**: Where does the computation happen, and what resource does it
-  saturate?
-- **Write**: Where does the output go? Can we batch or buffer? Can we batch
-  operations to reduce syscalls?
-
-Boundaries follow resources. Thinking in resources helps reveal coupling,
-bottlenecks, and waste. It’s less about
-[imaginary problems](https://blog.cerebralab.com/Imaginary_Problems_Are_the_Root_of_Bad_Software),
-more about physics.
+Boundaries follow resources. Following them is how I find the coupling, the bottleneck and the waste. Less about [imaginary problems](https://blog.cerebralab.com/Imaginary_Problems_Are_the_Root_of_Bad_Software), more about physics.

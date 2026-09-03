@@ -3,13 +3,10 @@ title: "creative space and time"
 date: 2023-04-21T10:06:00+00:00
 notes: ["attention"]
 ---
+Software engineering runs on creativity and problem solving. Some people call it an art. I think the two things I need most for it are space and time.
 
-Software engineering runs on creativity and problem solving. Some people call it an art.
-
-- space: choosing your projects, your methods, your tools. where anything personal in
-  the work comes from
-- time: setting your own pace. when a feature ships, how long you sit with it, whether
-  you get to go back and make it better
+- space: choosing my projects, my methods, my tools. It is where anything of mine ends up in the work
+- time: setting my own pace. When something ships, how long I sit with it, whether I get to go back and make it better
 
 ## For company growth
 

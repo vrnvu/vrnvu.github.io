@@ -4,39 +4,36 @@ date: 2025-10-16T00:00:00+00:00
 notes: ["trust"]
 aliases: ["/posts/dev-log/"]
 ---
+This year I started a development log for my work notes. It made me far more effective. I know what I am doing, who I am doing it with, and what came of it.
 
-This year I started a development log for my work notes. It made me far more effective. I control my work, measure my impact, and keep visibility on what I am doing and with whom.
+Tools support the method. Pick one you will actually use; the method is what does the work.
 
-Tools support the method. Pick one you will use consistently; the method drives results.
+What I would keep if I started again:
 
-Remember:
-- Use tools and adapt them so they feel natural.
-- Simple and easy beats complex and hard.
-- Clarity beats volume.
-- Use references for easy and fast navigation.
-- Keep your notes structured and easy to search.
-- A note is useful if it moves a decision, an action, or a result.
-- A note is useful if you can share it with somebody else.
+- adapt the tool until it feels natural, then stop touching it
+- clarity beats volume
+- use references so navigation is fast
+- a note is useful if it moves a decision, an action or a result
+- a note is useful if you can hand it to somebody else
 
 ## Structure
 
-I use Apple Notes. It is simple. It supports tags, search, and note references. It syncs with my work phone and, most importantly, it works for me.
+I use Apple Notes. It is simple, it has tags and search and note references, it syncs with my work phone, and it works for me.
 
-Folder structure:
-- **WIP**: When I start a task I also start a document under WIP. 
-- **Meetings**: Every meeting has a note. decisions captured, owners named, dates set. (i.e `20251006 - API migration `)
-- **Weekly**: WIP + Meetings for a week.
-- **Monthly**: 4 Weeks.
-- **Resources**: When a WIP is done I move it here. They become stable references.
-- **Success**: Notable outcomes and achievements for career tracking.
+- WIP: when I start a task I start a document
+- Meetings: every meeting gets a note. Decisions captured, owners named, dates set (`20251006 - API migration`)
+- Weekly: WIP plus Meetings for the week
+- Monthly: four weeks
+- Resources: where a WIP goes when it is done. These become stable references
+- Success: notable outcomes, for when review season arrives
 
 ## DIA
 
 I like DIA because it is simple and structured. If you are not familiar with it:
 
-- **Decision**: a choice made. Record the option picked, the alternatives, and the constraint that mattered.
-- **Information**: facts worth keeping. People, context, metrics. No opinions.
-- **Action**: work that changes reality and has a measurable outcome. Start, owner, deadline, definition of done.
+- decision: a choice made. The option picked, the alternatives, the constraint that mattered
+- information: facts worth keeping. People, context, metrics. No opinions
+- action: work that changes something and has a measurable outcome. Start, owner, deadline, definition of done
 
 This is an implementation detail. Take notes in a way that makes sense to you.
 
@@ -88,28 +85,28 @@ DIA
 
 ### When WIP is done
 
-When I finish a task, I move the WIP document to Resources. This creates a stable reference I can search later.
+The document moves to Resources. Now it is a stable reference I can search a year later.
 
-If the notes are useful, I expand them into a guide, runbook, or team document. This turns private notes into shared knowledge that helps others.
+If the notes turn out to be useful to anyone else, I expand them into a guide or a runbook. That is how a private note becomes a team document.
 
-Finally I keep a Success/Initiatives folder to highlight pieces of work where I've overachieved. This is helpful for your career.
+I also keep a Success folder for work I am proud of. Nobody remembers what you did in March when it is November, including you.
 
 ## My day to day
 
-I tried different approaches to keep my notes up to date.
+I tried two ways of keeping this current.
 
-- **Option 1**: On Mondays and Fridays, move information from Weekly to Monthly. 
-- **Option 2**: Update WIP, weekly, and monthly notes daily. 
+- move information from Weekly to Monthly on Mondays and Fridays
+- update WIP, Weekly and Monthly every day
 
-Both work. I use Option 2 because it has less friction. I keep notes up to date. From WIP, move to Weekly; from Weekly, move to Monthly. Because I use references, I do not need to be verbose. If I need details, I jump to the source in Resources.
+Both work. I use the second because it has less friction, and less friction is the only reason any of this survives contact with a busy week. WIP moves to Weekly, Weekly moves to Monthly. Because everything is a reference I do not need to be verbose; if I need the detail I jump to the source in Resources.
 
-The flow: Daily WIP → Weekly summary → Monthly results → Resources (when done). Start with one folder, add others as you need them.
+Start with one folder. Add the others when you feel the need.
 
 ## Results
 
-- I always know who is on what and why.
-- I find decisions, information, and actions fast.
-- I skip more meetings; standups are shorter.
-- I finish more actions with fewer loose ends.
-- I have more quality docs.
-- Success/Initiatives notes make reviews easy.
+- I always know who is on what and why
+- I find decisions, information and actions fast
+- I skip more meetings, and standups are shorter
+- I finish more actions with fewer loose ends
+- I have more docs worth reading
+- Review season is a matter of reading, not remembering

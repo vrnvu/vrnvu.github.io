@@ -271,6 +271,53 @@ pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
 .chroma .hl { background: var(--ground-2) !important; }
 .chroma .lnt, .chroma .ln { color: var(--faint) !important; }
 
+/* ---------- palette, on the colophon ---------- */
+.prose .palette { list-style: none; padding-left: 0; display: grid; gap: 0.35em; }
+.palette li {
+  display: grid;
+  grid-template-columns: 0.9em 0.9em minmax(5.5rem, max-content) max-content max-content;
+  gap: 0 0.9rem;
+  align-items: center;
+  margin: 0;
+}
+.palette li + li { margin-top: 0; }
+.palette .sw {
+  width: 0.9em; aspect-ratio: 1; border-radius: 2px;
+  box-shadow: inset 0 0 0 1px oklch(50% 0 0 / 0.25);
+}
+.palette .pn { font-family: var(--mono); font-size: 0.8rem; }
+.palette code { background: none; padding: 0; font-size: 0.7rem; color: var(--faint); white-space: nowrap; }
+
+@media (width < 34rem) {
+  .palette li { grid-template-columns: 0.9em 0.9em 1fr; }
+  .palette code:last-child { display: none; }
+}
+
+/* ---------- colophon ---------- */
+.cx dl { display: grid; margin: 0; }
+.cx dt { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+.cx dd { margin: 0; }
+.cx dt.zero { color: var(--accent); }
+.cx dt.serif { font-family: var(--serif); font-size: 1.05rem; color: var(--ink); }
+.cx dt.mono  { font-size: 0.9rem; color: var(--ink); }
+.cx h2 { font-size: 0.7rem; font-family: var(--mono); letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--faint); font-weight: 500; }
+.ramp { display: flex; height: 2.4rem; border-radius: 3px; overflow: hidden;
+  box-shadow: inset 0 0 0 1px oklch(50% 0 0 / 0.2); }
+.ramp span { flex: 1; }
+
+
+.cx-hang { margin-top: 1.5rem; }
+.cx-hang section { margin-bottom: 2.4rem; }
+.cx-hang h2 { margin: 0 0 0.7rem; }
+.cx-hang dl { grid-template-columns: minmax(0, 13rem) 1fr; gap: 0.45em 1.5rem; align-items: baseline; }
+@media (width >= 62rem) {
+  .cx-hang section { display: grid; grid-template-columns: 7rem 1fr; gap: 2rem; }
+  .cx-hang h2 { margin: 0.35rem 0 0; text-align: right; }
+  .cx-hang .ramp { grid-column: 2; }
+}
+
+
 /* ---------- footer ---------- */
 .sitefoot {
   border-top: 1px solid var(--line); padding-top: 1.1rem;

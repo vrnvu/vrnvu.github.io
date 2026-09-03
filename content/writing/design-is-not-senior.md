@@ -4,45 +4,43 @@ date: 2025-06-16T00:00:00+00:00
 notes: ["design"]
 aliases: ["/posts/design-is-not-senior/"]
 ---
-Some teams treat architecture as a separate role reserved for "senior" engineers. They draw the diagrams, make the decisions, and pass the work.
+I have worked on teams that treated architecture as a separate role, reserved for "senior" engineers. They drew the diagrams, made the decisions, and handed over the work.
 
-This separation **is a problem**.
+I think that separation is the problem.
 
-Design isn't a reward for experience. It's a skill that improves with practice, not just time. Like any skill, it should be part of the job from the start.
+Design was never a reward for time served. It is a skill, and skills improve with practice. Like any skill I think it belongs in the job from the start.
 
 ## You grow by doing
 
-You don't learn implementation all at once. You start small: an endpoint, a form, a script. Later, you take on a bigger piece: auth, infra, data flows. Eventually, you ship whole services, across teams or markets.
+I did not learn implementation all at once. I started small: an endpoint, a form, a script. Then a bigger piece: auth, infra, a data flow. Eventually whole services across teams.
 
-The work changes in size and scope, but not in kind. Building an endpoint at year one isn't so different from doing it ten years later. The difference is speed, clarity, and autonomy.
+The work changed in size and scope but never in kind. Building an endpoint in year one was not that different from building one in year ten. What changed was how fast I got there and how sure I was on the way.
 
-No one expects you to wait a decade before writing real code. You build early, and you learn as you go.
-
-Design should work the same way.
+Nobody asked me to wait a decade before writing real code. I wrote it early and learned as I went. I think design works the same way.
 
 ## Experience sharpens judgment
 
-As you gain experience, you start to see what the original design missed. Some parts don't hold up under real-world conditions. Others feel more complicated than necessary. You begin to notice patterns:
+With time I started seeing what the original design missed. Some parts did not hold up in production. Others were more complicated than they needed to be. I kept noticing the same things:
 
-- Unclear or outdated requirements  
-- Missing integration or dependency awareness  
-- Unnecessary complexity  
-- Weak technical justification  
-- Tradeoffs made for convenience  
-- Decisions without user feedback
+- unclear or outdated requirements
+- missing integration or dependency awareness
+- unnecessary complexity
+- weak technical justification
+- tradeoffs made for convenience
+- decisions taken without user feedback
 
-These moments matter. They teach you that there isn't just one way to build something. They show you that judgment is learned, not given.
+Those moments were the lesson for me. There was never one way to build the thing, and judgment turned out to be learned rather than handed over.
 
 ## Design is a collaboration
 
-That's why you should design early. Not just write code. Take a problem. Shape it. Talk to people. Make tradeoffs. Write the doc, get feedback, and revise it with care.
+Which is why I try to design early instead of only writing code. Take a problem, shape it, talk to people, make the tradeoffs. Write the doc, get feedback, revise it properly.
 
-In good teams, this is normal. Someone will ask you to help design a small but real component. You'll lead the doc. The team will give input. You'll improve it together.
+On the good teams I have been on this was unremarkable. Someone hands you a small but real component. You lead the doc. The team gives input. It gets better.
 
 ## Design is everyone's responsibility
 
-The goal is simple: your design should lead to the same outcome mine would. You have one year of experience. I have twenty. But the result should be just as solid.
+What I want is for your design to land where mine would. You have one year, I have more, and I would like the result to hold up the same.
 
-Leading doesn't mean doing everything yourself. It means setting the structure, gathering context and guiding collaboration.
+Leading was never doing it all myself. It is setting the structure, gathering the context, and keeping the conversation moving.
 
-A culture that trusts people to grow by doing. That's what good culture looks like.
+A culture that trusts people to grow by doing. That is the whole thing.

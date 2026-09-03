@@ -2,4 +2,5 @@
   <a href="{{ site.Params.github }}" rel="me">github</a>
   <a href="{{ site.Params.linkedin }}" rel="me">linkedin</a>
   {{- with site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">rss</a>{{ end }}
+  {{- with site.GetPage "/colophon" }}<a href="{{ .RelPermalink }}">colophon</a>{{ end }}
 </footer>
