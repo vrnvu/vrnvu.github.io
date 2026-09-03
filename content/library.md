@@ -126,3 +126,7 @@ High-quality references that don’t fit perfectly elsewhere
 - [Programming Feedback for Advanced Beginners](https://robertheaton.com/2019/11/11/pfab1/)
 - [Notes and Impact](https://www.mediavida.com/foro/dev/feda-dev-no-javascript-allowed-643822/2110#63285) — discussions on impact.
 - [Scalability! But at what COST?](https://www.usenix.org/system/files/conference/hotos15/hotos15-paper-mcsherry.pdf)
+
+---
+
+More references in my monthly [log](https://codeberg.org/zaunaidar/log).

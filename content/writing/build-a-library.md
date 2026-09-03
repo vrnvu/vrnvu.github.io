@@ -5,7 +5,7 @@ notes: ["attention"]
 featured: true
 ---
 
-Eight months ago I started dumping everything I read into Apple Notes. Every day. At the end of the month I review it, keep what's worth keeping, merge it into a file, push it to a forge. That's it.
+Eight months ago I started dumping everything I read into Apple Notes. Every day. At the end of the month I review it, keep what's worth keeping, merge it into a file, push it to a [forge](https://codeberg.org/zaunaidar/log). That's it.
 
 I didn't do this to build a "second brain". I wanted to solve a simpler problem: remember what I read.
 
