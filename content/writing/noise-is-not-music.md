@@ -2,6 +2,7 @@
 title: "noise is not music"
 date: 2025-12-11T00:00:00+00:00
 notes: ["attention"]
+featured: true
 aliases: ["/posts/noise-is-not-music/"]
 ---
 

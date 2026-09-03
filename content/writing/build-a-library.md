@@ -2,6 +2,7 @@
 title: "build a library"
 date: 2026-05-24T18:56:00+00:00
 notes: ["attention"]
+featured: true
 ---
 
 Eight months ago I started dumping everything I read into Apple Notes. Every day. At the end of the month I review it, keep what's worth keeping, merge it into a file, push it to a forge. That's it.

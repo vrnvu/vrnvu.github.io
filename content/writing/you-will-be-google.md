@@ -2,6 +2,7 @@
 title: "you will be google"
 date: 2026-01-28T00:00:00+00:00
 notes: ["time"]
+featured: true
 aliases: ["/posts/you-will-be-google/"]
 ---
 

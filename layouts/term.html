@@ -5,7 +5,7 @@
 </nav>
 <h1>{{ .Title }}</h1>
 {{- with .Description }}<p class="term-description">{{ . }}</p>{{ end }}
-<div class="articlemeta">{{ len .Pages }} {{ cond (eq (len .Pages) 1) "essay" "essays" }}</div>
+<div class="articlemeta">{{ len .Pages }}</div>
 {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
 
 {{- with .Pages }}

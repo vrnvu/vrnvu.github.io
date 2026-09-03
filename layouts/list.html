@@ -5,7 +5,7 @@
 {{- $newest := (index (first 1 .) 0).Date.Format "2006" }}
 {{- $oldest := (index (first 1 (sort . "Date" "asc")) 0).Date.Format "2006" }}
 <div class="articlemeta">
-  {{ len . }} {{ cond (eq (len .) 1) "essay" "essays" }}
+  {{ len . }}
   &nbsp;·&nbsp; {{ $oldest }}{{ if ne $oldest $newest }} &ndash; {{ $newest }}{{ end }}
 </div>
 {{- end }}

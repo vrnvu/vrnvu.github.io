@@ -26,12 +26,11 @@
 <section>
   <div class="sechead">
     <h2>writing</h2>
-    <span class="aside">{{ len . }} {{ cond (eq (len .) 1) "essay" "essays" }}</span>
+    {{- $oldest := (index (first 1 (sort . "Date" "asc")) 0).Date.Format "2006" }}
+    <span class="aside">{{ len . }} since {{ $oldest }}</span>
   </div>
-  {{ partial "writinglist.html" (dict "pages" (first 9 .)) }}
-  {{- if gt (len .) 9 }}
-  <a class="more" href="{{ (site.GetPage "/writing").RelPermalink }}">all {{ len . }} essays &rarr;</a>
-  {{- end }}
+  {{ partial "featured.html" (dict "pages" (where . "Params.featured" true)) }}
+  <a class="more" href="{{ (site.GetPage "/writing").RelPermalink }}">all {{ len . }} &rarr;</a>
 </section>
 {{- end }}
 {{ end }}

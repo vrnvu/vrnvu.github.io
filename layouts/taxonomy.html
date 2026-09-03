@@ -8,7 +8,7 @@
       <a class="position-card" href="{{ .RelPermalink }}">
         <span class="position-title">{{ .LinkTitle }}</span>
         <span class="position-meaning">{{ .Description }}</span>
-        <span class="position-action">{{ len .Pages }} {{ cond (eq (len .Pages) 1) "essay" "essays" }} <span aria-hidden="true">&rarr;</span></span>
+        <span class="position-action">{{ len .Pages }} <span aria-hidden="true">&rarr;</span></span>
       </a>
     </li>
     {{- end }}

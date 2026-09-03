@@ -2,6 +2,7 @@
 title: "jujutsu techniques"
 date: 2025-12-17T00:00:00+00:00
 notes: ["language"]
+featured: true
 aliases: ["/posts/jujutsu-techniques/"]
 ---
 

@@ -2,6 +2,7 @@
 title: "writing hard things"
 date: 2025-11-09T00:00:00+00:00
 notes: ["language"]
+featured: true
 aliases: ["/posts/writing-hard-things/"]
 ---
 I've worked on hard problems: implemented AI papers, optimized backend services, chased networking issues in production, databases. Some for work, some for fun.

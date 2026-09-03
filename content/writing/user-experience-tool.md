@@ -2,6 +2,7 @@
 title: "user experience is the tool"
 date: 2026-01-26T00:00:00+00:00
 notes: ["design"]
+featured: true
 aliases: ["/posts/user-experience-tool/"]
 ---
 

@@ -2,6 +2,7 @@
 title: "visibility and collaboration"
 date: 2025-06-03T00:00:00+00:00
 notes: ["trust"]
+featured: true
 aliases: ["/posts/visibility-collaboration/"]
 ---
 Software engineering is collaborative whether I like it or not.

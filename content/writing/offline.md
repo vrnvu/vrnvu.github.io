@@ -2,6 +2,7 @@
 title: "offline"
 date: 2026-05-08T14:24:00+00:00
 notes: ["language"]
+featured: true
 ---
 
 If my development environment needs the internet to work, that's a dependency bug.
