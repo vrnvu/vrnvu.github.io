@@ -1,9 +1,9 @@
 ---
-title: "design is not a senior priviliege"
+title: "design is not a senior privilege"
 date: 2025-06-16T00:00:00+00:00
 notes: ["design"]
 featured: true
-aliases: ["/posts/design-is-not-senior/"]
+aliases: ["/posts/design-is-not-senior/", "/writing/design-is-not-senior/"]
 ---
 I have worked on teams that treated architecture as a separate role, reserved for "senior" engineers. They drew the diagrams, made the decisions, and handed over the work.
 

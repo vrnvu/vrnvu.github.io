@@ -1,9 +1,9 @@
 ---
-title: "writing hard things"
+title: "write hard things"
 date: 2025-11-09T00:00:00+00:00
 notes: ["language"]
 featured: true
-aliases: ["/posts/writing-hard-things/"]
+aliases: ["/posts/writing-hard-things/", "/writing/writing-hard-things/"]
 ---
 I've worked on hard problems: implemented AI papers, optimized backend services, chased networking issues in production, databases. Some for work, some for fun.
 
@@ -27,7 +27,7 @@ I tried "keep functions small" on a concurrent [state machine](https://raft.gith
 
 Unit testing did not get me far on distributed systems or databases either. What did: [formal methods](https://groups.csail.mit.edu/tds/papers/Lynch/Lifetime_Contributions_Book-1.pdf), [deterministic simulation testing](https://notes.eatonphil.com/2024-08-20-deterministic-simulation-testing.html), [OS-level fault injection](https://antithesis.com), and the kind of [deep analysis](https://jepsen.io) that actually validates correctness.
 
-The ["clean code"](https://www.computerenhance.com/p/clean-code-horrible-performance) abstractions that help on simple problems become the bottleneck in systems programming. A memory allocator isn't clean. It is pointer arithmetic and bit manipulation and low-level operations, and it can still be [readable](/writing/code-readibility/): the code shows what it does, why, and which invariants it holds.
+The ["clean code"](https://www.computerenhance.com/p/clean-code-horrible-performance) abstractions that help on simple problems become the bottleneck in systems programming. A memory allocator isn't clean. It is pointer arithmetic and bit manipulation and low-level operations, and it can still be [readable](/writing/code-readability/): the code shows what it does, why, and which invariants it holds.
 
 Simplifying a paper is hard. What has worked for me: implement it first as I understand it, write the tests and the benchmarks, compare it against the alternatives, prove it. Iterate on the [invariants and properties](/writing/invariants/) until you have squeezed them down to a local minimum. Then simplify: remove state, improve efficiency. Get that far and you have a new result. Publish it.
 

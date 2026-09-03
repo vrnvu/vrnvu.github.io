@@ -24,7 +24,7 @@ By correctness I mean the program cannot reach an invalid state, whatever the in
 Where I have seen the violations come from:
 
 - type and data misuse: a `u8` wrapping from 255 back to 0, a string treated as a number
-- out-of-bounds access: reads and writes past an array boundary, undefined behaviour, sometimes a security hole
+- out-of-bounds access: reads and writes past an array boundary, undefined behavior, sometimes a security hole
 - reference safety: dangling or null references, crashes, quiet corruption. Rust puts rails around this one
 
 What I defend with:

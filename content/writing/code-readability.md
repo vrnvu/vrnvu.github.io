@@ -1,8 +1,8 @@
 ---
-title: "code readibility"
+title: "code readability"
 date: 2022-06-07T00:00:00+00:00
 notes: ["language"]
-aliases: ["/posts/code-readibility/"]
+aliases: ["/posts/code-readibility/", "/writing/code-readibility/"]
 ---
 Two definitions I picked up from one of the best courses I've taken.¹
 

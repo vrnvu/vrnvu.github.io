@@ -36,7 +36,7 @@ So how do I make a test fail for code that has no test yet? Coverage.
 
 Coverage does not measure correctness, and it does not tell me how complete my testing is. It tells me which lines the tests execute. That turns out to be enough, because when I add or remove code the number moves. I fail the build when it drops below a threshold, and then a change has to be dealt with instead of merged quietly. Google's [risk-driven testing](https://googletesting-test.blogspot.com/2014/05/testing-on-toilet-risk-driven-testing.html) points the same instinct at where to spend the effort.
 
-The same trick works for removing or changing behaviour. What I want is for the change to be visible.
+The same trick works for removing or changing behavior. What I want is for the change to be visible.
 
 ## This is CI
 
