@@ -1,0 +1,25 @@
+{{- $id := printf "editor-example-%d" .Ordinal -}}
+<figure class="editor-example" aria-labelledby="{{ $id }}-caption">
+  <fieldset class="editor-example__controls">
+    <legend>Editor signals</legend>
+    <label><input class="editor-example__syntax" type="checkbox"> Syntax colors</label>
+    <label><input class="editor-example__diagnostics" type="checkbox" checked> Diagnostics</label>
+    <label><input class="editor-example__changes" type="checkbox" checked> Git changes</label>
+  </fieldset>
+  <div class="editor-example__filename">TodoHandler.java</div>
+  <div class="editor-example__viewport" tabindex="0" role="region" aria-label="Java example with inline diagnostics and Git markers. Scroll horizontally if needed.">
+    <div class="editor-example__lines">
+      <div class="editor-example__line"><span class="editor-example__number" aria-hidden="true">1</span><span class="editor-example__gutter"></span><code><span class="ed-keyword">public final class</span> <span class="ed-type">TodoHandler</span> {</code></div>
+      <div class="editor-example__line"><span class="editor-example__number" aria-hidden="true">2</span><span class="editor-example__gutter"></span><code>    <span class="ed-keyword">public</span> <span class="ed-type">String</span> <span class="ed-function">complete</span>(<span class="ed-type">String</span> title) {</code></div>
+      <div class="editor-example__line editor-example__line--warning"><span class="editor-example__number" aria-hidden="true">3</span><span class="editor-example__gutter"><span class="editor-example__git editor-example__git--added" role="img" aria-label="Line 3 added" title="Added line">+</span></span><code>        <span class="ed-type">String</span> normalizedTitle = title.<span class="ed-function">trim</span>();</code><span class="editor-example__diagnostic"><span aria-hidden="true">△</span> Warning: unused local variable</span></div>
+      <div class="editor-example__line"><span class="editor-example__number" aria-hidden="true">4</span><span class="editor-example__gutter"></span><code> </code></div>
+      <div class="editor-example__line"><span class="editor-example__number" aria-hidden="true">5</span><span class="editor-example__gutter"><span class="editor-example__git editor-example__git--deleted" role="img" aria-label="A line was deleted before line 5" title="Deleted line before this line">▸</span></span><code>        <span class="ed-keyword">if</span> (title.<span class="ed-function">isBlank</span>()) {</code></div>
+      <div class="editor-example__line"><span class="editor-example__number" aria-hidden="true">6</span><span class="editor-example__gutter"></span><code>            <span class="ed-keyword">return</span> <span class="ed-string">"Untitled"</span>;</code></div>
+      <div class="editor-example__line"><span class="editor-example__number" aria-hidden="true">7</span><span class="editor-example__gutter"></span><code>        }</code></div>
+      <div class="editor-example__line editor-example__line--error"><span class="editor-example__number" aria-hidden="true">8</span><span class="editor-example__gutter"><span class="editor-example__git editor-example__git--modified" role="img" aria-label="Line 8 modified" title="Modified line">│</span></span><code>        <span class="ed-keyword">return</span> <span class="ed-number">42</span>;</code><span class="editor-example__diagnostic"><span aria-hidden="true">×</span> Error: int cannot be converted to String</span></div>
+      <div class="editor-example__line"><span class="editor-example__number" aria-hidden="true">9</span><span class="editor-example__gutter"></span><code>    }</code></div>
+      <div class="editor-example__line"><span class="editor-example__number" aria-hidden="true">10</span><span class="editor-example__gutter"></span><code>}</code></div>
+    </div>
+  </div>
+  <figcaption id="{{ $id }}-caption">Illustrative editor view. Change the visual signals; the code stays the same.</figcaption>
+</figure>

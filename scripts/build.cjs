@@ -88,9 +88,10 @@ async function render(file) {
     svg += part.svg
     x += part.width
   }
+  const separator = topics?.length >= 3 ? ' · ' : '  ·  '
   metadata(date)
   for (const topic of topics || []) {
-    metadata('  ·  ')
+    metadata(separator)
     svg +=
       '<rect x="' +
       x +
@@ -100,7 +101,7 @@ async function render(file) {
     x += 28
     metadata(topic)
   }
-  metadata('  ·  ' + minutes + ' min')
+  metadata(separator + minutes + ' min')
   if (x > 1150 || size < 40) throw Error('Card overflow: ' + title)
   await sharp(Buffer.from(svg + '</svg>'), { density: 216 })
     .resize(1200, 630)
