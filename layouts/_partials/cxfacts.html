@@ -5,11 +5,11 @@
      (slice "IBM Plex Mono" "code, dates, chrome" "mono")))
   (slice "stack"   (slice
      (slice "Hugo" (printf "%d pages" (len site.Pages)) "")
-     (slice "stylesheet" (printf "%.1f kB" (div (float $s.cssBytes) 1024)) "")
+     (slice "stylesheet" (printf "%.1f KiB" (div (float $s.cssBytes) 1024)) "")
      (slice "JavaScript" "none" "zero")
      (slice "cookies" "none" "zero")
      (slice "trackers" "none" "zero")
-     (slice "third parties" "Google Fonts, only" "")))
+     (slice "third parties" "none" "zero")))
   (slice "archive" (slice
      (slice "writing" (printf "%d" $s.posts) "")
      (slice "words" (lang.FormatNumberCustom 0 $s.words) "")
