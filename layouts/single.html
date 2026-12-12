@@ -20,7 +20,8 @@
 <div class="prose{{ with .Params.proseclass }} prose--{{ . }}{{ end }}">{{ .Content }}</div>
 
 {{- if $isPost }}
-<nav class="sitefoot meta" aria-label="Previous and next" style="border-top:1px solid var(--line);margin-top:2.6rem;padding-top:1.1rem">
+{{ partial "related.html" . }}
+<nav class="sitefoot meta neighbors" aria-label="Previous and next">
   {{- with .PrevInSection }}<a href="{{ .RelPermalink }}">&larr; {{ .LinkTitle }}</a>{{ end }}
   {{- with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }} &rarr;</a>{{ end }}
 </nav>
