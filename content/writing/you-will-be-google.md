@@ -6,7 +6,7 @@ featured: true
 aliases: ["/posts/you-will-be-google/"]
 ---
 
-Early in my career I worked with a Google team on an open-source project. **I
+Early in my career, I worked with a Google team on an open-source project. **I
 didn't like it**. Strict reviews, rigid style, heavy testing discipline.
 Everything felt slow and overengineered. A waste of time. I moved on, and
 everyone said the obvious thing: you’re not Google, you don’t need to do what
@@ -33,12 +33,12 @@ scale, edge cases stop being edges. **A billion requests is next Thursday.**
 You gain an intuition that’s hard to explain and slow to acquire. Maybe you’ll
 never have that volume. Even without volume, time applies pressure.
 
-Most objections come from not seeing the forest because of the trees. You may
+Most objections come from not seeing the forest for the trees. You may
 not understand why using assertion libraries is discouraged in Go. It looks
 arbitrary, ideological, pointless. But the
 [reasons](https://matttproud.com/blog/posts/testing-frameworks-and-mini-languages.html)
 are not for today. They are for two, five, ten years from now. You don’t plant a
-tree to enjoy its shadow.
+tree to enjoy its shade.
 
 No. You’re not Google. But given enough time, you will face similar problems:
 scale, rotation, decay, loss of context. Not in size, but in complexity. Entropy

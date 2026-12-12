@@ -8,7 +8,7 @@ A pipeline can pass every test and still miss what broke. I have watched it happ
 
 That is what changed how I think about CI. I used to treat it as running the tests on GitHub. Now I treat it as noticing when something changed. Tests tell me the code is right; CI is that, made [continuous](https://graydon2.dreamwidth.org/1597.html).
 
-Everyone having the same code, tagged and released, on a setup that reproduces, are [consequences](https://matklad.github.io/2024/03/22/basic-things.html) of CI. I like them. They are not the point.
+A shared codebase, tagged releases and a reproducible setup are [consequences](https://matklad.github.io/2024/03/22/basic-things.html) of CI. I like them. They are not the point.
 
 ## What I try to test
 
@@ -34,7 +34,7 @@ My limit is time and how good I am at this. Yours will be somewhere else.
 
 So how do I make a test fail for code that has no test yet? Coverage.
 
-Coverage does not measure correctness, and it does not tell me how complete my testing is. It tells me which lines the tests execute. That turns out to be enough, because when I add or remove code the number moves. I fail the build when it drops below a threshold, and then a change has to be dealt with instead of merged quietly. Google's [risk-driven testing](https://googletesting-test.blogspot.com/2014/05/testing-on-toilet-risk-driven-testing.html) points the same instinct at where to spend the effort.
+Coverage does not measure correctness, and it does not tell me how complete my testing is. It tells me which lines the tests execute. That turns out to be enough, because when I add or remove code, the number moves. I fail the build when it drops below a threshold, and then a change has to be dealt with instead of merged quietly. Google's [risk-driven testing](https://googletesting-test.blogspot.com/2014/05/testing-on-toilet-risk-driven-testing.html) points the same instinct at where to spend the effort.
 
 The same trick works for removing or changing behavior. What I want is for the change to be visible.
 

@@ -27,13 +27,13 @@ I try to do the [math](https://github.com/sirupsen/napkin-math) first.
 - 1 GB of RAM costs roughly $2 per month
 - 1 TB costs around $2000 per month
 
-Before I reinvent distributed systems I want to know why the best practice is more complex, more expensive and harder to maintain than buying more RAM. [Scale, but at what cost?](https://www.usenix.org/system/files/conference/hotos15/hotos15-paper-mcsherry.pdf)
+Before I reinvent distributed systems, I want to know why the best practice is more complex, more expensive and harder to maintain than buying more RAM. [Scale, but at what cost?](https://www.usenix.org/system/files/conference/hotos15/hotos15-paper-mcsherry.pdf)
 
 ## CPU
 
 A load is CPU-bound when the data lives entirely in memory: read from RAM, compute in RAM, write to RAM. Performance then depends on computation and memory throughput, not I/O. When I optimize one of these it means fewer cache misses, less data movement, less context switching. It has never meant another message broker.
 
-To stay CPU-bound the data has to be in [RAM](https://people.freebsd.org/~lstewart/articles/cpumemory.pdf). Reach for disk or network, both far more expensive than the CPU, and you are not CPU-bound any more.
+To stay CPU-bound, the data has to be in [RAM](https://people.freebsd.org/~lstewart/articles/cpumemory.pdf). Reach for disk or network, both far more expensive than the CPU, and you are not CPU-bound anymore.
 
 ## The questions I ask now
 
@@ -41,7 +41,7 @@ Designing from resources left me with smaller questions:
 
 - what resources do we have, and how will they be used?
 - what traffic and data patterns will this see?
-- what do the team already know how to operate?
+- what does the team already know how to operate?
 
 Once I can answer those, the [architecture](https://www.allthingsdistributed.com/2023/07/building-and-operating-a-pretty-big-storage-system.html) falls out on its own. A system that matches reality instead of aspiration.
 

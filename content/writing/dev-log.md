@@ -20,7 +20,7 @@ What I would keep if I started again:
 
 I use Apple Notes. It is simple, it has tags and search and note references, it syncs with my work phone, and it works for me.
 
-- WIP: when I start a task I start a document
+- WIP: when I start a task, I start a document
 - Meetings: every meeting gets a note. Decisions captured, owners named, dates set (`20251006 - API migration`)
 - Weekly: WIP plus Meetings for the week
 - Monthly: four weeks
@@ -98,7 +98,7 @@ I tried two ways of keeping this current.
 - move information from Weekly to Monthly on Mondays and Fridays
 - update WIP, Weekly and Monthly every day
 
-Both work. I use the second because it has less friction, and less friction is the only reason any of this survives contact with a busy week. WIP moves to Weekly, Weekly moves to Monthly. Because everything is a reference I do not need to be verbose; if I need the detail I jump to the source in Resources.
+Both work. I use the second because it has less friction, and less friction is the only reason any of this survives contact with a busy week. WIP moves to Weekly, Weekly moves to Monthly. Because everything is a reference, I do not need to be verbose; if I need the details, I jump to the source in Resources.
 
 Start with one folder. Add the others when you feel the need.
 

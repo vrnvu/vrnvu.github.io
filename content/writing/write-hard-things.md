@@ -5,7 +5,7 @@ notes: ["language"]
 featured: true
 aliases: ["/posts/writing-hard-things/", "/writing/writing-hard-things/"]
 ---
-I've worked on hard problems: implemented AI papers, optimized backend services, chased networking issues in production, databases. Some for work, some for fun.
+I've worked on hard problems: implementing ideas from AI papers, optimizing backend services, chasing networking issues in production and working on databases. Some for work, some for fun.
 
 Building hard things gave me understanding and it gave me skills. Everyone talks about the understanding. Almost nobody talks about the skills. I did not know most of them existed until I built something that needed them.
 
@@ -35,9 +35,9 @@ There is more of this around than I expected. Workflows, manual memory managemen
 
 ## Hard advice
 
-I could not understand any of it without implementing it. I could not simplify anything before making it work. I could not test until I knew what correctness meant there and how to check it reliably. I profiled and debugged a lot. I read assembly, targeted a second architecture, and opened a maths book more than once.
+I could not understand any of it without implementing it. I could not simplify anything before making it work. I could not test until I knew what correctness meant there and how to check it reliably. I profiled and debugged a lot. I read assembly, targeted a second architecture, and opened a math book more than once.
 
-- code: [algorithms](https://courses.csail.mit.edu/6.006/fall11/notes.shtml), [CodeForces](https://codeforces.com/blog/entry/125210), [competitive programming](https://cses.fi/book/index.php), [Project Euler](https://projecteuler.net)
+- code: [algorithms](https://courses.csail.mit.edu/6.006/fall11/notes.shtml), [Codeforces](https://codeforces.com/blog/entry/125210), [competitive programming](https://cses.fi/book/index.php), [Project Euler](https://projecteuler.net)
 - study: [databases](https://15445.courses.cs.cmu.edu/fall2025/), [distributed systems](https://pdos.csail.mit.edu/6.824/schedule.html), [operating systems](https://pdos.csail.mit.edu/6.1810/2024/schedule.html)
 - hack: [hack](https://www.catb.org/~esr/faqs/hacker-howto.html) PyTorch, React, Kubernetes, Postgres, Kafka
 - write: start a blog, share guides, write down what you learned, help your teammates

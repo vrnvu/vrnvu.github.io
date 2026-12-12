@@ -9,7 +9,7 @@ I have worked on teams that treated architecture as a separate role, reserved fo
 
 I think that separation is the problem.
 
-Design was never a reward for time served. It is a skill, and skills improve with practice. Like any skill I think it belongs in the job from the start.
+Design was never a reward for time served. It is a skill, and skills improve with practice. I think design belongs in the job from the start.
 
 ## You grow by doing
 
@@ -21,7 +21,7 @@ Nobody asked me to wait a decade before writing real code. I wrote it early and 
 
 ## Experience sharpens judgment
 
-With time I started seeing what the original design missed. Some parts did not hold up in production. Others were more complicated than they needed to be. I kept noticing the same things:
+With time, I started seeing what the original design missed. Some parts did not hold up in production. Others were more complicated than they needed to be. I kept noticing the same things:
 
 - unclear or outdated requirements
 - missing integration or dependency awareness
@@ -36,7 +36,7 @@ Those moments were the lesson for me. There was never one way to build the thing
 
 Which is why I try to design early instead of only writing code. Take a problem, shape it, talk to people, make the tradeoffs. Write the doc, get feedback, revise it properly.
 
-On the good teams I have been on this was unremarkable. Someone hands you a small but real component. You lead the doc. The team gives input. It gets better.
+On the good teams I have been on, this was unremarkable. Someone hands you a small but real component. You lead the doc. The team gives input. It gets better.
 
 ## Design is everyone's responsibility
 

@@ -64,6 +64,6 @@ def process(numbers):
   assert len(numbers) > 0 # precondition
 ```
 
-TigerBeetle calls this [it takes two to contract](https://tigerbeetle.com/blog/2023-12-27-it-takes-two-to-contract/). Both halves catch bugs the other one misses, and [looking at real bugs](https://typesanitizer.com/blog/bug-analysis.html) most of them need a specific set of conditions before they appear at all.
+TigerBeetle calls this [it takes two to contract](https://tigerbeetle.com/blog/2023-12-27-it-takes-two-to-contract/). Each half catches bugs the other misses. A [study of real bugs](https://typesanitizer.com/blog/bug-analysis.html) shows that most need a specific set of conditions before they appear at all.
 
-Postconditions and invariants took me much longer than preconditions. They ask you to understand the domain, the algorithm and the constraints. That is also why I think they are worth the trouble: concurrency, race conditions and distributed systems do not care how well I meant.
+Postconditions and invariants took me much longer than preconditions. They ask you to understand the domain, the algorithm and the constraints. That is also why I think they are worth the trouble: concurrency, race conditions and distributed systems do not care how good my intentions were.

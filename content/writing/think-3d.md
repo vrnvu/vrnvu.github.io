@@ -17,7 +17,7 @@ So I try to remember the third dimension. Optimize the application. Think in 3D.
 
 ## The third dimension
 
-In my experience application work pays out far better than infrastructure work. An index moved a query by orders of magnitude for me. A cache took most of the load off a database. Going from O(n²) to O(n log n) changed what was possible, not just what was fast.
+In my experience, application work pays off far better than infrastructure work. I once sped up a query by orders of magnitude with an index. A cache took most of the load off a database. Going from O(n²) to O(n log n) changed what was possible, not just what was fast.
 
 Under that there is a layer I did not know existed for years:
 

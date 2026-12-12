@@ -6,7 +6,7 @@ aliases: ["/posts/impact-metrics/"]
 ---
 I stopped caring how many operations we served and started caring which ones mattered when they broke.
 
-For a long time I tracked total traffic, average response times, aggregate error rates. Those numbers hid the story from me. The question I actually needed was which endpoints hurt a user most when they failed.
+For a long time, I tracked total traffic, average response times, aggregate error rates. Those numbers hid the story from me. The question I actually needed was which endpoints hurt a user most when they failed.
 
 Someone is setting up the tool for the first time. If the onboarding call fails, they leave. That one failure cost us more than a thousand slow searches ever did, and it had nothing to do with volume.
 
@@ -35,6 +35,6 @@ I had to know the product well enough to sort them:
 - user blocking: account creation, password resets
 - revenue: checkout, subscriptions, upgrades
 
-Then I weight the endpoint by that instead of by traffic. That was the annoying part and I think it is also the point. Defining the metric made me learn what the product actually did.
+Then I weighted each endpoint by its impact instead of its traffic. That was the annoying part and I think it is also the point. Defining the metric made me learn what the product actually did.
 
 So now I measure what users care about, and fix that first.

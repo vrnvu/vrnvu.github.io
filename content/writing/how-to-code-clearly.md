@@ -4,7 +4,7 @@ date: 2024-12-22T00:00:00+00:00
 notes: ["language"]
 aliases: ["/posts/how-to-code-clearly/"]
 ---
-This piece adapts the wisdom from the [International Paper Company's famous writing campaign](https://davedye.com/2019/07/12/how-to-write-good/)
+This piece adapts the wisdom from the [International Paper Company's famous writing campaign](https://davedye.com/2019/07/12/how-to-write-good/).
 
 ## How to code clearly
 
@@ -18,7 +18,7 @@ It's not easy. But it's easier than you might imagine. There are only three basi
 
 If, while you're coding for clarity, some lovely, dramatic, or inspired ideas come to you, fine. Put them in.
 
-But then with cold, objective eyes and mind ask yourself: *"Do they detract from clarity?"* If they do, grit your teeth and cut the frills.
+But then take a cold, objective look and ask yourself: *"Do they detract from clarity?"* If they do, grit your teeth and cut the frills.
 
 ## Follow some basic guidelines
 
@@ -26,13 +26,13 @@ I can't give you a complete list of *"dos and don'ts"* for every code problem yo
 
 ### 1. Outline what you want to do
 
-I know that sounds grade-schoolish. But you can't code clearly until, *before you start*, you know where you will stop. Ironically, that's even a problem in writing an outline. I.e knowing the solution before solving the problem.
+I know that sounds grade-schoolish. But you can't code clearly until, *before you start*, you know where you will stop. Ironically, even writing an outline can mean knowing the solution before solving the problem.
 
 1. Grab pen and paper. Or a sophisticated modern device of your preference. Start by drawing the problem with different representations.
 
 2. Think about the simplest possible problem you have. Solve it by hand. Iterate. Think about alternatives. You can't solve what you don't understand. Fall in love with the problem.
 
-3. Group your ideas, move them around. Play and have fun.
+3. Group your ideas. Move them around. Play and have fun.
 
 4. Think **concretely**. What data do you have? What data transformations will you need? What are the inputs and outputs? How do you represent the state of the problem?
 
@@ -40,7 +40,7 @@ There you have your outline, needing only to be coded. This is a practical way t
 
 ### 2. Start where you are
 
-How much do you know about your problem? Don't code to a level higher than your knowledge is. If you haven't coded your solution yet, you can't be sure you have solved it. Code your solution, nothing more.
+How much do you know about your problem? Don't code beyond what you understand. If you haven't coded your solution yet, you can't be sure you have solved it. Code your solution, nothing more.
 
 Code it again. Repeat until satisfied. Every iteration should be clearer than the last.
 
@@ -60,7 +60,7 @@ const groups = numbers.reduce((acc, num) => {
     return acc
 }, {})
 ```
-We ended up with coding clearly what we wanted:
+We ended up spelling out what we wanted in code:
 ```js
 const numbers = [4, 12, 15, 3, 18, 21, 9, 11]
 const largeNumbers = numbers.filter(num => num > 10)
@@ -85,7 +85,7 @@ Unfortunately, we are not smart anymore. We just have clear code. Lord forgive u
 
 ### 5. Use "first-degree" tools
 
-Use the standard library. Use your if, loop, while and functions etc. Don't invent abstractions.
+Use the standard library. Use conditionals, loops and functions. Don't invent abstractions.
 
 These immediately bring an image to your mind. Other tools must be *"translated"* through the first-degree tools before you see.
 
