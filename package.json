@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Personal website — arnaudiaz.com",
   "scripts": {
+    "check": "python3 scripts/check.py",
     "dev": "hugo server --disableFastRender --panicOnWarning",
     "build": "hugo --gc --minify --panicOnWarning",
     "chroma": "hugo gen chromastyles --style=bw --omitClassComments > assets/css/chroma.css"

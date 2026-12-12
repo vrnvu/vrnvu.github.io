@@ -1,15 +1,14 @@
 name: Build and deploy
 on:
+  pull_request:
   push:
     branches:
       - master
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 defaults:
   run:
@@ -21,20 +20,17 @@ jobs:
       # Keep in step with the local toolchain: `hugo version`.
       # Extended is required — WebP encoding depends on it.
       HUGO_VERSION: 0.172.1
-      TZ: Europe/Oslo
+      TZ: Europe/Madrid
     steps:
       - name: Checkout
         # fetch-depth: 0 is load-bearing — enableGitInfo derives lastmod from history.
         uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - name: Setup Pages
-        id: pages
-        uses: actions/configure-pages@v5
       - name: Install Hugo
         run: |
           mkdir -p "${HOME}/.local/hugo"
-          curl -sLJO "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+          curl -fsSLJO "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
           tar -C "${HOME}/.local/hugo" -xf "hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
           rm "hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
           echo "${HOME}/.local/hugo" >> "${GITHUB_PATH}"
@@ -49,15 +45,10 @@ jobs:
           path: ${{ runner.temp }}/hugo_cache
           key: hugo-${{ github.run_id }}
           restore-keys: hugo-
-      - name: Build
-        # --panicOnWarning turns deprecations into build failures instead of silent rot.
-        run: |
-          hugo \
-            --gc \
-            --minify \
-            --panicOnWarning \
-            --baseURL "${{ steps.pages.outputs.base_url }}/" \
-            --cacheDir "${{ runner.temp }}/hugo_cache"
+      - name: Check production and draft builds
+        env:
+          HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
+        run: npm run check -- --pages
       - name: Cache save
         id: cache-save
         uses: actions/cache/save@v4
@@ -65,10 +56,15 @@ jobs:
           path: ${{ runner.temp }}/hugo_cache
           key: ${{ steps.cache-restore.outputs.cache-primary-key }}
       - name: Upload artifact
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./public
   deploy:
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
