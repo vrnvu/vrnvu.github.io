@@ -5,10 +5,6 @@ notes: ["design"]
 draft: true
 ---
 
-Is it me? What am I doing wrong?
-
-I get that feeling when I'm stuck in a video game. I don't know where to go next or how to get past a puzzle. Why should a product feel that way? It's a tool. It should help me get something done and make me feel good about doing it.
-
 Support asked me why a customer's ticket import had failed. This is what the customer saw.
 
 <table>
@@ -18,7 +14,7 @@ Support asked me why a customer's ticket import had failed. This is what the cus
   </tbody>
 </table>
 
-Hovering the badge showed "Unexpected error".
+Hovering over the badge showed “Unexpected error.”
 
 I went through the logs. The token had been revoked. Only the customer could reconnect the inbox. We made them ask support, who had to ask me, so I could tell them to reconnect it. What a waste of time for everybody.
 
@@ -26,7 +22,7 @@ I call this an expected error. Something is missing somewhere. Maybe I left a se
 
 Once an error happens, make it friendly. Like Elm's [compiler errors for humans](https://elm-lang.org/news/compiler-errors-for-humans). Elm shows me where I got stuck and gives me a hint. I know why the import stopped, so I can go a step further. “Reconnect your support inbox to resume imports.” Put the button right there.
 
-Then there are real errors. Something in my code doesn't fit the rest of the puzzle. I missed a constraint or broke an invariant. If I can't trust the worker's state anymore, crash the process. That's it. If the job is safe to retry, let it hit a fresh instance. I still have a bug to fix. This is the distinction I like in [The Error Model](https://joeduffyblog.com/2016/02/07/the-error-model/), and BurntSushi makes the case for it in [Using unwrap() in Rust is Okay](https://burntsushi.net/unwrap/).
+Then there are bugs. Something in my code doesn't fit the rest of the puzzle. I missed a constraint or broke an invariant. If I can't trust the worker's state anymore, crash the process. That's it. If the job is safe to retry, let it hit a fresh instance. I still have a bug to fix. This is the distinction I like in [The Error Model](https://joeduffyblog.com/2016/02/07/the-error-model/), and BurntSushi makes the case for it in [Using unwrap() in Rust is Okay](https://burntsushi.net/unwrap/).
 
 And then the provider freaking fails. Oh no. It's somebody else's service and I can't fix it. Maybe I can keep showing the tickets we already imported. If I need their API to get new ones, I have to wait and pray. The screen can say we're waiting on the provider and we'll try again. The customer can go do something else.
 

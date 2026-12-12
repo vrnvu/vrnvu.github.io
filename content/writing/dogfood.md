@@ -24,17 +24,9 @@ originally captured, breaking off mid-word. Each carries a
 warning callout now.
 ```
 
-These are my work notes, the [dev log](/writing/dev-log/) I wrote about last year. They moved out of Apple Notes into a Git repo of markdown, and I publish them with [GitBook](https://gitbook.com/docs/docs-as-code/git-sync). I work at GitBook.
+These are my work notes, the [dev log](/writing/dev-log/) I wrote about last year. They moved out of Apple Notes into a Git repo of Markdown files, and I publish them with [GitBook](https://gitbook.com/docs/docs-as-code/git-sync). I work at GitBook.
 
-Each of the five groups answers one question:
-
-- projects: am I working on this now?
-- reference: how does this work, and why is it this way?
-- recipes: what do I run?
-- log: is this a record of a day?
-- archive: is it finished or parked?
-
-The log is one page per month, newest day on top. I write an entry once and don't edit it later. Anything worth rereading gets rewritten into one of the other groups.
+The log is one page per month, newest day on top. I write an entry once and don't edit it later. Anything worth rereading gets rewritten into a project note, a reference page or a recipe.
 
 The warnings lasted a week. On August 31 I deleted 25 pages in one commit, two of the broken ones among them, and rewrote the third. Then I added a rule to the repo's `AGENTS.md`:
 
