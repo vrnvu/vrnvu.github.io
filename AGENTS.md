@@ -4,7 +4,7 @@ Arnau Díaz's personal website and writing archive, built with Hugo.
 
 ## Editorial work
 
-Read these essays before editing prose. Use them as references for voice,
+Read `STYLE.md` and these essays before editing prose. Use them as references for voice,
 without imposing the same structure on every piece.
 
 - `content/writing/offline.md` for direct technical arguments
@@ -21,12 +21,28 @@ Let a concrete example earn the abstraction. Trust the reader to follow it.
   Let each paragraph contribute something. Stop when the argument is complete.
 - For a rewrite, explain significant tradeoffs. Avoid generic openings,
   forced connections to other essays and conclusions that repeat the premise.
-- Preserve raw notes and research verbatim. If a draft makes several
+- Preserve public-safe notes and research verbatim. If a draft makes several
   independent arguments, consider splitting it before cutting material.
   Track unused ideas separately in `drafts/` so they can be revisited.
 - Flag questionable claims separately. Never invent experiences, opinions,
   measurements, quotations or references. Preserve quoted wording and code
   when proofreading prose.
+
+## Monthly reviews
+
+Treat the entire repository as public, including drafts, comments and history.
+Keep private research, evidence, unused alternatives and editorial questions
+outside this repository. Never paste a full review here, even temporarily.
+
+- For each requested month, save one reviewed `/now` draft in
+  `drafts/monthly-review/YYYY-MM.md`. Start with `## YYYY / MM`.
+- For backfills, check every month in the range. Preserve existing edits.
+  Report gaps when the evidence is thin. Use only what was known at the time.
+- Use personal observations and clearly hypothetical examples. Remove internal
+  names, links, incidents, metrics, customer details and unreleased plans.
+  If a detail might identify private work, leave it out and flag it privately.
+- Keep `content/now.md` unchanged unless explicitly asked to publish an update.
+  Verify that draft text stays out of generated pages and feeds.
 
 ## Publishing and development
 
