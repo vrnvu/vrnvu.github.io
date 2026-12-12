@@ -267,6 +267,25 @@ section { margin-bottom: 3.2rem; }
 .prose th { text-align: left; font-weight: 600; border-bottom: 1px solid var(--line); padding: 0.4em 0.6em 0.4em 0; }
 .prose td { border-bottom: 1px solid var(--line); padding: 0.4em 0.6em 0.4em 0; }
 
+.prose .status {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45em;
+  color: var(--ink);
+}
+.prose .status::before {
+  content: "";
+  flex: none;
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: var(--status-color);
+}
+.status--red { --status-color: var(--nb-brick); }
+.status--green { --status-color: var(--nb-sage); }
+.status--yellow { --status-color: oklch(64% 0.13 85); }
+.status--gray { --status-color: var(--muted); }
+
 .articlemeta {
   font-family: var(--mono); font-size: 0.78rem; color: var(--faint);
   font-variant-numeric: tabular-nums; margin-top: 0.8rem; margin-bottom: 1.8rem;
