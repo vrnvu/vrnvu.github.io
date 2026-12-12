@@ -68,3 +68,10 @@ capitalizeListTitles = false
 [caches]
   [caches.images]
     dir = ':cacheDir/images'
+
+[related]
+  includeNewer = true
+  threshold = 50
+  [[related.indices]]
+    name = 'notes'
+    weight = 100

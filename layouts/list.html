@@ -12,9 +12,9 @@
 {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
 
 {{- with (site.GetPage "/notes") }}
-<div class="counts">
-  {{- range .Pages.ByWeight }}{{ if .Pages }}<span>{{ .LinkTitle }} <b>{{ len .Pages }}</b></span>{{ end }}{{ end }}
-</div>
+<nav class="counts" aria-label="Browse writing by theme">
+  {{- range .Pages.ByWeight }}{{ if .Pages }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }} <b>{{ len .Pages }}</b></a>{{ end }}{{ end }}
+</nav>
 {{- end }}
 
 {{- with $pages }}

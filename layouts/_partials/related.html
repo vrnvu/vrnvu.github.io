@@ -1,0 +1,14 @@
+{{- /* Keep chronological neighbors in their own navigation. */ -}}
+{{- $others := where site.RegularPages "Section" "writing" -}}
+{{- with .PrevInSection }}{{ $others = $others | complement (slice .) }}{{ end -}}
+{{- with .NextInSection }}{{ $others = $others | complement (slice .) }}{{ end -}}
+{{- with first 3 ($others.Related .) }}
+<aside class="related" aria-labelledby="related-title">
+  <h2 id="related-title">related writing</h2>
+  <ul>
+    {{- range . }}
+    <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+    {{- end }}
+  </ul>
+</aside>
+{{- end }}
