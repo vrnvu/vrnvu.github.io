@@ -1,4 +1,4 @@
-{{- $page := . -}}
+{{- $page := .page -}}
 {{- $siteURL := site.Home.Permalink -}}
 {{- $personID := printf "%s#person" $siteURL -}}
 {{- $person := dict
@@ -20,9 +20,12 @@
     "publisher" (dict "@id" $personID)
   -}}
   {{- dict "@context" "https://schema.org" "@graph" (slice $person $siteData) | jsonify | safeJS | printf `<script type="application/ld+json">%s</script>` | safeHTML -}}
+{{- else if or (eq $page.Kind "taxonomy") (eq $page.Kind "term") (eq $page.Kind "section") -}}
+  {{- dict "@context" "https://schema.org" "@type" "CollectionPage"
+    "url" $page.Permalink "name" $page.Title "description" .description
+    | jsonify | printf `<script type="application/ld+json">%s</script>` | safeHTML -}}
 {{- else if and (eq $page.Kind "page") (eq $page.Section "writing") -}}
-  {{- $description := site.Params.description -}}
-  {{- with $page.Description }}{{ $description = . }}{{ else }}{{ with $page.Summary }}{{ $description = . | plainify | htmlUnescape | truncate 158 }}{{ end }}{{ end -}}
+  {{- $description := .description -}}
   {{- $article := dict
     "@context" "https://schema.org"
     "@type" "BlogPosting"
@@ -36,5 +39,10 @@
     "author" $person
     "publisher" (dict "@id" $personID)
   -}}
+  {{- $crumbs := slice
+    (dict "@type" "ListItem" "position" 1 "name" "writing" "item" $page.CurrentSection.Permalink)
+    (dict "@type" "ListItem" "position" 2 "name" $page.Title "item" $page.Permalink) -}}
+  {{- dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $crumbs
+    | jsonify | printf `<script type="application/ld+json">%s</script>` | safeHTML -}}
   {{- $article | jsonify | safeJS | printf `<script type="application/ld+json">%s</script>` | safeHTML -}}
 {{- end -}}
