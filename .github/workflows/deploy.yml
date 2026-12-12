@@ -20,7 +20,7 @@ jobs:
     env:
       # Keep in step with the local toolchain: `hugo version`.
       # Extended is required — WebP encoding depends on it.
-      HUGO_VERSION: 0.165.0
+      HUGO_VERSION: 0.172.1
       TZ: Europe/Oslo
     steps:
       - name: Checkout
