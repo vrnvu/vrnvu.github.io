@@ -19,7 +19,7 @@ matklad says it better than I can in [unit and integration tests](https://matkla
 
 ## Correctness is hard
 
-By correctness I mean the program cannot reach an invalid state, whatever the input, whatever the path. Any piece of state can be corrupted, overflowed, or misused.
+By correctness, I mean the program cannot reach an invalid state, whatever the input, whatever the path. Any piece of state can be corrupted, overflowed, or misused.
 
 Where I have seen the violations come from:
 
@@ -102,7 +102,7 @@ mod tests {
 }
 ```
 
-That found overflow, and array sizes I never tried, and combinations I would never have written by hand. [Look at real bugs](https://typesanitizer.com/blog/bug-analysis.html) and most of them need a specific combination before they show at all. Pair it with [fuzzing](https://github.com/rust-fuzz/cargo-fuzz) when the input space is wide.
+That found overflow, and array sizes I never tried, and combinations I would never have written by hand. [Look at real bugs](https://typesanitizer.com/blog/bug-analysis.html) and most of them need a specific combination before they show up at all. Pair it with [fuzzing](https://github.com/rust-fuzz/cargo-fuzz) when the input space is wide.
 
 ## Simulation testing
 

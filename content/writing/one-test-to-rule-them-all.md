@@ -29,7 +29,7 @@ TENANT_ID=synthetic-test \
 make test
 ```
 
-The variables don't matter. Neither does how we inject them. What matters is the harness stays the same and it's one entry point.
+The variables don't matter. Neither does how we inject them. What matters is that the harness stays the same and has one entry point.
 
 Many teams test twice: mocks, then real. When results disagree, adding more mocks or more envs rarely helps. Usually the test (or the abstraction around it) was built against a contract the real system never offered. [Fakes and mocks](https://abseil.io/resources/swe-book/html/ch13.html) can lie when they assert promises nobody made. This requires explicit **contract testing**: running the same suite against both the fake and the real service to ensure they never drift. If a new test needs dark magic, I've probably built more fiction than system. Tests might pass, but they're checking the wrong thing.
 

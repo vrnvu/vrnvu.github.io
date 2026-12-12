@@ -1,0 +1,39 @@
+# arnaudiaz.com
+
+Arnau Díaz's personal website and writing archive, built with Hugo.
+
+## Editorial work
+
+Read these essays before editing prose. Use them as references for voice,
+without imposing the same structure on every piece.
+
+- `content/writing/offline.md` for direct technical arguments
+- `content/writing/build-a-library.md` for humor and personal observations
+- `content/writing/design-is-not-a-senior-privilege.md` for experience and judgment
+
+Write for experienced engineers. Use simple American English. Keep the
+first person, contractions, deliberate fragments, humor and shifts in rhythm.
+Let a concrete example earn the abstraction. Trust the reader to follow it.
+
+- Proofreading means fixing grammar, spelling, punctuation and awkward phrasing.
+  Leave arguments, structure and deliberate stylistic choices alone.
+- When editing for clarity, cut repetition before adding explanation.
+  Let each paragraph contribute something. Stop when the argument is complete.
+- For a rewrite, explain significant tradeoffs. Avoid generic openings,
+  forced connections to other essays and conclusions that repeat the premise.
+- Flag questionable claims separately. Never invent experiences, opinions,
+  measurements, quotations or references. Preserve quoted wording and code
+  when proofreading prose.
+
+## Publishing and development
+
+- Keep editorial material in `drafts/` and essays in `content/writing/`.
+  Preserve publication status unless explicitly asked to change it.
+- Preserve URLs, aliases, front matter, links and Hugo shortcodes.
+  Use lowercase titles for new essays.
+- Follow existing Hugo conventions. Avoid unnecessary dependencies.
+  Leave generated files in `public/` and `resources/` alone.
+- Use Jujutsu (`jj`) for version control. Review `jj status` before editing
+  and `jj diff` afterward.
+- Run `npm run build` after site changes. Check affected links, shortcodes
+  and front matter separately.

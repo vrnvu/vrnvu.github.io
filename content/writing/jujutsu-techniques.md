@@ -36,11 +36,11 @@ This is what my tree looked like:
 
 **Nothing was planned in advance**. 
 
-Every change in that log became a pull request. One [stacked](http://stacking.dev) on top of another. My team reviewed the smallest possible [diff](https://gist.github.com/thoughtpolice/9c45287550a56b2047c6311fbadebed2) as best as Github allowed it. 
+Every change in that log became a pull request. One [stacked](http://stacking.dev) on top of another. My team reviewed the smallest [diff](https://gist.github.com/thoughtpolice/9c45287550a56b2047c6311fbadebed2) GitHub would allow.
 
 There's a video of [Brian Anderson reading a code review](https://www.youtube.com/watch?v=7F4jAz8liV8&list=PL9eL-xg48OM0iMz7n4bggGlFGdwB4Y6Sh&index=23&pp=iAQB) where he talks about being afraid of feedback. About needing time to process it. Brian is phenomenal. I respect his honesty because that fear never really goes away. We know we aren't the code we write. Even when you know you aren’t your code, mistakes still feel expensive.
 
-I don't need a clean history to make progress. I don't need to get it right before sharing. I don't even need it to work. I can try something, show it to my team, and throw it away without shame. I reverted commits. I shared wip ideas. I could say "this might be stupid" and still push it.
+I don't need a clean history to make progress. I don't need to get it right before sharing. I don't even need it to work. I can try something, show it to my team, and throw it away without shame. I reverted commits. I shared ideas I was still working on. I could say "this might be stupid" and still push it.
 
 Commands like `duplicate`, `squash`, and `restore` aren't just technical operations. They're psychological tools because they remove the cost of being wrong. 
 

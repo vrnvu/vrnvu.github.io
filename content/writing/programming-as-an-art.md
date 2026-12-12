@@ -23,15 +23,15 @@ art was human intellect, applied.
 - art was doing.
 
 you learned the science of the stars to practice the art of navigation.  
-today science gives us theory, engineering puts it to work.
+today science gives us theory. engineering puts it to work.
 
 ## writing programs
 
 programming can feel like writing music or shaping a line of poetry.  
 you build structure, tame complexity, find rhythm.  
-sometimes it’s hard, sometimes it flows.
+sometimes it’s hard. sometimes it flows.
 
-but the best programs aren't just functional, they feel _finished_.  
+but the best programs aren't just functional. they feel _finished_.\
 clear. precise. expressive.
 
 we've all seen them:

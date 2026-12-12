@@ -6,7 +6,7 @@ featured: true
 aliases: ["/posts/noise-is-not-music/"]
 ---
 
-On [Simulacra and Simulation](/writing/simulacra-and-simulation/) we see how easily we mistake motion for meaning. [Borges](/writing/borges/) wrote that two mirrors are enough to create a labyrinth. Now, consider sound.
+In [Simulacra and Simulation](/writing/simulacra-and-simulation/), we see how easily we mistake motion for meaning. [Borges](/writing/borges/) wrote that two mirrors are enough to create a labyrinth. Now, consider sound.
 
 We make noise to be noticed. We announce, post, ping, repeat. Sometimes visibility, sometimes ego. Noise tempts us because it feels like progress. It gives shape to uncertainty. It fills gaps that should stay empty for real work to happen. But like Borges’ mirrors, it creates infinite reflections—convincing, familiar, and entirely false.
 
