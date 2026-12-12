@@ -28,7 +28,7 @@
   --nb-brick:  oklch(56% 0.160 32);
 
   --mono:  'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --serif: 'Newsreader', 'Newsreader fallback', Georgia, 'Times New Roman', serif;
 
   --pad: clamp(1.35rem, 3.5vw, 3.25rem);
   --measure: 58ch;      /* home: narrower, the panel takes the rest */

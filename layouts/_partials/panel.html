@@ -3,17 +3,17 @@
   {{- /* Never upscale: the source is 929px wide, so 929 is the largest useful derivative. */}}
   {{- $srcset := slice }}
   {{- $fallback := "" }}
-  {{- range slice 480 700 929 }}
-    {{- $d := $img.Process (printf "resize %dx webp q82" .) }}
+  {{- range slice 360 480 700 929 }}
+    {{- $d := $img.Process (printf "resize %dx webp q74" .) }}
     {{- $srcset = $srcset | append (printf "%s %dw" $d.RelPermalink $d.Width) }}
     {{- $fallback = $d }}
   {{- end }}
   <figure class="panel">
     <img src="{{ $fallback.RelPermalink }}"
          srcset="{{ delimit $srcset ", " }}"
-         sizes="(max-width: 56rem) 100vw, 32rem"
+         sizes="auto, (width < 56rem) calc(100vw - 2 * max(1.35rem, 3.5vw)), 32rem"
          width="{{ $fallback.Width }}" height="{{ $fallback.Height }}"
          alt="Barcelona — Sagrada Família and Park Güell above, the Arc de Triomf and Barceloneta below"
-         decoding="async">
+         loading="lazy" decoding="async">
   </figure>
 {{- end }}

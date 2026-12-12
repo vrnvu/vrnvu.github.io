@@ -1,0 +1,3 @@
+{{- $bundle := slice (resources.Get "css/fonts.css") (resources.Get "css/chroma.css") (resources.Get "css/main.css") | resources.Concat "css/site.css" -}}
+{{- if not hugo.IsDevelopment }}{{ $bundle = $bundle | minify | fingerprint }}{{ end -}}
+{{- return $bundle -}}

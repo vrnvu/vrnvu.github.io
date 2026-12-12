@@ -16,14 +16,13 @@
 {{- with sort $posts "Date" "desc" }}{{ $newest = (index . 0).Date.Format "2006" }}{{ end }}
 {{- $notes := 0 }}{{ with site.GetPage "/notes" }}{{ range .Pages }}{{ if .Pages }}{{ $notes = add $notes 1 }}{{ end }}{{ end }}{{ end }}
 {{- $lib := 0 }}{{ with site.GetPage "/library" }}{{ $lib = len (findRE `(?m)^- \[` .RawContent) }}{{ end }}
-{{- $cssBytes := 0 }}{{ $tokens := 0 }}
+{{- $cssBytes := len (partialCached "stylesheet.html" .).Content }}{{ $tokens := 0 }}
 {{- with resources.Get "css/main.css" }}
-  {{- $cssBytes = len .Content }}
   {{- $tokens = len (findRE `--[a-z0-9-]+:\s*oklch` .Content) }}
 {{- end }}
 {{- return dict
   "posts" (len $posts) "words" $words "longest" $longest "longestTitle" $longestTitle
   "oldest" $oldest "newest" $newest "years" (add 1 (sub (int $newest) (int $oldest)))
   "notes" $notes "library" $lib "links" $links "domains" (len (uniq $domains))
-  "cssBytes" $cssBytes "tokens" $tokens "scripts" 0 "thirdParties" 1 "typefaces" 2
+  "cssBytes" $cssBytes "tokens" $tokens
 }}
