@@ -21,6 +21,9 @@ Let a concrete example earn the abstraction. Trust the reader to follow it.
   Let each paragraph contribute something. Stop when the argument is complete.
 - For a rewrite, explain significant tradeoffs. Avoid generic openings,
   forced connections to other essays and conclusions that repeat the premise.
+- Preserve raw notes and research verbatim. If a draft makes several
+  independent arguments, consider splitting it before cutting material.
+  Track unused ideas separately in `drafts/` so they can be revisited.
 - Flag questionable claims separately. Never invent experiences, opinions,
   measurements, quotations or references. Preserve quoted wording and code
   when proofreading prose.

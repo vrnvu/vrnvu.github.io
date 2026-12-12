@@ -1,7 +1,7 @@
 ---
 title: "how to make action clear"
 date: 2026-11-23T00:00:00+00:00
-notes: ["design"]
+notes: ["design", "attention"]
 draft: true
 ---
 
@@ -10,8 +10,6 @@ A ticket is missing from my table.
 Maybe I filtered it out. Maybe the connector never imported it. Maybe the import is still running.
 
 Clearing the filter takes a second. It won’t help if the ticket never made it in.
-
-A background job reads the imported tickets and suggests changes to the docs. Did it see the ticket I can’t find?
 
 <figure>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 200" width="100%" role="img" aria-labelledby="ticket-table-title ticket-table-desc">
@@ -47,11 +45,15 @@ A background job reads the imported tickets and suggests changes to the docs. Di
 </svg>
 </figure>
 
-## Where does the work go?
+I can make a hundred tickets disappear by picking a channel from a list. I can make the same hundred tickets disappear for everybody by picking a channel from a slightly different list.
 
-If I’m looking at an imported ticket, I want to see whether it led to a change in the docs. If I’m reviewing a proposed change, I want to open the tickets behind it. Where I start tells you which link I need.
+I’d like to know which list I’m looking at.
 
-## Where do I change it?
+## Where does this apply?
+
+When I filter a table, I change what I see. Save that filter in my personal view and it’ll still be there tomorrow. Remove a channel from the connector and the next import skips it for the whole workspace.
+
+Same channel picker. Three different promises.
 
 If I’m looking at a connector, I expect to find its settings there. If I’m setting up a workspace, I want one place to find and change settings across features. For a chat connector, both routes can take me to the same channel picker.
 
@@ -77,45 +79,20 @@ If I’m looking at a connector, I expect to find its settings there. If I’m s
 
 Where I open a setting and where it applies are two separate questions. I can open a connector from global settings and still be changing only that connector. If I’m setting a default for the whole workspace or changing who can use a source, say so.
 
-Show me when the change takes effect, too. Filtering the table changes what I see now. Saving the view changes what I see when I come back. Changing which channels to import affects future runs. All three can look like picking a channel from a list.
+[Apple’s advice on settings](https://developer.apple.com/design/human-interface-guidelines/settings) gives me a useful starting point. Keep the controls I need for the task close to the work. I shouldn’t have to leave a table to filter it.
+
+## How did I get here?
 
 If I’m setting up a new connector, how I find it depends on what I know. If I want Linear, give me search. If I’m looking for a meeting tool, give me a category. If I’m writing a project update, show me that I can bring meeting notes and open tickets into the same place.
 
-## What can I work out from here?
+Once I’ve found the connector I rarely want to see the catalog again. I want to go from a ticket to the import that brought it in. If a background job used the ticket to suggest an edit to the docs, I want a link to the edit. Reviewing the edit, I want to follow that same link backwards.
 
-Color helps me spot an import error. Filtering by connector answers a different question. Which of my sources made it in? Grouping by channel can show me whether the errors are all in one channel or spread across several.
-
-An empty result is harder to read. Did the job leave this source out, is it still waiting, or did it check the source and find nothing? I need to know which before I decide what to do.
-
-<figure>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 185" width="100%" role="img" aria-labelledby="agent-result-title agent-result-desc">
-  <title id="agent-result-title">Three possible reasons a result can be missing</title>
-  <desc id="agent-result-desc">Check settings if the source was outside the job’s scope. Check progress if the job is still waiting. If the job finished without a finding, see what it checked.</desc>
-  <g fill="currentColor" fill-opacity=".05" stroke="currentColor" stroke-width="1.25" stroke-opacity=".48">
-    <rect x="128" y="6" width="224" height="37" rx="6"/>
-    <path d="M240 43V65M83 84V65H397V84M240 65V84" fill="none"/>
-    <rect x="8" y="84" width="150" height="91" rx="6"/>
-    <rect x="165" y="84" width="150" height="91" rx="6"/>
-    <rect x="322" y="84" width="150" height="91" rx="6"/>
-  </g>
-  <g fill="currentColor" text-anchor="middle" font-size="17">
-    <text x="240" y="30" font-weight="600">No result visible</text>
-    <text x="83" y="118" font-weight="600">Outside scope</text>
-    <text x="83" y="149">Check settings</text>
-    <text x="240" y="118" font-weight="600">Waiting to run</text>
-    <text x="240" y="149">Check progress</text>
-    <text x="397" y="118" font-weight="600">Nothing found</text>
-    <text x="397" y="149">Inspect the run</text>
-  </g>
-</svg>
-</figure>
-
-If the import failed, name the source and tell me what failed. An expired connection gives me something to fix. A job that’s still running gives me a reason to wait. If the job finished, show me what it checked.
+That’s what I mean by the surface of a product. From this ticket, what can I see? What can I do?
 
 ## Where do I act?
 
-If an import failed and I can retry it, put Retry beside the failure. Keep its status there, too. I should be able to see whether the retry ran and what it brought in.
+Color helps me spot a failed import. Grouping by channel tells me whether all the failures came from the same place. If the connection expired, let me reconnect it right there.
 
-I do the same thing with [feedback on a pull request](/writing/visibility-collaboration/). Leave a comment on the line in question. I can push a fix and ask for another look in the same thread.
+Then take me back to my table. Keep the filters. Keep the grouping. I had a reason for picking them.
 
-Back to my missing ticket. If it’s hidden, let me clear the filter. If the import is still running, show me how far it got. If the connector skipped the channel, take me straight to the channel picker.
+I’m still looking for a ticket.
