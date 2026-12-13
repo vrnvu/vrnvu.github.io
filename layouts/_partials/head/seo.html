@@ -19,14 +19,27 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
 <meta name="twitter:description" content="{{ $desc }}">
-{{- with resources.Get "img/bcn.jpg" }}
-  {{- with .Process "fill 1200x630 smart webp q80" }}
-<meta property="og:image" content="{{ .Permalink }}">
-<meta property="og:image:width" content="{{ .Width }}">
-<meta property="og:image:height" content="{{ .Height }}">
-<meta name="twitter:image" content="{{ .Permalink }}">
-  {{- end }}
+{{- $url := "" }}
+{{- $type := "image/webp" }}
+{{- $alt := "Barcelona" }}
+{{- if and $isPage (eq (os.Getenv "HUGO_RENDER_CARDS") "1") }}
+  {{- $card := dict "title" .Title "date" (.Date.Format "2006 / 01 / 02") "topics" .Params.notes "minutes" .ReadingTime }}
+  {{- $name := printf "og/%s.%s" .File.BaseFileName (substr (crypto.SHA256 (jsonify $card)) 0 16) }}
+  {{- /* The build script replaces this intermediate JSON with the PNG. */}}
+  {{- $data := resources.FromString (print $name ".json") (jsonify $card) }}
+  {{- $url = replaceRE "[.]json$" ".png" $data.Permalink }}
+  {{- $type = "image/png" }}
+  {{- $alt = printf "%s · %s" .Title site.Params.author }}
+{{- else }}
+  {{- $url = ((resources.Get "img/bcn.jpg").Process "fill 1200x630 smart webp q80").Permalink }}
 {{- end }}
+<meta property="og:image" content="{{ $url }}">
+<meta property="og:image:type" content="{{ $type }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ $alt }}">
+<meta name="twitter:image" content="{{ $url }}">
+<meta name="twitter:image:alt" content="{{ $alt }}">
 {{- with site.Home.OutputFormats.Get "rss" }}
 <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
 {{- end }}

@@ -5,7 +5,11 @@
   "scripts": {
     "check": "python3 scripts/check.py",
     "dev": "hugo server --disableFastRender --panicOnWarning",
-    "build": "hugo --gc --minify --panicOnWarning",
+    "build": "node scripts/build.cjs",
     "chroma": "hugo gen chromastyles --style=bw --omitClassComments > assets/css/chroma.css"
+  },
+  "devDependencies": {
+    "fontkit": "^2.0.4",
+    "sharp": "^0.34.5"
   }
 }

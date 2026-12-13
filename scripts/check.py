@@ -26,6 +26,7 @@ def writing(status):
 class Page(HTMLParser):
     def __init__(self, html):
         super().__init__()
+        self.meta = {}
         self.ids = set()
         self.links = []
         self.description = self.canonical = None
@@ -35,6 +36,8 @@ class Page(HTMLParser):
         a = dict(attrs)
         if "id" in a:
             self.ids.add(a["id"])
+        if tag == "meta":
+            self.meta[a.get("property") or a.get("name")] = a.get("content")
         if tag == "meta" and a.get("name") == "description":
             self.description = a.get("content")
         if tag == "link" and a.get("rel") == "canonical":
@@ -54,6 +57,20 @@ def check(root, expected):
         url = urljoin(base, str(file.relative_to(root)).removesuffix("index.html"))
         page = pages[url] = Page(html)
         require(page.description and page.canonical == url, f"Bad metadata on {url}")
+        image = page.meta.get("og:image", "")
+        require(image.startswith(base) and image == page.meta.get("twitter:image"),
+                f"Invalid social image on {url}")
+        page.links.append(image)
+        if url in expected:
+            output = root / urlsplit(image).path.lstrip("/")
+            require(output.parent == root / "og" and output.name.startswith(file.parent.name + "."),
+                    f"Wrong card on {url}")
+            with output.open("rb") as png:
+                header = png.read(24)
+            require(header.startswith(b"\x89PNG") and header[16:] == bytes.fromhex("000004b000000276"),
+                    f"Expected a 1200x630 PNG on {url}")
+        else:
+            require("/og/" not in image, f"Unexpected essay card on {url}")
         for raw in re.findall(r'<script type="?application/ld\+json"?>(.*?)</script>', html, re.S):
             data = json.loads(raw)
             if data.get("@type") == "BlogPosting":
