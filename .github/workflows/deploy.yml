@@ -45,6 +45,7 @@ jobs:
           path: ${{ runner.temp }}/hugo_cache
           key: hugo-${{ github.run_id }}
           restore-keys: hugo-
+      - run: npm ci
       - name: Check production and draft builds
         env:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
