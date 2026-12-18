@@ -1,25 +1,33 @@
 # Arnau Díaz
 
-> Essays and notes by Arnau Díaz about software that survives, and the reading that shapes judgment.
+> Software engineer at GitBook in Barcelona. I write about distributed systems, testing, software design and developer tools.
 
-Arnau is an engineer and writer at GitBook, where he works on documentation that AI agents can read and change in the same way as a person. Earlier, he ran services that answered millions of requests a second.
+At GitBook I work on documentation that AI agents can read and edit. Before that I ran services handling millions of requests per second.
 
-He writes about software that still works after the people who built it have gone. He reads more than he ships, and writes down what is worth keeping. Most days start with a run. The habit travels better than he does.
+## Selected writing
 
-Use this site for practitioner writing about durable software, design, documentation, and engineering judgment. It is a personal writing site, not a software product, support channel, or API.
+- [build a library](https://arnaudiaz.com/writing/build-a-library/): I started a reading log in Apple Notes to remember what I read. Eight months later I had a library I could use in conversations with other engineers.
+- [offline](https://arnaudiaz.com/writing/offline/): I turn off Wi-Fi and try to build, test, run and debug my software. It’s a quick way to find the network dependencies in my development environment.
+- [you will be google](https://arnaudiaz.com/writing/you-will-be-google/): I thought a Google team’s code reviews were overkill. Then I saw what happens to a service when the engineers who built it are gone.
+- [user experience is the tool](https://arnaudiaz.com/writing/user-experience-tool/): What I wanted from gh-log, a terminal tool for GitHub pull request analytics. A single binary, useful help and a doctor command that explains the setup.
+- [jujutsu techniques](https://arnaudiaz.com/writing/jujutsu-techniques/): I split a Spring Boot 4 upgrade into stacked pull requests with Jujutsu (jj). Here’s what changed about the way I asked for feedback.
+- [noise is not music](https://arnaudiaz.com/writing/noise-is-not-music/): A meeting needs another meeting to explain it. A few thoughts on what happens when teams mistake the noise they make for progress.
+- [write hard things](https://arnaudiaz.com/writing/write-hard-things/): What I learned from implementing ideas from AI papers, optimizing backend services and chasing network problems in production.
+- [snapshots, property and simulation testing](https://arnaudiaz.com/writing/snapshots/): I use snapshots for API changes, generated inputs for overflow and sequences of operations for ordering bugs. Examples in Rust with insta and proptest.
+- [design is not a senior privilege](https://arnaudiaz.com/writing/design-is-not-a-senior-privilege/): I learned software design the way I learned to code. Start with a small component, lead the design doc and work through the tradeoffs with the team.
+- [visibility and collaboration](https://arnaudiaz.com/writing/visibility-collaboration/): I open the pull request on day one, even if it’s empty. How writing as I work helps other engineers move ahead without waiting for a standup.
 
-The notes are grouped by five positions:
+## Projects and profiles
 
-- Attention: what deserves your attention.
-- Language: the words and interfaces that we use.
-- Design: Design is choice. UX is the tool.
-- Trust: can you rely on the system and the people around it?
-- Time: entropy, scale, and what survives.
+- [bitask](https://github.com/vrnvu/bitask): A log-structured key-value store in Rust.
+- [rust-bittorrent](https://github.com/vrnvu/rust-bittorrent): A BitTorrent client and tracker in Rust.
+- [GitHub](https://github.com/vrnvu): Personal projects and open source contributions.
+- [LinkedIn](https://www.linkedin.com/in/arnaudiaz/): Professional profile.
 
 ## Read
 
 - [Writing](https://arnaudiaz.com/writing/): Essays on software and the work around it.
-- [Notes](https://arnaudiaz.com/notes/): Writing grouped by the five positions.
+- [Notes](https://arnaudiaz.com/notes/): Essays grouped by attention, language, design, trust and time.
 - [Library](https://arnaudiaz.com/library/): Books, films, and other references worth keeping.
 - [Now](https://arnaudiaz.com/now/): What Arnau is doing now.
 
