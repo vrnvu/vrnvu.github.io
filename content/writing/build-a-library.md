@@ -1,5 +1,6 @@
 ---
 title: "build a library"
+description: "I started a reading log in Apple Notes to remember what I read. Eight months later I had a library I could use in conversations with other engineers."
 date: 2026-05-24T18:56:00+00:00
 notes: ["attention"]
 featured: true

@@ -1,5 +1,6 @@
 ---
 title: "this is ci"
+description: "A pipeline can go green without testing the thing I changed. What I want continuous integration to catch, from migration prerequisites to workflow paths."
 date: 2025-10-21T00:00:00+00:00
 notes: ["trust"]
 aliases: ["/posts/this-is-ci/"]

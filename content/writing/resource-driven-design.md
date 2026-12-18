@@ -1,5 +1,6 @@
 ---
 title: "resource driven design"
+description: "Before I reach for sharding, I want to know what more RAM would cost. How CPU, memory, disk and network limits shape my software designs."
 date: 2025-10-28T00:00:00+00:00
 notes: ["design"]
 aliases: ["/posts/resource-driven-design/"]

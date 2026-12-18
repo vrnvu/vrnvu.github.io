@@ -1,5 +1,6 @@
 ---
 title: "noise is not music"
+description: "A meeting needs another meeting to explain it. A few thoughts on what happens when teams mistake the noise they make for progress."
 date: 2025-12-11T00:00:00+00:00
 notes: ["attention"]
 featured: true

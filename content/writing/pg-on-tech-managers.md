@@ -1,5 +1,6 @@
 ---
 title: "pg on tech managers"
+description: "A short passage from Paul Graham’s Founder Mode on what can go wrong when founders hire managers and get out of their way."
 date: 2024-09-07T22:00:00+00:00
 notes: ["trust"]
 ---

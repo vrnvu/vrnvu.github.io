@@ -1,5 +1,6 @@
 ---
 title: "borges"
+description: "What gets lost when we make an abstraction? A map the size of an empire, a dream about grains of sand and two labyrinths from Borges."
 date: 2023-05-23T09:46:00+00:00
 notes: ["attention"]
 ---

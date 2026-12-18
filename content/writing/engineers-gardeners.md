@@ -1,5 +1,6 @@
 ---
 title: "engineers as gardeners"
+description: "Build pipelines need tending. Bugs come back. I’ve never shipped anything that was finished, which is why I think of software development as gardening."
 date: 2022-05-06T00:00:00+00:00
 notes: ["time"]
 aliases: ["/posts/engineers-gardeners/"]

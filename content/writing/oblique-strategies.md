@@ -1,5 +1,6 @@
 ---
 title: "oblique strategies"
+description: "A deck of ideas for when you’re stuck in the middle of creative work. Draw a card, even if you have no idea how it applies."
 date: 2024-09-17T22:00:00+00:00
 notes: ["attention"]
 ---

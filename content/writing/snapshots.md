@@ -1,5 +1,6 @@
 ---
 title: "snapshots, property and simulation testing"
+description: "I use snapshots for API changes, generated inputs for overflow and sequences of operations for ordering bugs. Examples in Rust with insta and proptest."
 date: 2025-10-21T00:02:00+00:00
 notes: ["trust"]
 featured: true
