@@ -1,5 +1,6 @@
 ---
-title: "Home"
+title: "Arnau Díaz — Software Engineer & Writer"
+description: "Software engineer at GitBook. I ran services handling millions of requests per second. I write about distributed systems, testing and software design."
 ---
 
 I'm an engineer and a writer. I work at [GitBook](https://www.gitbook.com), where we make
