@@ -7,10 +7,21 @@
   "name" site.Params.author
   "url" $siteURL
   "description" site.Params.description
-  "sameAs" (slice site.Params.github site.Params.linkedin)
+  "jobTitle" "Software Engineer"
+  "worksFor" (dict "@type" "Organization" "name" "GitBook" "url" "https://www.gitbook.com/")
+  "knowsAbout" (slice "Distributed systems" "Software testing" "Software design" "Performance engineering" "Developer tools")
+  "sameAs" (slice site.Params.github "https://github.com/arnauio" site.Params.linkedin)
 -}}
 
 {{- if $page.IsHome -}}
+  {{- $profile := dict
+    "@type" "ProfilePage"
+    "@id" $siteURL
+    "name" $page.Title
+    "description" .description
+    "mainEntity" (dict "@id" $personID)
+    "isPartOf" (dict "@id" (printf "%s#website" $siteURL))
+  -}}
   {{- $siteData := dict
     "@type" "WebSite"
     "@id" (printf "%s#website" $siteURL)
@@ -19,7 +30,7 @@
     "description" site.Params.description
     "publisher" (dict "@id" $personID)
   -}}
-  {{- dict "@context" "https://schema.org" "@graph" (slice $person $siteData) | jsonify | safeJS | printf `<script type="application/ld+json">%s</script>` | safeHTML -}}
+  {{- dict "@context" "https://schema.org" "@graph" (slice $person $siteData $profile) | jsonify | safeJS | printf `<script type="application/ld+json">%s</script>` | safeHTML -}}
 {{- else if or (eq $page.Kind "taxonomy") (eq $page.Kind "term") (eq $page.Kind "section") -}}
   {{- dict "@context" "https://schema.org" "@type" "CollectionPage"
     "url" $page.Permalink "name" $page.Title "description" .description
@@ -30,6 +41,7 @@
     "@context" "https://schema.org"
     "@type" "BlogPosting"
     "headline" $page.Title
+    "image" .image
     "description" $description
     "url" $page.Permalink
     "mainEntityOfPage" (dict "@type" "WebPage" "@id" $page.Permalink)
