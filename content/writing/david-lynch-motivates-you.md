@@ -1,6 +1,6 @@
 ---
 title: "david lynch motivates you"
-description: "A short list of reminders from David Lynch about getting to work. For cinema, painting or whatever."
+description: "Stay alert. Do your work. Don't worry about the world going by. Figure out how to get it done."
 date: 2023-01-25T10:44:00+00:00
 notes: ["attention"]
 ---

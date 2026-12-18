@@ -1,6 +1,6 @@
 ---
 title: "one test to rule them all"
-description: "One test harness from local development to CI. I run the same contract tests against a fake and the real service to catch drift."
+description: "My tests shouldn't know where they run. If I need a different test harness for staging, I start looking at the boundaries of my system."
 date: 2025-12-30T16:42:00+00:00
 notes: ["trust"]
 ---

@@ -1,6 +1,6 @@
 ---
 title: "offline"
-description: "I turn off Wi-Fi and try to build, test, run and debug my software. It’s a quick way to find the network dependencies in my development environment."
+description: "If my development environment needs the internet to work, that's a dependency bug. I shouldn't have to wait on someone else's uptime to write code."
 date: 2026-05-08T14:24:00+00:00
 notes: ["language"]
 featured: true

@@ -1,6 +1,6 @@
 ---
 title: "you will be google"
-description: "I thought a Google team’s code reviews were overkill. Then I saw what happens to a service when the engineers who built it are gone."
+description: "You may never see Google’s traffic. Give it a few years and you can still end up maintaining a service nobody on the team remembers building."
 date: 2026-01-28T00:00:00+00:00
 notes: ["time"]
 featured: true

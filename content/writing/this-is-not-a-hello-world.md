@@ -1,6 +1,6 @@
 ---
 title: "this is not a hello world"
-description: "A few lines of C that print Hello World. Three lines about what they aren’t."
+description: "It compiles. It prints Hello World. This is not a hello world."
 date: 2023-05-22T10:03:00+00:00
 notes: ["language"]
 ---

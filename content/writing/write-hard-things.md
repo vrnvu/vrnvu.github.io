@@ -1,6 +1,6 @@
 ---
 title: "write hard things"
-description: "What I learned from implementing ideas from AI papers, optimizing backend services and chasing network problems in production."
+description: "Write a compiler. Implement a database. The interesting part for me was finding out how many skills I didn’t know existed until I needed them."
 date: 2025-11-09T00:00:00+00:00
 notes: ["language"]
 featured: true

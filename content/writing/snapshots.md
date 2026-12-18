@@ -1,6 +1,6 @@
 ---
 title: "snapshots, property and simulation testing"
-description: "I use snapshots for API changes, generated inputs for overflow and sequences of operations for ordering bugs. Examples in Rust with insta and proptest."
+description: "I had 100% coverage and still shipped a correctness bug. My tests covered the cases I thought of. I needed them to find the ones I hadn't."
 date: 2025-10-21T00:02:00+00:00
 notes: ["trust"]
 featured: true

@@ -1,6 +1,6 @@
 ---
 title: "code readability"
-description: "Did I move the value or copy it? Does the loop change what it touches? That’s my test for readable code. Can I see the semantics in the syntax?"
+description: "Readability is syntax that makes semantics obvious. Did I just move that value or copy it?"
 date: 2022-06-07T00:00:00+00:00
 notes: ["language"]
 aliases: ["/posts/code-readibility/", "/writing/code-readibility/"]
