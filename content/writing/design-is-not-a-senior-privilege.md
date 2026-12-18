@@ -1,6 +1,6 @@
 ---
 title: "design is not a senior privilege"
-description: "I learned software design the way I learned to code. Start with a small component, lead the design doc and work through the tradeoffs with the team."
+description: "Nobody asked me to wait a decade before writing real code. I wrote it early and learned as I went. I think design works the same way."
 date: 2025-06-16T00:00:00+00:00
 notes: ["design"]
 featured: true

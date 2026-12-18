@@ -1,6 +1,6 @@
 ---
 title: "dev log"
-description: "How I keep a development log in Apple Notes. An API migration, from the first decision through weekly notes to the monthly review."
+description: "Nobody remembers what you did in March when it is November, including you. I keep a development log so I can look it up."
 date: 2025-10-16T00:00:00+00:00
 notes: ["trust"]
 aliases: ["/posts/dev-log/"]

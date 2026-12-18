@@ -1,6 +1,6 @@
 ---
 title: "jujutsu techniques"
-description: "I split a Spring Boot 4 upgrade into stacked pull requests with Jujutsu (jj). Here’s what changed about the way I asked for feedback."
+description: "With jj I can say “this might be stupid” and still push it. Try an idea, show it to someone, throw it away. I think better when I can keep moving."
 date: 2025-12-17T00:00:00+00:00
 notes: ["language"]
 featured: true

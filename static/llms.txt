@@ -6,16 +6,16 @@ At GitBook I work on documentation that AI agents can read and edit. Before that
 
 ## Selected writing
 
-- [build a library](https://arnaudiaz.com/writing/build-a-library/): I started a reading log in Apple Notes to remember what I read. Eight months later I had a library I could use in conversations with other engineers.
-- [offline](https://arnaudiaz.com/writing/offline/): I turn off Wi-Fi and try to build, test, run and debug my software. It’s a quick way to find the network dependencies in my development environment.
-- [you will be google](https://arnaudiaz.com/writing/you-will-be-google/): I thought a Google team’s code reviews were overkill. Then I saw what happens to a service when the engineers who built it are gone.
-- [user experience is the tool](https://arnaudiaz.com/writing/user-experience-tool/): What I wanted from gh-log, a terminal tool for GitHub pull request analytics. A single binary, useful help and a doctor command that explains the setup.
-- [jujutsu techniques](https://arnaudiaz.com/writing/jujutsu-techniques/): I split a Spring Boot 4 upgrade into stacked pull requests with Jujutsu (jj). Here’s what changed about the way I asked for feedback.
-- [noise is not music](https://arnaudiaz.com/writing/noise-is-not-music/): A meeting needs another meeting to explain it. A few thoughts on what happens when teams mistake the noise they make for progress.
-- [write hard things](https://arnaudiaz.com/writing/write-hard-things/): What I learned from implementing ideas from AI papers, optimizing backend services and chasing network problems in production.
-- [snapshots, property and simulation testing](https://arnaudiaz.com/writing/snapshots/): I use snapshots for API changes, generated inputs for overflow and sequences of operations for ordering bugs. Examples in Rust with insta and proptest.
-- [design is not a senior privilege](https://arnaudiaz.com/writing/design-is-not-a-senior-privilege/): I learned software design the way I learned to code. Start with a small component, lead the design doc and work through the tradeoffs with the team.
-- [visibility and collaboration](https://arnaudiaz.com/writing/visibility-collaboration/): I open the pull request on day one, even if it’s empty. How writing as I work helps other engineers move ahead without waiting for a standup.
+- [build a library](https://arnaudiaz.com/writing/build-a-library/): I wanted to remember what I read. A few months later I could tell you where I read it. Give it enough time and you start developing taste.
+- [offline](https://arnaudiaz.com/writing/offline/): If my development environment needs the internet to work, that's a dependency bug. I shouldn't have to wait on someone else's uptime to write code.
+- [you will be google](https://arnaudiaz.com/writing/you-will-be-google/): You may never see Google’s traffic. Give it a few years and you can still end up maintaining a service nobody on the team remembers building.
+- [user experience is the tool](https://arnaudiaz.com/writing/user-experience-tool/): I want a tool that explains itself and fits the way I work. If I have to fit the way it works, which one of us is the tool?
+- [jujutsu techniques](https://arnaudiaz.com/writing/jujutsu-techniques/): With jj I can say “this might be stupid” and still push it. Try an idea, show it to someone, throw it away. I think better when I can keep moving.
+- [noise is not music](https://arnaudiaz.com/writing/noise-is-not-music/): We announce, post, ping, repeat. It feels like progress. It also fills the gaps we needed to do the work.
+- [write hard things](https://arnaudiaz.com/writing/write-hard-things/): Write a compiler. Implement a database. The interesting part for me was finding out how many skills I didn’t know existed until I needed them.
+- [snapshots, property and simulation testing](https://arnaudiaz.com/writing/snapshots/): I had 100% coverage and still shipped a correctness bug. My tests covered the cases I thought of. I needed them to find the ones I hadn't.
+- [design is not a senior privilege](https://arnaudiaz.com/writing/design-is-not-a-senior-privilege/): Nobody asked me to wait a decade before writing real code. I wrote it early and learned as I went. I think design works the same way.
+- [visibility and collaboration](https://arnaudiaz.com/writing/visibility-collaboration/): I open the pull request on day one. Empty is fine. I want people to be able to work with me, or around me, without having to ask first.
 
 ## Projects and profiles
 

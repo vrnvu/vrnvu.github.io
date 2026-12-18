@@ -1,6 +1,6 @@
 ---
 title: "invariants"
-description: "I used to take assertions out before shipping. Now I use preconditions, postconditions and invariants to catch states my types can’t rule out."
+description: "I used to take assertions out before shipping. That was backwards. I want to know the first time my code does something I said was impossible."
 date: 2025-10-21T00:01:00+00:00
 notes: ["trust"]
 aliases: ["/posts/invariants/"]

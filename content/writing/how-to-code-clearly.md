@@ -1,6 +1,6 @@
 ---
 title: "how to code clearly"
-description: "How I work a problem out on paper and write code that shows what I meant. A JavaScript example that got clearer when it got longer."
+description: "Solve the smallest version of the problem by hand. Spell it out in code. Code it again. When you’ve solved the problem, stop."
 date: 2024-12-22T00:00:00+00:00
 notes: ["language"]
 aliases: ["/posts/how-to-code-clearly/"]

@@ -1,6 +1,6 @@
 ---
 title: "emotional micromanagement"
-description: "One manager wants a copy of every email. Another wants regular updates on your feelings. A field guide to emotional micromanagement."
+description: "They will OKR your personal life. When was the last time you saw your mom? How did it make you feel? Can I help you? Let me help you!"
 date: 2022-08-12T16:33:00+00:00
 notes: ["trust"]
 ---

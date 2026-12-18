@@ -1,6 +1,6 @@
 ---
 title: "traits of good programmer"
-description: "A programmer’s checklist that starts with please and thank you, makes room for admitting mistakes and ends with a little exercise."
+description: "Say please and thank you. Talk about your own mistakes first. We are still talking about programming."
 date: 2022-02-11T00:00:00+00:00
 notes: ["trust"]
 aliases: ["/posts/traits-of-good-programmer/"]

@@ -1,6 +1,6 @@
 ---
 title: "elements of programming"
-description: "Notes on The Elements of Programming Style by Kernighan and Plauger. Clear code, small modules, awkward inputs and when to leave optimization alone."
+description: "write clearly. not cleverly. let the reader see the intent. a few things worth keeping from Kernighan and Plauger."
 date: 2020-12-01T20:19:00+00:00
 notes: ["language"]
 ---
