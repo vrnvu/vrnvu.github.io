@@ -1,5 +1,6 @@
 ---
 title: "bill evans"
+description: "Bill Evans on teaching yourself jazz, one small problem at a time, until you can play it without thinking and give the next one your attention."
 date: 2021-03-01T23:00:00+00:00
 notes: ["attention"]
 ---

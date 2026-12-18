@@ -1,5 +1,6 @@
 ---
 title: "visibility and collaboration"
+description: "I open the pull request on day one, even if it’s empty. How writing as I work helps other engineers move ahead without waiting for a standup."
 date: 2025-06-03T00:00:00+00:00
 notes: ["trust"]
 featured: true

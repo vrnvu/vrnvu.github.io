@@ -1,5 +1,6 @@
 ---
 title: "stress your tests"
+description: "I turn integration tests into load tests by changing the number of iterations or the size of the input. Same test, different resource limits to explore."
 date: 2026-02-09T18:46:00+00:00
 notes: ["trust"]
 ---

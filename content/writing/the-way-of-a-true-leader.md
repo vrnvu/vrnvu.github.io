@@ -1,5 +1,6 @@
 ---
 title: "the way of a true leader"
+description: "A reflection on Ursula K. Le Guin, trust and the kind of leadership that leaves people thinking they did it all themselves."
 date: 2023-12-04T15:25:00+00:00
 notes: ["trust"]
 ---

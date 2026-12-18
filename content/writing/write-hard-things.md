@@ -1,5 +1,6 @@
 ---
 title: "write hard things"
+description: "What I learned from implementing ideas from AI papers, optimizing backend services and chasing network problems in production."
 date: 2025-11-09T00:00:00+00:00
 notes: ["language"]
 featured: true

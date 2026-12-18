@@ -1,5 +1,6 @@
 ---
 title: "emotional micromanagement"
+description: "One manager wants a copy of every email. Another wants regular updates on your feelings. A field guide to emotional micromanagement."
 date: 2022-08-12T16:33:00+00:00
 notes: ["trust"]
 ---

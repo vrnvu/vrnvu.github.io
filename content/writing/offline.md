@@ -1,5 +1,6 @@
 ---
 title: "offline"
+description: "I turn off Wi-Fi and try to build, test, run and debug my software. It’s a quick way to find the network dependencies in my development environment."
 date: 2026-05-08T14:24:00+00:00
 notes: ["language"]
 featured: true

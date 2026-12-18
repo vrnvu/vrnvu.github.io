@@ -1,5 +1,6 @@
 ---
 title: "simulacra and simulation"
+description: "How a meeting about a product decision turns into meetings about meetings. Four stages of software management, with a little help from Baudrillard."
 date: 2024-01-05T15:23:00+00:00
 notes: ["attention"]
 ---

@@ -1,5 +1,6 @@
 ---
 title: "invariants"
+description: "I used to take assertions out before shipping. Now I use preconditions, postconditions and invariants to catch states my types can’t rule out."
 date: 2025-10-21T00:01:00+00:00
 notes: ["trust"]
 aliases: ["/posts/invariants/"]

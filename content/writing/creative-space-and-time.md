@@ -1,5 +1,6 @@
 ---
 title: "creative space and time"
+description: "The two things I need to do creative work as a software engineer. Room to choose how I work and time to go back and make it better."
 date: 2023-04-21T10:06:00+00:00
 notes: ["attention"]
 ---
