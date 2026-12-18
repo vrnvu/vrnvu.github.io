@@ -29,6 +29,7 @@ class Page(HTMLParser):
         self.meta = {}
         self.ids = set()
         self.links = []
+        self.markdown = None
         self.description = self.canonical = None
         self.feed(html)
 
@@ -42,6 +43,8 @@ class Page(HTMLParser):
             self.description = a.get("content")
         if tag == "link" and a.get("rel") == "canonical":
             self.canonical = a.get("href")
+        if tag == "link" and a.get("rel") == "alternate" and a.get("type") == "text/markdown":
+            self.markdown = a.get("href")
         if tag in ("a", "link", "img"):
             self.links.append(a.get("href") or a.get("src") or "")
 
@@ -50,6 +53,17 @@ def check(root, expected):
     base = ET.parse(root / "index.xml").findtext("channel/link")
     pages = {}
     articles = set()
+    author = None
+    alternates = set()
+    guide = (root / "llms.txt").read_text()
+    require(guide.startswith("# Arnau Díaz\n\n> ") and "## When to use this site" in guide,
+            "Missing llms.txt identity or guidance")
+    recovery = (root / "404.md").read_text()
+    for path in ["writing/index.md", "llms.txt", "sitemap.xml"]:
+        require(f"({base}{path})" in recovery, f"Missing recovery link to {path}")
+    for path in re.findall(r"\]\(" + re.escape(base) + r"([^)]+)\)", guide + recovery):
+        require((root / path).is_file(), f"Broken agent link: {path}")
+    require("[About Arnau Díaz](" + base + "index.md)" in guide, "Missing author guide")
     for file in root.rglob("*.html"):
         html = file.read_text()
         if 'http-equiv=refresh' in html:  # Hugo aliases
@@ -57,6 +71,22 @@ def check(root, expected):
         url = urljoin(base, str(file.relative_to(root)).removesuffix("index.html"))
         page = pages[url] = Page(html)
         require(page.description and page.canonical == url, f"Bad metadata on {url}")
+        alternate = file.with_suffix(".md")
+        require(page.markdown == urljoin(base, str(alternate.relative_to(root))),
+                f"Incorrect Markdown alternate on {url}")
+        alternates.add(alternate)
+        md = alternate.read_text()
+        require(md.startswith("# ") and "{{<" not in md, f"Invalid Markdown on {url}")
+        if file.name == "index.html":
+            require(f"[Canonical page]({url})" in md, f"Missing Markdown canonical on {url}")
+        if url in expected:
+            require("Arnau Díaz · " in md and len(md.split(f"]({url})", 1)[1].strip()) > 0,
+                    f"Missing author or essay text on {url}")
+        if url == base or url == urljoin(base, "writing/"):
+            require(all(f"]({essay})" in md for essay in expected), f"Incomplete archive on {url}")
+        if file.name == "404.html":
+            require(base + "sitemap.xml" in page.links and base + "llms.txt" in page.links,
+                    "404 lacks recovery links")
         image = page.meta.get("og:image", "")
         require(image.startswith(base) and image == page.meta.get("twitter:image"),
                 f"Invalid social image on {url}")
@@ -73,9 +103,22 @@ def check(root, expected):
             require("/og/" not in image, f"Unexpected essay card on {url}")
         for raw in re.findall(r'<script type="?application/ld\+json"?>(.*?)</script>', html, re.S):
             data = json.loads(raw)
+            if url == base and "@graph" in data:
+                graph = {node["@type"]: node for node in data["@graph"]}
+                author = graph["Person"]
+                require(author["name"] == "Arnau Díaz" and author["url"] == base
+                        and author["description"] and author["sameAs"]
+                        and graph["ProfilePage"]["url"] == base
+                        and graph["ProfilePage"]["mainEntity"]["@id"] == author["@id"]
+                        and graph["WebSite"]["alternateName"] == urlsplit(base).hostname,
+                        "Inconsistent homepage identity")
             if data.get("@type") == "BlogPosting":
+                require(data["author"]["@id"] == base + "#person", f"Bad author on {url}")
                 articles.add(url)
                 require(data.get("description") == page.description, f"Description mismatch on {url}")
+    require(author and author["@id"] == base + "#person", "Missing homepage Person")
+    require(alternates == set(root.rglob("*.md")),
+            "Markdown contains unexpected pages")
     require(articles == expected, f"Unexpected or missing essays: {articles ^ expected}")
     for url, page in pages.items():
         for link in page.links:

@@ -2,6 +2,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{ partial "head/seo.html" . }}
 <link rel="describedby" type="text/markdown" href="{{ "llms.txt" | absURL }}">
+{{ if eq .Kind "404" }}
+<link rel="alternate" type="text/markdown" href="{{ "404.md" | absURL }}">
+<link rel="sitemap" type="application/xml" href="{{ "sitemap.xml" | absURL }}">
+{{ else }}
+{{ with .OutputFormats.Get "Markdown" }}<link rel="alternate" type="text/markdown" href="{{ .Permalink }}">{{ end }}
+{{ end }}
 {{ partialCached "head/favicon.html" . }}
 {{ partialCached "head/css.html" . }}
 {{- if .HasShortcode "editor-example" }}

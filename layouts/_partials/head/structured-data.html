@@ -16,6 +16,7 @@
 {{- if $page.IsHome -}}
   {{- $profile := dict
     "@type" "ProfilePage"
+    "url" $siteURL
     "@id" $siteURL
     "name" $page.Title
     "description" .description
@@ -26,6 +27,7 @@
     "@type" "WebSite"
     "@id" (printf "%s#website" $siteURL)
     "name" site.Title
+    "alternateName" "arnaudiaz.com"
     "url" $siteURL
     "description" site.Params.description
     "publisher" (dict "@id" $personID)
