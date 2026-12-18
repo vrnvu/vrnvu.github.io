@@ -56,3 +56,14 @@ outside this repository. Never paste a full review here, even temporarily.
   and `jj diff` afterward.
 - Run `npm run build` after site changes. Check affected links, shortcodes
   and front matter separately.
+
+## Agent access
+
+- Keep GitHub Pages as the host. Publish index.md alongside each HTML page,
+  link it as an alternate and keep the recovery links in 404.md current.
+- TODO if moving to Vercel: implement https://acceptmarkdown.com/ negotiation
+  for GET and HEAD. Honor Accept weights, exclusions and wildcards. Default
+  to HTML, serve text/markdown with charset=utf-8 when preferred, and return
+  406 for unsupported types. Vary on Accept and preserve Accept-Encoding.
+  Test both variants through the cache, including real HTTP 404 responses
+  with the short Markdown recovery body. Preserve redirects and asset types.

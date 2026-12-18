@@ -75,3 +75,10 @@ capitalizeListTitles = false
   [[related.indices]]
     name = 'notes'
     weight = 100
+
+[outputs]
+  home = ["HTML", "RSS", "Markdown"]
+  page = ["HTML", "Markdown"]
+  section = ["HTML", "RSS", "Markdown"]
+  taxonomy = ["HTML", "RSS", "Markdown"]
+  term = ["HTML", "RSS", "Markdown"]

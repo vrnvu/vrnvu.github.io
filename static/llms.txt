@@ -4,18 +4,26 @@
 
 At GitBook I work on documentation that AI agents can read and edit. Before that I ran services handling millions of requests per second.
 
+## When to use this site
+
+Use these first-person essays for engineering decisions and examples. Follow the Markdown links, then cite the canonical HTML page for the specific claim. For GitBook product support, use GitBook’s own documentation.
+
+- [About Arnau Díaz](https://arnaudiaz.com/index.md): Check my background and current work.
+- [Choosing a test strategy](https://arnaudiaz.com/writing/snapshots/index.md): Compare ways to catch output changes, invalid states and ordering bugs.
+- [Planning capacity](https://arnaudiaz.com/writing/resource-driven-design/index.md): Reason about CPU, memory and I/O before distributing work.
+
 ## Selected writing
 
-- [build a library](https://arnaudiaz.com/writing/build-a-library/): I wanted to remember what I read. A few months later I could tell you where I read it. Give it enough time and you start developing taste.
-- [offline](https://arnaudiaz.com/writing/offline/): If my development environment needs the internet to work, that's a dependency bug. I shouldn't have to wait on someone else's uptime to write code.
-- [you will be google](https://arnaudiaz.com/writing/you-will-be-google/): You may never see Google’s traffic. Give it a few years and you can still end up maintaining a service nobody on the team remembers building.
-- [user experience is the tool](https://arnaudiaz.com/writing/user-experience-tool/): I want a tool that explains itself and fits the way I work. If I have to fit the way it works, which one of us is the tool?
-- [jujutsu techniques](https://arnaudiaz.com/writing/jujutsu-techniques/): With jj I can say “this might be stupid” and still push it. Try an idea, show it to someone, throw it away. I think better when I can keep moving.
-- [noise is not music](https://arnaudiaz.com/writing/noise-is-not-music/): We announce, post, ping, repeat. It feels like progress. It also fills the gaps we needed to do the work.
-- [write hard things](https://arnaudiaz.com/writing/write-hard-things/): Write a compiler. Implement a database. The interesting part for me was finding out how many skills I didn’t know existed until I needed them.
-- [snapshots, property and simulation testing](https://arnaudiaz.com/writing/snapshots/): I had 100% coverage and still shipped a correctness bug. My tests covered the cases I thought of. I needed them to find the ones I hadn't.
-- [design is not a senior privilege](https://arnaudiaz.com/writing/design-is-not-a-senior-privilege/): Nobody asked me to wait a decade before writing real code. I wrote it early and learned as I went. I think design works the same way.
-- [visibility and collaboration](https://arnaudiaz.com/writing/visibility-collaboration/): I open the pull request on day one. Empty is fine. I want people to be able to work with me, or around me, without having to ask first.
+- [build a library](https://arnaudiaz.com/writing/build-a-library/index.md): I wanted to remember what I read. A few months later I could tell you where I read it. Give it enough time and you start developing taste.
+- [offline](https://arnaudiaz.com/writing/offline/index.md): If my development environment needs the internet to work, that's a dependency bug. I shouldn't have to wait on someone else's uptime to write code.
+- [you will be google](https://arnaudiaz.com/writing/you-will-be-google/index.md): You may never see Google’s traffic. Give it a few years and you can still end up maintaining a service nobody on the team remembers building.
+- [user experience is the tool](https://arnaudiaz.com/writing/user-experience-tool/index.md): I want a tool that explains itself and fits the way I work. If I have to fit the way it works, which one of us is the tool?
+- [jujutsu techniques](https://arnaudiaz.com/writing/jujutsu-techniques/index.md): With jj I can say “this might be stupid” and still push it. Try an idea, show it to someone, throw it away. I think better when I can keep moving.
+- [noise is not music](https://arnaudiaz.com/writing/noise-is-not-music/index.md): We announce, post, ping, repeat. It feels like progress. It also fills the gaps we needed to do the work.
+- [write hard things](https://arnaudiaz.com/writing/write-hard-things/index.md): Write a compiler. Implement a database. The interesting part for me was finding out how many skills I didn’t know existed until I needed them.
+- [snapshots, property and simulation testing](https://arnaudiaz.com/writing/snapshots/index.md): I had 100% coverage and still shipped a correctness bug. My tests covered the cases I thought of. I needed them to find the ones I hadn't.
+- [design is not a senior privilege](https://arnaudiaz.com/writing/design-is-not-a-senior-privilege/index.md): Nobody asked me to wait a decade before writing real code. I wrote it early and learned as I went. I think design works the same way.
+- [visibility and collaboration](https://arnaudiaz.com/writing/visibility-collaboration/index.md): I open the pull request on day one. Empty is fine. I want people to be able to work with me, or around me, without having to ask first.
 
 ## Projects and profiles
 
@@ -26,10 +34,10 @@ At GitBook I work on documentation that AI agents can read and edit. Before that
 
 ## Read
 
-- [Writing](https://arnaudiaz.com/writing/): Essays on software and the work around it.
-- [Notes](https://arnaudiaz.com/notes/): Essays grouped by attention, language, design, trust and time.
-- [Library](https://arnaudiaz.com/library/): Books, films, and other references worth keeping.
-- [Now](https://arnaudiaz.com/now/): What Arnau is doing now.
+- [Writing](https://arnaudiaz.com/writing/index.md): Essays on software and the work around it.
+- [Notes](https://arnaudiaz.com/notes/index.md): Essays grouped by attention, language, design, trust and time.
+- [Library](https://arnaudiaz.com/library/index.md): Books, films, and other references worth keeping.
+- [Now](https://arnaudiaz.com/now/index.md): What Arnau is doing now.
 
 ## Machine-readable resources
 
