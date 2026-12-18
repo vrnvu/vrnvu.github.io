@@ -1,6 +1,6 @@
 ---
 title: "resource driven design"
-description: "Before I reach for sharding, I want to know what more RAM would cost. How CPU, memory, disk and network limits shape my software designs."
+description: "I still do not know what “design for a million users” means. Running on what? Give me the hardware and the access patterns and I can start designing."
 date: 2025-10-28T00:00:00+00:00
 notes: ["design"]
 aliases: ["/posts/resource-driven-design/"]

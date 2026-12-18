@@ -1,6 +1,6 @@
 ---
 title: "user experience is the tool"
-description: "What I wanted from gh-log, a terminal tool for GitHub pull request analytics. A single binary, useful help and a doctor command that explains the setup."
+description: "I want a tool that explains itself and fits the way I work. If I have to fit the way it works, which one of us is the tool?"
 date: 2026-01-26T00:00:00+00:00
 notes: ["design"]
 featured: true

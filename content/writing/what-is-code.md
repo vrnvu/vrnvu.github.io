@@ -1,6 +1,6 @@
 ---
 title: "what is code"
-description: "What is a machine? What is refactoring? What would you like to develop besides software? A short conversation after Maison Margiela."
+description: "What is refactoring? Another chance. What is functionality? A reply to a need. What is innovation? A need to reply."
 date: 2024-07-22T14:16:00+00:00
 notes: ["language"]
 ---

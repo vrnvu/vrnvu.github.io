@@ -1,6 +1,6 @@
 ---
 title: "impact metrics"
-description: "One endpoint fails half the time. The dashboard says 0.7%. Why I started measuring API failures by what they stop a user from doing."
+description: "Account creation can break and barely move your error rate. I had to learn what the product actually did before I could tell how badly it was broken."
 date: 2023-04-11T00:00:00+00:00
 notes: ["design"]
 aliases: ["/posts/impact-metrics/"]
