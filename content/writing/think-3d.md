@@ -1,6 +1,6 @@
 ---
 title: "think in 3d"
-description: "More servers, bigger servers or faster code? Before I scale the infrastructure, I profile the application for slow queries, allocations and wasted work."
+description: "More machines or bigger machines? Both assume the application is already as fast as it can be. I have almost never found that to be true."
 date: 2022-01-12T00:00:00+00:00
 notes: ["time"]
 aliases: ["/posts/think-3d/"]

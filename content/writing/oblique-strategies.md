@@ -1,6 +1,6 @@
 ---
 title: "oblique strategies"
-description: "A deck of ideas for when you’re stuck in the middle of creative work. Draw a card, even if you have no idea how it applies."
+description: "Stuck? Draw a card. “Do the washing up.” Trust the card even if you have no idea what the washing up has to do with your work."
 date: 2024-09-17T22:00:00+00:00
 notes: ["attention"]
 ---

@@ -1,6 +1,6 @@
 ---
 title: "unix philosophy"
-description: "Notes on the Unix philosophy, from composing small programs with clean interfaces to knowing when a program should say nothing."
+description: "small programs. clean interfaces. text if you can. the unix philosophy came from engineers who had to debug their own ideas."
 date: 2021-06-03T19:39:00+00:00
 notes: ["design"]
 ---
