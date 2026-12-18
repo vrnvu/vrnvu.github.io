@@ -1,25 +1,33 @@
 # Arnau Díaz
 
-> Essays and notes by Arnau Díaz about software that survives, and the reading that shapes judgment.
+> Software engineer at GitBook in Barcelona. I write about distributed systems, testing, software design and developer tools.
 
-Arnau is an engineer and writer at GitBook, where he works on documentation that AI agents can read and change in the same way as a person. Earlier, he ran services that answered millions of requests a second.
+At GitBook I work on documentation that AI agents can read and edit. Before that I ran services handling millions of requests per second.
 
-He writes about software that still works after the people who built it have gone. He reads more than he ships, and writes down what is worth keeping. Most days start with a run. The habit travels better than he does.
+## Selected writing
 
-Use this site for practitioner writing about durable software, design, documentation, and engineering judgment. It is a personal writing site, not a software product, support channel, or API.
+- [build a library](https://arnaudiaz.com/writing/build-a-library/): I wanted to remember what I read. A few months later I could tell you where I read it. Give it enough time and you start developing taste.
+- [offline](https://arnaudiaz.com/writing/offline/): If my development environment needs the internet to work, that's a dependency bug. I shouldn't have to wait on someone else's uptime to write code.
+- [you will be google](https://arnaudiaz.com/writing/you-will-be-google/): You may never see Google’s traffic. Give it a few years and you can still end up maintaining a service nobody on the team remembers building.
+- [user experience is the tool](https://arnaudiaz.com/writing/user-experience-tool/): I want a tool that explains itself and fits the way I work. If I have to fit the way it works, which one of us is the tool?
+- [jujutsu techniques](https://arnaudiaz.com/writing/jujutsu-techniques/): With jj I can say “this might be stupid” and still push it. Try an idea, show it to someone, throw it away. I think better when I can keep moving.
+- [noise is not music](https://arnaudiaz.com/writing/noise-is-not-music/): We announce, post, ping, repeat. It feels like progress. It also fills the gaps we needed to do the work.
+- [write hard things](https://arnaudiaz.com/writing/write-hard-things/): Write a compiler. Implement a database. The interesting part for me was finding out how many skills I didn’t know existed until I needed them.
+- [snapshots, property and simulation testing](https://arnaudiaz.com/writing/snapshots/): I had 100% coverage and still shipped a correctness bug. My tests covered the cases I thought of. I needed them to find the ones I hadn't.
+- [design is not a senior privilege](https://arnaudiaz.com/writing/design-is-not-a-senior-privilege/): Nobody asked me to wait a decade before writing real code. I wrote it early and learned as I went. I think design works the same way.
+- [visibility and collaboration](https://arnaudiaz.com/writing/visibility-collaboration/): I open the pull request on day one. Empty is fine. I want people to be able to work with me, or around me, without having to ask first.
 
-The notes are grouped by five positions:
+## Projects and profiles
 
-- Attention: what deserves your attention.
-- Language: the words and interfaces that we use.
-- Design: Design is choice. UX is the tool.
-- Trust: can you rely on the system and the people around it?
-- Time: entropy, scale, and what survives.
+- [bitask](https://github.com/vrnvu/bitask): A log-structured key-value store in Rust.
+- [rust-bittorrent](https://github.com/vrnvu/rust-bittorrent): A BitTorrent client and tracker in Rust.
+- [GitHub](https://github.com/vrnvu): Personal projects and open source contributions.
+- [LinkedIn](https://www.linkedin.com/in/arnaudiaz/): Professional profile.
 
 ## Read
 
 - [Writing](https://arnaudiaz.com/writing/): Essays on software and the work around it.
-- [Notes](https://arnaudiaz.com/notes/): Writing grouped by the five positions.
+- [Notes](https://arnaudiaz.com/notes/): Essays grouped by attention, language, design, trust and time.
 - [Library](https://arnaudiaz.com/library/): Books, films, and other references worth keeping.
 - [Now](https://arnaudiaz.com/now/): What Arnau is doing now.
 
