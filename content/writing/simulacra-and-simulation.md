@@ -1,6 +1,11 @@
 ---
 title: "simulacra and simulation"
 description: "We needed a meeting to make a decision. Now we need managers to keep up with the meetings. What was the decision?"
+discovery: >-
+  Díaz applies Jean Baudrillard’s four phases of the image to software management. A
+  meeting called to settle one product decision becomes a daily ritual. Sprint
+  planning and retrospectives follow. By the fourth phase, managers meet to decide
+  how to run meetings. Nobody remembers the original decision.
 date: 2024-01-05T15:23:00+00:00
 notes: ["attention"]
 ---

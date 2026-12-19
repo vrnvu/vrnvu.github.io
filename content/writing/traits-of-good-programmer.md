@@ -1,6 +1,10 @@
 ---
 title: "traits of good programmer"
 description: "Say please and thank you. Talk about your own mistakes first. We are still talking about programming."
+discovery: >-
+  A checklist for programmers who want to be good to work with. Before criticizing a
+  teammate, talk about your own mistakes. Listen closely enough to notice when
+  you’re wrong, then say so.
 date: 2022-02-11T00:00:00+00:00
 notes: ["trust"]
 aliases: ["/posts/traits-of-good-programmer/"]

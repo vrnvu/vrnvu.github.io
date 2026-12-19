@@ -1,6 +1,11 @@
 ---
 title: "emotional micromanagement"
 description: "They will OKR your personal life. When was the last time you saw your mom? How did it make you feel? Can I help you? Let me help you!"
+discovery: >-
+  A satirical comparison of two kinds of micromanagement. One manager wants a status
+  update on every minor task. The other wants one on every feeling. Unsolicited coaching,
+  forced intimacy at work and pressure to smile turn personal well-being into another
+  performance target.
 date: 2022-08-12T16:33:00+00:00
 notes: ["trust"]
 ---

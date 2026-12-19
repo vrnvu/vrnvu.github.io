@@ -1,6 +1,11 @@
 ---
 title: "unix philosophy"
 description: "small programs. clean interfaces. text if you can. the unix philosophy came from engineers who had to debug their own ideas."
+discovery: >-
+  A compact reading of The Art of Unix Programming and Rob Pike’s Notes on
+  Programming in C. Small programs can work together when each accepts a simple
+  stream of data and makes few assumptions about the other end. The notes connect
+  that principle to plain text, quiet output and separating policy from mechanism.
 date: 2021-06-03T19:39:00+00:00
 notes: ["design"]
 ---

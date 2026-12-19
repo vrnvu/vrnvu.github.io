@@ -1,6 +1,16 @@
 ---
 title: "snapshots, property and simulation testing"
 description: "I had 100% coverage and still shipped a correctness bug. My tests covered the cases I thought of. I needed them to find the ones I hadn't."
+discovery: >-
+  Full line coverage can still miss correctness bugs. In Rust, a snapshot
+  test with `insta` makes changes to an API response visible as a diff. A property
+  test with `proptest` generates payment amounts large enough to expose integer
+  overflow.
+
+  When the bug depends on operation order, the input to generate is a sequence. The
+  bounded array example generates pushes and pops and checks capacity as the array
+  changes. Simulation testing was the only one of the three methods that found
+  ordering bugs for Díaz.
 date: 2025-10-21T00:02:00+00:00
 notes: ["trust"]
 featured: true

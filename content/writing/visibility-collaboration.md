@@ -1,6 +1,14 @@
 ---
 title: "visibility and collaboration"
 description: "I open the pull request on day one. Empty is fine. I want people to be able to work with me, or around me, without having to ask first."
+discovery: >-
+  Frontend and backend engineers can work in parallel if they can see what the other
+  person is building. On teams that coordinated without daily standups, Arnau Díaz
+  found that useful updates lived alongside the work.
+
+  He opens a pull request on day one, even if it’s empty. A linked ticket, a failing
+  test and notes on small commits give teammates enough context to work around
+  unfinished changes. He shares design documents just as early.
 date: 2025-06-03T00:00:00+00:00
 notes: ["trust"]
 featured: true

@@ -1,6 +1,10 @@
 ---
 title: "creative space and time"
 description: "Hire skilled engineers. Give them space to decide how to do the work and time to go back and make it better. For personal growth, bend space and time."
+discovery: >-
+  For software engineers, creative autonomy includes choosing the problem, the tools and
+  the pace of work. One way to tell how much freedom a team has is to look at what happens
+  after a release. Can the engineers go back and improve what they shipped?
 date: 2023-04-21T10:06:00+00:00
 notes: ["attention"]
 ---

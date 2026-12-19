@@ -1,6 +1,14 @@
 ---
 title: "one test to rule them all"
-description: "My tests shouldn't know where they run. If I need a different test harness for staging, I start looking at the boundaries of my system."
+description: "I want to run the same tests locally, in CI and in staging. If that takes three test harnesses, I start looking at the boundaries of my system."
+discovery: >-
+  One test harness can run the same suite locally, in CI and in staging. Change
+  `ENV=local make test` to `ENV=staging make test` and let the harness handle
+  credentials, dependencies and environment setup. The assertions stay the same.
+
+  Running the suite against both a fake and the real API turns it into a contract
+  test. A discrepancy can reveal a guarantee the fake invented and the application
+  came to rely on.
 date: 2025-12-30T16:42:00+00:00
 notes: ["trust"]
 ---

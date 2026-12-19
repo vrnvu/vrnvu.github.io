@@ -1,6 +1,10 @@
 ---
 title: "pg on tech managers"
 description: "“Hire good people and give them room to do their jobs.” Paul Graham on how badly that can go."
+discovery: >-
+  An excerpt from Paul Graham’s Founder Mode on the risk of handing a company to
+  executives who excel at convincing founders to hire them. Includes Graham’s
+  passage on “professional fakers.”
 date: 2024-09-07T22:00:00+00:00
 notes: ["trust"]
 ---

@@ -1,6 +1,15 @@
 ---
 title: "you will be google"
 description: "You may never see Google’s traffic. Give it a few years and you can still end up maintaining a service nobody on the team remembers building."
+discovery: >-
+  Working with a Google team on an open-source project, Arnau Díaz found the strict
+  reviews and testing excessive. He reconsidered what those practices preserve when
+  a service outlives the people who built it.
+
+  At millions of requests per second, he saw rare library failures become routine. A
+  small team can face a different kind of scale. One reorganization can erase years
+  of shared context, leaving the next maintainers with whatever assumptions the code
+  and tests make explicit.
 date: 2026-01-28T00:00:00+00:00
 notes: ["time"]
 featured: true

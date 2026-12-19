@@ -1,6 +1,14 @@
 ---
 title: "this is ci"
 description: "I change a path in a workflow. Every test passes. Did anything even notice the change? That’s the question I want CI to answer."
+discovery: >-
+  A change to a workflow path can leave every application test green. Arnau Díaz
+  argues that continuous integration should test its own scripts and actions as well
+  as environment changes, migrations and rollbacks.
+
+  A drop in coverage can flag new code that no test executed, even though coverage
+  cannot establish correctness. The same principle extends to a slower benchmark, an
+  unexpected metric or a larger binary. Each can fail the build.
 date: 2025-10-21T00:00:00+00:00
 notes: ["trust"]
 aliases: ["/posts/this-is-ci/"]

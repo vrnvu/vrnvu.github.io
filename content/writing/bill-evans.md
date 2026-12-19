@@ -1,6 +1,11 @@
 ---
 title: "bill evans"
 description: "Play one small thing exactly right. Stay with it until you can forget about it. Now you can give the next thing your attention."
+discovery: >-
+  Jazz pianist Bill Evans describes how to teach yourself a difficult piece. Practice one
+  small part precisely until it takes no conscious effort. That frees your attention for
+  the next problem. A rough approximation of the whole piece leaves you guessing about
+  every part.
 date: 2021-03-01T23:00:00+00:00
 notes: ["attention"]
 ---

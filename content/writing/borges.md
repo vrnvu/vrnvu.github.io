@@ -1,6 +1,11 @@
 ---
 title: "borges"
 description: "It only takes two facing mirrors to build a labyrinth. How much of the world can you leave out of an abstraction before the mirrors start lying?"
+discovery: >-
+  A map as large as the empire it represents is perfectly accurate and useless. Three
+  passages by Jorge Luis Borges, including “On Exactitude in Science,” frame the dilemma
+  of abstraction. A model distorts what it leaves out. Put every detail back and the
+  reader can get lost in the sand.
 date: 2023-05-23T09:46:00+00:00
 notes: ["attention"]
 ---

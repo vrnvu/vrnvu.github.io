@@ -1,6 +1,14 @@
 ---
 title: "impact metrics"
-description: "Account creation can break and barely move your error rate. I had to learn what the product actually did before I could tell how badly it was broken."
+description: "One endpoint can fail half the time and the overall error rate still comes out to 0.7%. I want to know what the user can’t do."
+discovery: >-
+  An API endpoint fails on 50 of 100 requests. Across three endpoints, 70 of 10,200
+  requests fail. The aggregate error rate rounds to 0.7% because one operation
+  accounts for 10,000 requests.
+
+  For a low-traffic endpoint like signup or password reset, the cost of failure
+  depends on what the user can no longer do. Díaz describes how weighting failures
+  by user impact forced him to learn which operations the product depends on.
 date: 2023-04-11T00:00:00+00:00
 notes: ["design"]
 aliases: ["/posts/impact-metrics/"]

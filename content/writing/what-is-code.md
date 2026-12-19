@@ -1,6 +1,10 @@
 ---
 title: "what is code"
 description: "What is refactoring? Another chance. What is functionality? A reply to a need. What is innovation? A need to reply."
+discovery: >-
+  A programming poem in interview form, after Maison Margiela. The machine is a
+  colleague, software design a conversation and refactoring another chance. The last
+  answer is one word. “We.”
 date: 2024-07-22T14:16:00+00:00
 notes: ["language"]
 ---

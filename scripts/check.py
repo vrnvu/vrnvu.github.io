@@ -6,6 +6,7 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -17,9 +18,10 @@ def require(condition, message):
         raise SystemExit(message)
 
 
-def writing(status):
+def writing(status, converted):
     output = subprocess.check_output(["hugo", "list", status], text=True)
-    return {row["permalink"] for row in csv.DictReader(output.splitlines())
+    return {row["permalink"]: json.JSONDecoder().raw_decode((converted / row["path"]).read_text())[0]
+            for row in csv.DictReader(output.splitlines())
             if row["kind"] == "page" and row["section"] == "writing"}
 
 
@@ -52,7 +54,7 @@ class Page(HTMLParser):
             self.links.append(a.get("href") or a.get("src") or "")
 
 
-def check_discovery(base, pages, guide, author, featured, archive, posts):
+def check_discovery(base, pages, guide, author, featured, archive, posts, front_matter):
     profiles = {"https://github.com/vrnvu", "https://github.com/arnauio",
                 "https://www.linkedin.com/in/arnaudiaz/"}
     require(set(author["sameAs"]) == profiles and all(f"({p})" in guide for p in profiles),
@@ -80,14 +82,23 @@ def check_discovery(base, pages, guide, author, featured, archive, posts):
                 f"Inconsistent article reference: {ref}")
     require(all(ref["author"]["@id"] == author["@id"] for ref in featured),
             "Featured author mismatch")
-    entries = [line for line in guide.splitlines() if " [HTML](" in line]
-    expected = {f'- [{p["headline"]}]({url}index.md): {" ".join(p["description"].split())} [HTML]({url})'
-                for url, p in posts.items()}
+    entries = re.findall(r"^- \[[^\n]+\]\([^\n]+/index\.md\): .*?(?:\n\n  .+)*$", guide, re.M)
+    expected = set()
+    for url, post in posts.items():
+        front = front_matter[url]
+        summary = front.get("discovery") or post["description"]
+        if front.get("discovery"):
+            require(post["description"] == front["description"] and summary not in pages[url].description,
+                    f"Discovery summary leaked into metadata on {url}")
+        paragraphs = [line for line in summary.strip().splitlines() if line]
+        text = "\n\n  ".join(paragraphs)
+        expected.add(f'- [{post["headline"]}]({url}index.md): {text} [HTML]({url})')
     require(len(entries) == len(posts) and set(entries) == expected,
             f"Missing, duplicate or stale guide entries: {expected ^ set(entries)}")
 
 
-def check(root, expected):
+def check(root, front_matter):
+    expected = set(front_matter)
     base = ET.parse(root / "index.xml").findtext("channel/link")
     pages = {}
     articles = set()
@@ -155,12 +166,21 @@ def check(root, expected):
             if url == base + "writing/" and data.get("@type") == "CollectionPage":
                 archive = data["mainEntity"]
             if data.get("@type") == "BlogPosting":
+                title = data["headline"]
+                require(md.splitlines()[0] == "# " + title and f"<h1>{title}</h1>" in unescape(html),
+                        f"Editorial title mismatch on {url}")
+                for prefix in ("og", "twitter"):
+                    require(page.meta.get(prefix + ":title") == title and
+                            page.meta.get(prefix + ":description") == page.description,
+                            f"Social metadata mismatch on {url}")
+                require(f"<title>{title} · Arnau Díaz</title>" in unescape(html),
+                        f"HTML title mismatch on {url}")
                 posts[url] = data
                 require(data["author"]["@id"] == base + "#person", f"Bad author on {url}")
                 articles.add(url)
                 require(data.get("description") == page.description, f"Description mismatch on {url}")
     require(author and author["@id"] == base + "#person", "Missing homepage Person")
-    check_discovery(base, pages, guide, author, featured, archive, posts)
+    check_discovery(base, pages, guide, author, featured, archive, posts, front_matter)
     require(alternates == set(root.rglob("*.md")),
             "Markdown contains unexpected pages")
     require(articles == expected, f"Unexpected or missing essays: {articles ^ expected}")
@@ -187,8 +207,10 @@ def check(root, expected):
 
 
 with TemporaryDirectory() as temp:
-    published, drafts = writing("published"), writing("drafts")
-    require(published and published.isdisjoint(drafts), "Invalid publishing state")
+    converted = Path(temp) / "converted"
+    subprocess.run(["hugo", "convert", "toJSON", "--output", str(converted), "--quiet"], check=True)
+    published, drafts = writing("published", converted), writing("drafts", converted)
+    require(published and published.keys().isdisjoint(drafts), "Invalid publishing state")
     for preview in (False, True):
         root = Path(temp) / ("preview" if preview else "production")
         if not preview and "--pages" in sys.argv:

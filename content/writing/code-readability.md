@@ -1,6 +1,14 @@
 ---
 title: "code readability"
 description: "Readability is syntax that makes semantics obvious. Did I just move that value or copy it?"
+discovery: >-
+  Readable code makes its semantics obvious from its syntax. A reader should be able to
+  tell whether an assignment moves or copies a value, whether a variable holds a reference
+  and whether a loop mutates its inputs.
+
+  Díaz draws on the distinction between syntax and semantics taught in Cornell’s OCaml
+  course, CS 3110, to give code reviewers a test for readability that works across
+  programming languages.
 date: 2022-06-07T00:00:00+00:00
 notes: ["language"]
 aliases: ["/posts/code-readibility/", "/writing/code-readibility/"]

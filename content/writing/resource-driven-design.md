@@ -1,6 +1,14 @@
 ---
 title: "resource driven design"
 description: "I still do not know what “design for a million users” means. Running on what? Give me the hardware and the access patterns and I can start designing."
+discovery: >-
+  When the working set outgrows memory, estimate the cost of enough RAM to keep it
+  on one machine before committing to sharding. The comparison includes what the
+  team will have to operate once the data is distributed.
+
+  Díaz draws system boundaries by following data through reads, computation and
+  writes. The access pattern reveals where disk or network I/O dominates, where CPU
+  cache misses matter and where batching writes can cut system calls.
 date: 2025-10-28T00:00:00+00:00
 notes: ["design"]
 aliases: ["/posts/resource-driven-design/"]

@@ -1,6 +1,10 @@
 ---
 title: "engineers as gardeners"
 description: "An architect finishes a building. A gardener never finishes anything, and I have never once shipped something that was finished."
+discovery: >-
+  Gardening gives software maintenance a place in the plan from day one. A feature gets
+  grafted onto a living system. Infrastructure and build pipelines keep it watered. The
+  test of a well-tended project is whether it survives a week without its gardener.
 date: 2022-05-06T00:00:00+00:00
 notes: ["time"]
 aliases: ["/posts/engineers-gardeners/"]

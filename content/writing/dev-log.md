@@ -1,6 +1,15 @@
 ---
 title: "dev log"
 description: "Nobody remembers what you did in March when it is November, including you. I keep a development log so I can look it up."
+discovery: >-
+  A worked API migration shows how to keep an engineering work log in Apple Notes. Daily
+  entries separate decisions, information and actions (DIA). The weekly note records
+  blue-green deployment as an option. The monthly note records the decision and the
+  outcome.
+
+  Links back to the original notes preserve who owned each step and why. Díaz keeps
+  completed work as a reference, turns reusable notes into team runbooks and collects
+  outcomes for performance reviews.
 date: 2025-10-16T00:00:00+00:00
 notes: ["trust"]
 aliases: ["/posts/dev-log/"]

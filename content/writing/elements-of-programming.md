@@ -1,6 +1,11 @@
 ---
 title: "elements of programming"
 description: "write clearly. not cleverly. let the reader see the intent. a few things worth keeping from Kernighan and Plauger."
+discovery: >-
+  Notes on Brian Kernighan and P. J. Plauger’s The Elements of Programming Style (1974).
+  Let the shape of the data simplify control flow. Keep I/O in small routines. Test what
+  happens at the boundaries, including when there is nothing to do. Measure before
+  sacrificing clarity for speed.
 date: 2020-12-01T20:19:00+00:00
 notes: ["language"]
 ---

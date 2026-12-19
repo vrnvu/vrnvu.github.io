@@ -1,6 +1,10 @@
 ---
 title: "oblique strategies"
 description: "Stuck? Draw a card. “Do the washing up.” Trust the card even if you have no idea what the washing up has to do with your work."
+discovery: >-
+  Brian Eno and Peter Schmidt’s Oblique Strategies cards offer unexpected
+  instructions for breaking a creative impasse. Browse the list or shuffle the deck,
+  draw one card and follow it even if the connection to the work is unclear.
 date: 2024-09-17T22:00:00+00:00
 notes: ["attention"]
 ---

@@ -1,6 +1,14 @@
 ---
 title: "offline"
-description: "If my development environment needs the internet to work, that's a dependency bug. I shouldn't have to wait on someone else's uptime to write code."
+description: "I test my development environment by turning off Wi-Fi. If the build fails, the tests stop, or the docs disappear, I’ve found a dependency bug."
+discovery: >-
+  To find hidden network dependencies in a local development environment, turn off
+  Wi-Fi. Build the project, run the tests, start the binary and try to look
+  something up.
+
+  For a Rust project, the check includes `cargo doc --open` alongside `cargo build`
+  and `cargo test`. A tool that runs offline but sends users to a website for help
+  still puts a remote service in the development loop.
 date: 2026-05-08T14:24:00+00:00
 notes: ["language"]
 featured: true

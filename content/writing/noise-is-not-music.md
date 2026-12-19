@@ -1,6 +1,11 @@
 ---
 title: "noise is not music"
 description: "We announce, post, ping, repeat. It feels like progress. It also fills the gaps we needed to do the work."
+discovery: >-
+  Status updates give a team something visible to show for an uncertain stretch of
+  work. Each announcement also takes time to read, discuss and explain. Drawing on
+  Borges’s facing mirrors, Díaz describes how a team can multiply the signs of
+  progress while crowding out the work itself.
 date: 2025-12-11T00:00:00+00:00
 notes: ["attention"]
 featured: true

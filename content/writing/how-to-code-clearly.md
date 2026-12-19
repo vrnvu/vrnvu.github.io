@@ -1,6 +1,14 @@
 ---
 title: "how to code clearly"
 description: "Solve the smallest version of the problem by hand. Spell it out in code. Code it again. When you’ve solved the problem, stop."
+discovery: >-
+  A JavaScript `reduce` filters numbers, groups them by remainder and sorts each
+  group as it grows. In code review, the team separates those operations so a reader
+  can check each one independently.
+
+  Adapted from International Paper’s writing campaign, the method starts on paper.
+  Solve the smallest case by hand, identify the data and the transformations, then
+  write the code in the same order.
 date: 2024-12-22T00:00:00+00:00
 notes: ["language"]
 aliases: ["/posts/how-to-code-clearly/"]

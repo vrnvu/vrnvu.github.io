@@ -1,6 +1,15 @@
 ---
 title: "user experience is the tool"
-description: "I want a tool that explains itself and fits the way I work. If I have to fit the way it works, which one of us is the tool?"
+description: "If I have to open a browser to find out where your CLI put my files, which one of us is the tool?"
+discovery: >-
+  Arnau Díaz designed `gh-log`, a terminal tool for exploring GitHub pull requests,
+  so users can diagnose their setup without opening a browser. Built-in help
+  explains how to use it. The `doctor` command shows which configuration loaded,
+  what’s cached and where the files and binary live.
+
+  For AI summaries, `gh-log print | claude` lets the user choose the model client.
+  The CLI can support that workflow without integrating an LLM API or managing its
+  keys.
 date: 2026-01-26T00:00:00+00:00
 notes: ["design"]
 featured: true

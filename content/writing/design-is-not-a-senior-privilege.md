@@ -1,6 +1,14 @@
 ---
 title: "design is not a senior privilege"
 description: "Nobody asked me to wait a decade before writing real code. I wrote it early and learned as I went. I think design works the same way."
+discovery: >-
+  Junior engineers can learn software design by writing the design doc for a small, real
+  component. The lead gathers context, brings the right people into the discussion
+  and helps the author revise the proposal.
+
+  Díaz traces his own judgment back to the flaws he learned to spot in earlier designs,
+  from overlooked dependencies to decisions made without user feedback.
+  Reserving architecture decisions for senior engineers denies others that practice.
 date: 2025-06-16T00:00:00+00:00
 notes: ["design"]
 featured: true

@@ -1,6 +1,14 @@
 ---
 title: "jujutsu techniques"
 description: "With jj I can say “this might be stupid” and still push it. Try an idea, show it to someone, throw it away. I think better when I can keep moving."
+discovery: >-
+  Jujutsu (jj) changed how early Arnau Díaz was willing to ask for code review. He
+  could duplicate a change, try an idea and show his team code that didn’t work
+  yet. If the idea went nowhere, he could discard it and keep the feedback.
+
+  His change graph from a multi-module Spring Boot 4 migration shows how the work
+  split into stacked GitHub pull requests. The team reviewed each change
+  separately. The graph looks like a plan, but the order emerged as he worked.
 date: 2025-12-17T00:00:00+00:00
 notes: ["language"]
 featured: true

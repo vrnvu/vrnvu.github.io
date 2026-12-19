@@ -1,6 +1,15 @@
 ---
 title: "invariants"
 description: "I used to take assertions out before shipping. That was backwards. I want to know the first time my code does something I said was impossible."
+discovery: >-
+  Runtime assertions are worth keeping in production when the type system allows a
+  state transition the program forbids. A boolean can represent an enabled or
+  disabled payment processor. Both values are valid. Calling `enable()` twice
+  violates the contract.
+
+  A precondition catches the second call where it happens, even if the race that
+  triggered it is hard to reproduce. A separate example shows why postconditions
+  matter. Requiring a nonempty list on entry says nothing about what comes back.
 date: 2025-10-21T00:01:00+00:00
 notes: ["trust"]
 aliases: ["/posts/invariants/"]

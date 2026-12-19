@@ -1,1 +1,2 @@
-- [{{ .Title }}]({{ (.OutputFormats.Get "Markdown").Permalink }}): {{ partial "description.html" . | replaceRE "[[:space:]]+" " " }} [HTML]({{ .Permalink }})
+{{- $summary := .Params.discovery | default (partial "description.html" .) -}}
+- [{{ .Title }}]({{ (.OutputFormats.Get "Markdown").Permalink }}): {{ $summary | strings.TrimSpace | replaceRE "\\n+" "\n\n  " }} [HTML]({{ .Permalink }})

@@ -1,6 +1,16 @@
 ---
 title: "write hard things"
 description: "Write a compiler. Implement a database. The interesting part for me was finding out how many skills I didn’t know existed until I needed them."
+discovery: >-
+  Building a database, compiler or virtual machine can expose gaps in a programmer’s
+  skills that are hard to anticipate. Arnau Díaz describes where familiar advice
+  broke down for him, from keeping functions small in a concurrent state machine to
+  applying design patterns while optimizing for cache locality.
+
+  His approach to a systems paper starts with a working implementation. Test the
+  invariants, benchmark against alternatives, then try removing state. For
+  distributed systems, he points to deterministic simulation and OS-level fault
+  injection to check behavior that unit tests missed.
 date: 2025-11-09T00:00:00+00:00
 notes: ["language"]
 featured: true

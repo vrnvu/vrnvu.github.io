@@ -1,6 +1,15 @@
 ---
 title: "think in 3d"
 description: "More machines or bigger machines? Both assume the application is already as fast as it can be. I have almost never found that to be true."
+discovery: >-
+  When latency rises with traffic, profiling the application can reveal a third
+  option alongside scaling up and scaling out. Find the largest bottleneck, fix it
+  and profile again before buying more capacity.
+
+  Arnau Díaz sped up one query by orders of magnitude with an index. In another
+  example, a cache took most of the load off a database. He also looks for less
+  obvious costs, including short-lived allocations that trigger garbage collection
+  and unnecessary copies between user space and the kernel.
 date: 2022-01-12T00:00:00+00:00
 notes: ["time"]
 aliases: ["/posts/think-3d/"]

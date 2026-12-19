@@ -1,6 +1,14 @@
 ---
 title: "stress your tests"
-description: "Most integration tests can be load tests. Run the same test until something gives. What gave? How long did it take? Now you’re testing something else."
+description: "Most integration tests can be load tests. Run the same test 10,000 times. Or run it once with a much bigger input. What gave? How long did it take?"
+discovery: >-
+  A reproducible, idempotent integration test can double as a load test. The example
+  fixes the random seed and start time for CI, then changes the workload in two
+  ways. Run 10,000 iterations with a small input, or keep one iteration and increase
+  the input size.
+
+  Once a resource saturates, checking the result is only part of the test. The same
+  harness can check throughput, latency and how the system fails under load.
 date: 2026-02-09T18:46:00+00:00
 notes: ["trust"]
 ---
