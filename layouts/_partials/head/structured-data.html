@@ -10,12 +10,19 @@
   "jobTitle" "Software Engineer"
   "worksFor" (dict "@type" "Organization" "name" "GitBook" "url" "https://www.gitbook.com/")
   "knowsAbout" (slice "Distributed systems" "Software testing" "Software design" "Performance engineering" "Developer tools")
-  "sameAs" (slice site.Params.github "https://github.com/arnauio" site.Params.linkedin)
+  "sameAs" (slice site.Params.github site.Params.githubAlt site.Params.linkedin)
 -}}
 
 {{- if $page.IsHome -}}
+  {{- $featured := slice -}}
+  {{- range where (where site.RegularPages "Section" "writing") "Params.featured" true -}}
+    {{- $featured = $featured | append (dict
+      "@type" "BlogPosting" "@id" (printf "%s#article" .Permalink)
+      "url" .Permalink "headline" .Title "author" (dict "@id" $personID)) -}}
+  {{- end -}}
   {{- $profile := dict
     "@type" "ProfilePage"
+    "hasPart" $featured
     "url" $siteURL
     "@id" $siteURL
     "name" $page.Title
@@ -34,14 +41,30 @@
   -}}
   {{- dict "@context" "https://schema.org" "@graph" (slice $person $siteData $profile) | jsonify | safeJS | printf `<script type="application/ld+json">%s</script>` | safeHTML -}}
 {{- else if or (eq $page.Kind "taxonomy") (eq $page.Kind "term") (eq $page.Kind "section") -}}
-  {{- dict "@context" "https://schema.org" "@type" "CollectionPage"
+  {{- $collection := dict "@context" "https://schema.org" "@type" "CollectionPage"
     "url" $page.Permalink "name" $page.Title "description" .description
-    | jsonify | printf `<script type="application/ld+json">%s</script>` | safeHTML -}}
+  -}}
+  {{- if and $page.IsSection (eq $page.Section "writing") -}}
+    {{- $items := slice -}}
+    {{- range $page.RegularPagesRecursive.GroupByDate "2006" "desc" -}}
+      {{- range .Pages -}}
+        {{- $items = $items | append (dict
+          "@type" "ListItem" "position" (add (len $items) 1)
+          "item" (dict "@type" "BlogPosting" "@id" (printf "%s#article" .Permalink)
+            "headline" .Title "url" .Permalink)) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $collection = merge $collection (dict "mainEntity" (dict
+      "@type" "ItemList" "numberOfItems" (len $items) "itemListElement" $items)) -}}
+  {{- end -}}
+  {{- $collection | jsonify | printf `<script type="application/ld+json">%s</script>` | safeHTML -}}
 {{- else if and (eq $page.Kind "page") (eq $page.Section "writing") -}}
   {{- $description := .description -}}
   {{- $article := dict
     "@context" "https://schema.org"
     "@type" "BlogPosting"
+    "@id" (printf "%s#article" $page.Permalink)
+    "isPartOf" (dict "@id" (printf "%s#website" $siteURL))
     "headline" $page.Title
     "image" .image
     "description" $description

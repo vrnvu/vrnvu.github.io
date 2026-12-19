@@ -1,0 +1,66 @@
+# Arnau Díaz
+
+> Software engineer at GitBook in Barcelona. I write about distributed systems, testing, software design and developer tools.
+
+I'm an engineer and a writer. I work at [GitBook](https://www.gitbook.com), where we make documentation that AI agents can read and change the same way a person would. Before that I ran services that answered millions of requests a second, which is where I learned most of what I know. What I care about is software that still works after the people who built it have gone. I read a lot more than I ship, and I write down anything worth keeping.
+
+## Open source contributions
+
+- [Tokio](https://github.com/tokio-rs/tokio)
+- [Transformers](https://github.com/huggingface/transformers)
+- [age](https://github.com/FiloSottile/age)
+- [KrakenD](https://github.com/krakend/krakend-ce) / [Lura](https://github.com/luraproject/lura)
+- [Netty](https://github.com/netty/netty)
+- [Spring](https://github.com/spring-projects/spring-framework)
+- [Docker](https://github.com/docker)
+- [Apache Kafka](https://github.com/apache/kafka)
+
+## Selected writing
+
+{{ $writing := where site.RegularPages "Section" "writing" -}}
+{{ range where $writing "Params.featured" true -}}
+- [{{ .Title }}]({{ .Permalink }})
+{{ end }}
+## When to use this site
+
+These are personal essays, notes and reading lists. For a specific claim, read the essay and cite its canonical HTML page. For GitBook support, use GitBook’s documentation.
+
+- [About me]({{ "index.md" | absURL }})
+- [Writing by date]({{ "writing/index.md" | absURL }})
+- [Topics]({{ "notes/index.md" | absURL }})
+
+{{ $remaining := $writing -}}
+{{ range hugo.Data.writing_groups.groups -}}
+## {{ .title }}
+
+{{ range .essays -}}
+{{ with site.GetPage (printf "/writing/%s" .) -}}
+{{ partial "guide-entry.txt" . -}}
+{{ $remaining = $remaining | complement (slice .) -}}
+{{ end -}}
+{{ end }}
+{{ end -}}
+{{ with $remaining -}}
+## Other writing
+
+{{ range . -}}
+{{ partial "guide-entry.txt" . -}}
+{{ end }}
+{{ end -}}
+## Personal projects
+
+- [bitask](https://github.com/vrnvu/bitask): A log-structured key-value store in Rust.
+- [rust-bittorrent](https://github.com/vrnvu/rust-bittorrent): A BitTorrent client and tracker in Rust.
+
+## Profiles
+
+- [GitHub · vrnvu]({{ site.Params.github }})
+- [GitHub · arnauio]({{ site.Params.githubAlt }})
+- [LinkedIn]({{ site.Params.linkedin }})
+
+## More
+
+- [Library]({{ "library/index.md" | absURL }})
+- [Now]({{ "now/index.md" | absURL }})
+- [Sitemap]({{ "sitemap.xml" | absURL }})
+- [RSS]({{ "index.xml" | absURL }})

@@ -29,6 +29,7 @@ class Page(HTMLParser):
         self.meta = {}
         self.ids = set()
         self.links = []
+        self.essay_links = []
         self.markdown = None
         self.description = self.canonical = None
         self.feed(html)
@@ -45,15 +46,53 @@ class Page(HTMLParser):
             self.canonical = a.get("href")
         if tag == "link" and a.get("rel") == "alternate" and a.get("type") == "text/markdown":
             self.markdown = a.get("href")
+        if tag == "a" and a.get("class") in ("fe", "entry"):
+            self.essay_links.append(a["href"])
         if tag in ("a", "link", "img"):
             self.links.append(a.get("href") or a.get("src") or "")
+
+
+def check_discovery(base, pages, guide, author, featured, archive, posts):
+    profiles = {"https://github.com/vrnvu", "https://github.com/arnauio",
+                "https://www.linkedin.com/in/arnaudiaz/"}
+    require(set(author["sameAs"]) == profiles and all(f"({p})" in guide for p in profiles),
+            "Profile links disagree")
+    require("## Open source contributions" in guide and "## Selected writing" in guide,
+            "Missing contributions or selected writing")
+    selected = guide.split("## Selected writing", 1)[1].split("## ", 1)[0]
+    visible = [urljoin(base, link) for link in pages[base].essay_links]
+    require(visible and visible == re.findall(r"\]\(([^)]+)\)", selected)
+            and visible == [post["url"] for post in featured],
+            "Featured essays differ between homepage, guide and ProfilePage")
+    require(archive and archive["@type"] == "ItemList" and archive["numberOfItems"] == len(posts),
+            "Missing or incomplete writing ItemList")
+    items = archive["itemListElement"]
+    order = [urljoin(base, link) for link in pages[base + "writing/"].essay_links]
+    require([entry["position"] for entry in items] == list(range(1, len(posts) + 1))
+            and [entry["item"]["url"] for entry in items] == order and set(order) == set(posts),
+            "Archive structured data differs from visible writing")
+    for ref in featured + [entry["item"] for entry in items]:
+        post = posts[ref["url"]]
+        require(ref["@type"] == "BlogPosting" and ref["headline"] == post["headline"]
+                and ref["@id"] == post["@id"] == post["url"] + "#article"
+                and post["isPartOf"]["@id"] == base + "#website"
+                and post["publisher"]["@id"] == author["@id"],
+                f"Inconsistent article reference: {ref}")
+    require(all(ref["author"]["@id"] == author["@id"] for ref in featured),
+            "Featured author mismatch")
+    entries = [line for line in guide.splitlines() if " [HTML](" in line]
+    expected = {f'- [{p["headline"]}]({url}index.md): {" ".join(p["description"].split())} [HTML]({url})'
+                for url, p in posts.items()}
+    require(len(entries) == len(posts) and set(entries) == expected,
+            f"Missing, duplicate or stale guide entries: {expected ^ set(entries)}")
 
 
 def check(root, expected):
     base = ET.parse(root / "index.xml").findtext("channel/link")
     pages = {}
     articles = set()
-    author = None
+    author = featured = archive = None
+    posts = {}
     alternates = set()
     guide = (root / "llms.txt").read_text()
     require(guide.startswith("# Arnau Díaz\n\n> ") and "## When to use this site" in guide,
@@ -62,8 +101,8 @@ def check(root, expected):
     for path in ["writing/index.md", "llms.txt", "sitemap.xml"]:
         require(f"({base}{path})" in recovery, f"Missing recovery link to {path}")
     for path in re.findall(r"\]\(" + re.escape(base) + r"([^)]+)\)", guide + recovery):
-        require((root / path).is_file(), f"Broken agent link: {path}")
-    require("[About Arnau Díaz](" + base + "index.md)" in guide, "Missing author guide")
+        require((root / path / "index.html" if path.endswith("/") else root / path).is_file(), f"Broken agent link: {path}")
+    require("[About me](" + base + "index.md)" in guide, "Missing author guide")
     for file in root.rglob("*.html"):
         html = file.read_text()
         if 'http-equiv=refresh' in html:  # Hugo aliases
@@ -106,17 +145,22 @@ def check(root, expected):
             if url == base and "@graph" in data:
                 graph = {node["@type"]: node for node in data["@graph"]}
                 author = graph["Person"]
+                featured = graph["ProfilePage"]["hasPart"]
                 require(author["name"] == "Arnau Díaz" and author["url"] == base
                         and author["description"] and author["sameAs"]
                         and graph["ProfilePage"]["url"] == base
                         and graph["ProfilePage"]["mainEntity"]["@id"] == author["@id"]
                         and graph["WebSite"]["alternateName"] == urlsplit(base).hostname,
                         "Inconsistent homepage identity")
+            if url == base + "writing/" and data.get("@type") == "CollectionPage":
+                archive = data["mainEntity"]
             if data.get("@type") == "BlogPosting":
+                posts[url] = data
                 require(data["author"]["@id"] == base + "#person", f"Bad author on {url}")
                 articles.add(url)
                 require(data.get("description") == page.description, f"Description mismatch on {url}")
     require(author and author["@id"] == base + "#person", "Missing homepage Person")
+    check_discovery(base, pages, guide, author, featured, archive, posts)
     require(alternates == set(root.rglob("*.md")),
             "Markdown contains unexpected pages")
     require(articles == expected, f"Unexpected or missing essays: {articles ^ expected}")
