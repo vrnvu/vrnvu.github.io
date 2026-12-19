@@ -1,8 +1,5 @@
-{{- $desc := site.Params.description }}
-{{- if .Description }}{{ $desc = .Description }}
-{{- else if eq .Kind "taxonomy" }}{{ $desc = "Explore essays by Arnau Díaz through five themes: attention, language, design, trust and time." }}
-{{- else }}{{ with .Summary }}{{ $desc = (. | plainify | htmlUnescape | truncate 158) }}{{ end }}{{ end }}
 {{- $isPage := and .IsPage (eq .Section "writing") }}
+{{- $desc := partial "description.html" . -}}
 <title>{{ if .IsHome }}{{ .Title }}{{ else }}{{ printf "%s · %s" .Title site.Title }}{{ end }}</title>
 <meta name="description" content="{{ $desc }}">
 <meta name="author" content="{{ site.Params.author }}">

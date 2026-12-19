@@ -1,0 +1,60 @@
+[[groups]]
+title = "Testing and correctness"
+essays = [
+  "stress-your-tests",
+  "one-test-to-rule-them-all",
+  "snapshots",
+  "invariants",
+  "this-is-ci",
+]
+
+[[groups]]
+title = "Reliability and capacity"
+essays = [
+  "impact-metrics",
+  "resource-driven-design",
+  "think-3d",
+  "you-will-be-google",
+]
+
+[[groups]]
+title = "Tools and code"
+essays = [
+  "jujutsu-techniques",
+  "offline",
+  "user-experience-tool",
+  "code-readability",
+  "how-to-code-clearly",
+  "unix-philosophy",
+  "elements-of-programming",
+]
+
+[[groups]]
+title = "Working together"
+essays = [
+  "visibility-collaboration",
+  "design-is-not-a-senior-privilege",
+  "dev-log",
+  "noise-is-not-music",
+  "emotional-micromanagement",
+  "pg-on-tech-managers",
+  "the-way-of-a-true-leader",
+  "before-you-speak",
+  "traits-of-good-programmer",
+  "simulacra-and-simulation",
+]
+
+[[groups]]
+title = "Learning and creative work"
+essays = [
+  "write-hard-things",
+  "build-a-library",
+  "engineers-gardeners",
+  "creative-space-and-time",
+  "bill-evans",
+  "david-lynch-motivates-you",
+  "oblique-strategies",
+  "borges",
+  "this-is-not-a-hello-world",
+  "what-is-code",
+]

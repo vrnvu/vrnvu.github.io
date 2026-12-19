@@ -1,0 +1,1 @@
+- [{{ .Title }}]({{ (.OutputFormats.Get "Markdown").Permalink }}): {{ partial "description.html" . | replaceRE "[[:space:]]+" " " }} [HTML]({{ .Permalink }})

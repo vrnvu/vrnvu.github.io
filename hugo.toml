@@ -19,6 +19,7 @@ capitalizeListTitles = false
   author      = "Arnau Díaz"
   description = "Arnau Díaz writes about software that survives the people who wrote it — tests, invariants, clear code, and the reading that shapes judgment."
   github      = "https://github.com/vrnvu"
+  githubAlt   = "https://github.com/arnauio"
   linkedin    = "https://www.linkedin.com/in/arnaudiaz/"
 
 [menus]
@@ -76,8 +77,14 @@ capitalizeListTitles = false
     name = 'notes'
     weight = 100
 
+[outputFormats.LLMS]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
+
 [outputs]
-  home = ["HTML", "RSS", "Markdown"]
+  home = ["HTML", "RSS", "Markdown", "LLMS"]
   page = ["HTML", "Markdown"]
   section = ["HTML", "RSS", "Markdown"]
   taxonomy = ["HTML", "RSS", "Markdown"]
